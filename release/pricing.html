@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Pricing · Allya</title>
+<meta name="description" content="₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price and waits for your yes. Billed once, at the end of the month." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Allya" />
+<meta property="og:title" content="Pricing · Allya" />
+<meta property="og:description" content="₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price and waits for your yes. Billed once, at the end of the month." />
+<meta property="og:image" content="https://www.zeroto10.in/og.png" />
+<meta property="og:url" content="https://www.zeroto10.in/pricing.html" />
+<link rel="canonical" href="https://www.zeroto10.in/pricing.html" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="bar.css" />
+<link rel="stylesheet" href="sections.css" />
+<style>
+  /* Pricing (8 Dec 2026), asked by the founder. Canon only (pricing pushed 5 Dec): ₹1,000 a month for
+     initial customers + the jobs you approve, each priced before it runs, a monthly limit, billed at
+     month end by auto-debit, first week free (the ₹1,000 only). No per-job prices in public (the
+     list is still open), and never the first-50 / six-month detail. Black, white, red and lime only. */
+  @view-transition { navigation: auto; }
+  * { box-sizing: border-box; }
+  html { background: #0a0a0a; color: #f3f4f6; }
+  body { margin: 0; font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .sx > section:first-of-type { padding-top: clamp(136px, 14vw, 176px); }
+
+  /* 1 · the price, and what comes with it */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px 80px; align-items: center; }
+  .hero h1 { margin: 0; font-size: clamp(38px, 4.4vw, 60px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+  .hero .says { margin: 24px 0 0; max-width: 520px; font-family: var(--serif); font-variation-settings: "opsz" 36; font-size: clamp(20px, 1.8vw, 23px); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+  .card { border-radius: 16px; background: var(--s1); border: 1px solid var(--hair2); overflow: hidden; }
+  .card .fig { padding: 32px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--hair); }
+  .card .fig .k { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .card .fig .amt { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card .fig b { font-size: clamp(52px, 5.4vw, 72px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .card .fig .per { font-size: 17px; color: var(--soft); }
+  .card .fig .plus { font-size: 17px; color: var(--body); }
+  .card .drows { padding: 8px 32px 16px; border-top: 0; }
+  .card .drow:last-child { border-bottom: 0; }
+
+  /* 2 · one job, from its price to the bill */
+  .jobgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 48px 80px; align-items: start; }
+  .jobgrid .h { margin-bottom: 32px; }
+  .job .wdot { background: var(--red); transition: background-color 300ms var(--ease); }
+  .job.ok .wdot { background: var(--lime); }
+  .job .jbody { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .job .jbody > b { font-size: 17px; font-weight: 500; line-height: 24px; }
+  .job .jbody > p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--soft); }
+  .job .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .job .chip.price { background: rgba(255, 106, 94, 0.1); color: #ff9a91; }
+  .job.ok .chip.price { background: rgba(145, 212, 95, 0.1); color: var(--lime-ink); }
+  .job .go { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; font-size: 14px; color: var(--soft); }
+  .job.ok .go small { color: var(--lime-ink); }
+  .month { padding: 20px; border-top: 1px solid var(--hair); display: flex; flex-direction: column; gap: 12px; }
+  .month .top { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--soft); }
+  .month .top b { font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .limit { position: relative; height: 8px; border-radius: 999px; background: var(--s3); }
+  .limit i { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 999px; background: var(--lime); transform-origin: left; transform: scaleX(var(--f, 0.42)); transition: transform 500ms var(--ease); }
+  .month .ends { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+
+  /* 3 · what a job is: examples, no prices */
+  .jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .jobs li { padding: 20px; border-radius: 16px; background: var(--s1); border: 1px solid var(--hair); display: flex; flex-direction: column; gap: 8px; }
+  .jobs .d { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .jobs b { font-size: 16px; font-weight: 500; line-height: 22px; }
+  .jobs span:last-child { font-size: 14px; line-height: 1.5; color: var(--soft); }
+
+  /* 4 · the first week, as a short strip */
+  .sx section.strip-s { padding-top: 64px; padding-bottom: 64px; }
+  .strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 80px; align-items: center; }
+  .strip h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+  .strip h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.015em; font-variation-settings: "opsz" 96; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fact { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1px solid var(--hair2); }
+  .fact span { font-size: 13px; color: var(--faint); }
+  .fact b { font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--body); }
+  .fact.free span { color: var(--lime); }
+
+  /* 5 · what the same work costs elsewhere */
+  .stats .stat b { font-size: clamp(44px, 4.4vw, 60px); }
+  .stat.us .k { color: var(--lime); }
+
+  /* 6 · questions */
+  .faqgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 80px; align-items: start; }
+  .faq { border-top: 1px solid var(--hair); }
+  .faq details { border-bottom: 1px solid var(--hair); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 12px 0; font-size: 17px; font-weight: 500; line-height: 1.4; transition: color 160ms var(--ease); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: #fff; }
+  .faq summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 4px; }
+  .faq summary i { position: relative; width: 14px; height: 14px; flex: none; color: var(--soft); transition: transform 240ms var(--ease); }
+  .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: currentColor; }
+  .faq summary i::after { transform: rotate(90deg); transition: transform 240ms var(--ease); }
+  .faq details[open] summary i::after { transform: rotate(0deg); }
+  .faq summary:active { opacity: 0.7; }
+  .faq p { margin: 0 0 24px; max-width: 600px; font-size: 16px; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+
+  @media (max-width: 1099px) {
+    .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 939px) {
+    .hero, .jobgrid, .strip, .faqgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 599px) {
+    .jobs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .card .fig { padding: 24px; }
+    .card .drows { padding: 4px 24px 12px; }
+    .job .jbody, .month { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .limit i, .faq summary i, .faq summary i::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar solid" id="bar">
+    <a class="bar-logo" href="index.html" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#what">What we do</a>
+      <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <a href="linkedin.html">LinkedIn</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <a class="bar-cta" href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a>
+    <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
+  </header>
+
+  <main class="sx">
+    <!-- 1 · the price -->
+    <section aria-labelledby="heroH">
+      <div class="in hero">
+        <div class="rv">
+          <p class="label">01 · Pricing</p>
+          <h1 id="heroH">₹1,000 a month for initial customers, plus the <em>jobs you approve</em>.</h1>
+          <p class="says">Every job shows its price in rupees and waits for your yes. You set a monthly limit, and you’re billed once, at the end of the month.</p>
+        </div>
+        <div class="card rv" style="--d:2">
+          <div class="fig">
+            <span class="k">For initial customers</span>
+            <div class="amt"><b>₹1,000</b><span class="per">a month</span></div>
+            <span class="plus">+ the jobs you approve</span>
+          </div>
+          <div class="drows">
+            <div class="drow does"><span>First week</span><span>Free. That covers the ₹1,000; jobs are paid from day one.</span></div>
+            <div class="drow you"><span>Each job</span><span>Priced on its own, shown before it runs, and run only once you say yes.</span></div>
+            <div class="drow check"><span>Checks</span><span>Every customer gets the operator check.</span></div>
+            <div class="drow"><span>Billing</span><span>In rupees, at the end of the month, by auto-debit. Nothing upfront.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · one job, from its price to your bill -->
+    <section aria-labelledby="jobH">
+      <div class="in jobgrid">
+        <div class="rv">
+          <p class="label">02 · How a job is billed</p>
+          <h2 class="h" id="jobH">Every job waits for <em>your yes</em>.</h2>
+          <div class="drows">
+            <div class="drow you"><span>Before it runs</span><span>You see what the job is and what it costs, in rupees.</span></div>
+            <div class="drow does"><span>Your yes</span><span>It runs only once you approve it. Say no, and it costs nothing.</span></div>
+            <div class="drow"><span>Your limit</span><span>Set a monthly limit, and Allya stays inside it.</span></div>
+            <div class="drow check"><span>One bill</span><span>A running total sits at the top of Allya. You’re billed once, at month end.</span></div>
+          </div>
+        </div>
+        <div class="win job rv" style="--d:2" data-after="Approved · added to this month’s bill">
+          <div class="win-head"><i class="wdot"></i><b>Needs you</b><span class="muted">· Marketing</span><span class="right">Example work</span></div>
+          <div class="jbody">
+            <b>Two Meta ads for your launch</b>
+            <p>Written from your positioning, run inside the budget cap you set.</p>
+            <div class="chips"><span class="chip price">Price shown here, in rupees</span><span class="chip checked">Checked by our operator</span></div>
+            <div class="go"><small data-after-text>Runs only when you approve it</small><button type="button" class="approve" data-approve>Approve</button></div>
+          </div>
+          <div class="month">
+            <div class="top"><span>This month</span><b id="monthN">₹1,000 + 6 jobs you approved</b></div>
+            <div class="limit" aria-hidden="true"><i id="limitBar"></i></div>
+            <div class="ends"><span>Start of the month</span><span>Your limit</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · what a job is: examples only, never prices -->
+    <section aria-labelledby="whatH">
+      <div class="in">
+        <div class="shead rv">
+          <div><p class="label">03 · What a job is</p><h2 class="h" id="whatH">One piece of <em>finished work</em>.</h2></div>
+          <p class="sub">A few examples from each department. Every one shows its price before it runs.</p>
+        </div>
+        <ul class="jobs" style="list-style:none;margin:0;padding:0">
+          <li class="rv" style="--d:1"><span class="d">Marketing</span><b>A LinkedIn post</b><span>Written in your voice, read by our operator, published on your yes.</span></li>
+          <li class="rv" style="--d:2"><span class="d">Marketing</span><b>An email campaign</b><span>Written from what happened at your company, sent once you approve it.</span></li>
+          <li class="rv" style="--d:3"><span class="d">Marketing</span><b>A set of Meta ads</b><span>Made from your positioning, run inside the budget cap you set.</span></li>
+          <li class="rv" style="--d:4"><span class="d">Sales</span><b>A batch of outreach emails</b><span>One email per person, sent once you approve the batch.</span></li>
+          <li class="rv" style="--d:1"><span class="d">Hiring</span><b>A job description</b><span>The work, the first 90 days, and what good looks like.</span></li>
+          <li class="rv" style="--d:2"><span class="d">PR</span><b>A pitch to a reporter</b><span>Written for what that reporter covers, checked by your PR expert.</span></li>
+          <li class="rv" style="--d:3"><span class="d">Ops</span><b>An investor update</b><span>From real numbers, checked by our operator before you see it.</span></li>
+          <li class="rv" style="--d:4"><span class="d">Ops</span><b>A weekly update</b><span>What shipped, what’s stuck and what’s next, from your brain.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · the first week -->
+    <section class="strip-s" aria-labelledby="weekH">
+      <div class="in strip rv">
+        <div>
+          <p class="label">04 · First week</p>
+          <h2 id="weekH">Your first week is <em>free</em>.</h2>
+        </div>
+        <div class="facts">
+          <div class="fact free"><span>Free</span><b>The ₹1,000, for your first week</b></div>
+          <div class="fact"><span>From day one</span><b>The jobs you approve</b></div>
+          <div class="fact"><span>At sign-up</span><b>Auto-debit, no deposit</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · what the same work costs elsewhere (both anchors, 5 Dec) -->
+    <section aria-labelledby="cmpH">
+      <div class="in">
+        <div class="shead rv">
+          <div><p class="label">05 · Compared</p><h2 class="h" id="cmpH">What the same work <em>costs elsewhere</em>.</h2></div>
+          <p class="sub">Agencies charge ₹3–36 lakh a year. Doing it with people costs ₹15,000–80,000 a month.</p>
+        </div>
+        <div class="stats rv" style="--d:1">
+          <div class="stat"><span class="k">An agency</span><b>₹3–36L</b><span>a year</span></div>
+          <div class="stat"><span class="k">People</span><b>₹15–80k</b><span>a month, for a person to do it</span></div>
+          <div class="stat us"><span class="k">Allya</span><b>₹1,000</b><span>a month, plus the jobs you approve, for initial customers</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · questions -->
+    <section aria-labelledby="faqH">
+      <div class="in faqgrid">
+        <div class="rv">
+          <p class="label">06 · Questions</p>
+          <h2 class="h" id="faqH">What people <em>ask first</em>.</h2>
+        </div>
+        <div class="faq rv" style="--d:1">
+          <details><summary>Do I buy credits?<i aria-hidden="true"></i></summary><p>No. There are no credits, packs or deposits. You pay ₹1,000 a month, plus the jobs you approve, in rupees.</p></details>
+          <details><summary>What does a job cost?<i aria-hidden="true"></i></summary><p>Each job shows its price before it runs, so you always know what you’re saying yes to. If the price doesn’t work for you, say no, and it costs nothing.</p></details>
+          <details><summary>Can I cap what I spend?<i aria-hidden="true"></i></summary><p>Yes. Set a monthly limit, and Allya stays inside it.</p></details>
+          <details><summary>How do I pay?<i aria-hidden="true"></i></summary><p>By auto-debit: UPI Autopay or a card mandate, set up when you sign up. You’re billed once, at the end of the month.</p></details>
+          <details><summary>What if a payment fails?<i aria-hidden="true"></i></summary><p>Jobs pause until the payment goes through.</p></details>
+          <details><summary>What does the free week cover?<i aria-hidden="true"></i></summary><p>The ₹1,000 for your first week. Jobs are paid from day one, because each one is finished work, checked by a person.</p></details>
+          <details><summary>Does a person’s check cost extra?<i aria-hidden="true"></i></summary><p>No. Every customer gets the operator check.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · the close: the same as the homepage's -->
+    <section id="start" aria-labelledby="startH">
+      <div class="close rv">
+        <p class="label">07 · Start</p>
+        <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+        <p class="sub">Discuss it. Approve it. Allya does it.</p>
+        <div class="box">
+          <form id="startForm" autocomplete="off">
+            <label class="sr" for="startTask">Your first task for Allya</label>
+            <input id="startTask" name="task" type="text" placeholder="Hand Allya your first task…" />
+            <button type="submit" aria-label="Hand it to Allya"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <p class="note" id="startNote" aria-live="polite"></p>
+        </div>
+        <p class="fine">Already have an account? <a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+        <div class="in">
+          <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
+          <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
+        </div>
+        <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
+      </footer>
+  </main>
+<script src="bar.js"></script>
+<script src="sections.js"></script>
+<script>
+// approving the example job adds it to the month, the way the product's running total does
+// (on the document, after sections.js's own listener, so the job is already marked)
+(() => {
+  const job = document.querySelector(".job"), n = document.getElementById("monthN"), bar = document.getElementById("limitBar");
+  if (!job || !n || !bar) return;
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest || !job.contains(e.target.closest("[data-approve]"))) return;
+    n.textContent = "₹1,000 + 7 jobs you approved";
+    bar.style.setProperty("--f", "0.49");
+  });
+})();
+</script>
+</body>
+</html>

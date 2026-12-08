@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>About us · Allya</title>
+<meta name="description" content="Why we built Allya, who is building it, and how we work: agents do the work, a person checks what matters, and you say yes." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Allya" />
+<meta property="og:title" content="About us · Allya" />
+<meta property="og:description" content="Why we built Allya, who is building it, and how we work: agents do the work, a person checks what matters, and you say yes." />
+<meta property="og:image" content="https://www.zeroto10.xyz/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- 8 Dec: the serif phrase in each headline (Fraunces italic) and the typewriter labels and figures -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="bar.css" />
+<link rel="stylesheet" href="sections.css" />
+<style>
+  /* About us (7 Dec 2026). Same system as the sections under the film (sections.css): product greys,
+     hairlines, one header style, colour only where it means something. Words approved by
+     the founder 8 Dec. */
+  @view-transition { navigation: auto; }
+  * { box-sizing: border-box; }
+  html { background: #0a0a0a; color: #f3f4f6; }
+  body { margin: 0; font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .sx > section:first-of-type { padding-top: clamp(136px, 14vw, 176px); }
+
+  /* why it exists: the problem, and the list it leaves you with */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px 80px; align-items: center; }
+  .hero h1 { margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+  .hero .says { margin: 24px 0 0; max-width: 540px; font-family: var(--serif); font-variation-settings: "opsz" 36; font-size: clamp(20px, 1.8vw, 23px); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+  .hero .says em { font-style: normal; color: var(--red); }
+  .list .win-head .right { color: var(--red); }
+  .list ul { list-style: none; margin: 0; padding: 4px 20px; }
+  .list li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; border-bottom: 1px solid var(--hair); font-size: 15px; color: var(--body); }
+  .list li:last-child { border-bottom: 0; }
+  .list li i { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid rgba(255, 255, 255, 0.2); }
+  .list li small { font-size: 13px; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .list li small.late { color: var(--red); }
+  .list .more { display: flex; justify-content: space-between; padding: 16px 20px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--soft); }
+  .list .more b { color: var(--red); font-weight: 500; }
+
+  /* what Allya is: the one paragraph, set large */
+  .para { margin: 0; max-width: 1040px; font-family: var(--serif); font-variation-settings: "opsz" 48; font-size: clamp(26px, 3vw, 40px); line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; }
+  .para .acc-lime { color: var(--lime); }
+  .para .acc-red { color: var(--red); }
+  .para .dim { color: var(--soft); }
+  .origin { margin: 40px 0 0; padding-top: 24px; max-width: 640px; border-top: 1px solid var(--hair); font-size: 17px; line-height: 1.6; color: var(--soft); }
+  .origin b { color: var(--fg); font-weight: 500; }
+
+  /* who's building it */
+  .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .person { padding: 24px; border-radius: 16px; background: var(--s1); border: 1px solid var(--hair); display: flex; flex-direction: column; gap: 20px; }
+  .person .id { display: flex; align-items: center; gap: 16px; }
+  .person .mono { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--s3); box-shadow: inset 0 0 0 1px var(--hair2); font-size: 16px; font-weight: 500; color: var(--fg); }
+  .person h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+  .person .role { margin: 4px 0 0; font-size: 14px; color: var(--soft); }
+  .person ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+  .person li { padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.5; color: var(--body); }
+  .person li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  /* how we work: the rules on the left, one job going through them on the right */
+  .how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 48px 80px; align-items: start; }
+  .how .h { margin-bottom: 32px; }
+  .job .stages { padding: 20px; display: flex; flex-direction: column; }
+  .job .stage { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding-bottom: 20px; position: relative; }
+  .job .stage::before { content: ""; position: absolute; left: 11px; top: 28px; bottom: 4px; width: 2px; border-radius: 2px; background: var(--hair); }
+  .job .stage:last-child { padding-bottom: 0; }
+  .job .stage:last-child::before { display: none; }
+  .job .stage > i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .job .s1 > i { background: rgba(145, 212, 95, 0.14); color: var(--lime); }
+  .job .s2 > i { background: var(--s3); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--fg); }
+  .job .s3 > i { background: rgba(255, 106, 94, 0.14); color: var(--red); transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+  .job .stage b { display: block; font-size: 15px; line-height: 24px; font-weight: 500; }
+  .job .stage small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--soft); }
+  .job .post { margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: var(--s0); border: 1px solid var(--hair); font-size: 14px; line-height: 1.55; color: var(--body); }
+  .job .post s { color: var(--faint); }
+  .job .s3 .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .job.ok .s3 > i { background: rgba(145, 212, 95, 0.14); color: var(--lime); }
+
+  /* ZeroTo10: a short strip, not a section of its own weight */
+  .sx section.firm-s { padding-top: 64px; padding-bottom: 64px; }
+  .firm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 80px; align-items: center; }
+  .firm h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+  .firm h2 span { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fact { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1px solid var(--hair2); }
+  .fact span { font-size: 13px; color: var(--faint); }
+  .fact b { font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--body); }
+  .fact a { color: var(--fg); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 3px; transition: text-decoration-color 160ms var(--ease); }
+  .fact a:hover { text-decoration-color: var(--lime); }
+
+  .close .price-line { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--faint); }
+  .close .price-line a { color: var(--soft); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.2); text-underline-offset: 3px; }
+  .close .price-line a:hover { color: var(--fg); }
+
+  @media (max-width: 939px) {
+    .hero, .how, .firm { grid-template-columns: minmax(0, 1fr); }
+    .people { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 599px) {
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .list ul { padding: 4px 16px; }
+    .list .more { padding: 16px; }
+    .job .stages { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar solid" id="bar">
+    <a class="bar-logo" href="index.html" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#what">What we do</a>
+      <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <a href="linkedin.html">LinkedIn</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html" aria-current="page">About us</a>
+    </nav>
+    <a class="bar-cta" href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a>
+    <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
+  </header>
+
+  <main class="sx">
+    <!-- 1 · why Allya exists: the problem statement (approved 4 Dec), and the list it leaves you with -->
+    <section aria-labelledby="whyH">
+      <div class="in hero">
+        <div class="rv">
+          <p class="label">01 · About us</p>
+          <h1 id="whyH">You launched a startup to solve <em>one problem</em>.</h1>
+          <p class="says">Four weeks in: <em>23 unfinished tasks</em>, no time to execute, and it’s all in your head. Marketing, sales, hiring, PR and ops, all waiting on one person with two hands, not ten.</p>
+        </div>
+        <div class="win list rv" style="--d:2" aria-label="An example list, four weeks in">
+          <div class="win-head"><i class="wdot" style="background:var(--red)"></i><b>Week 4</b><span class="muted">· Your list</span><span class="right">9 overdue</span></div>
+          <ul>
+            <li><i></i><span>Send the investor update</span><small class="late">6 days late</small></li>
+            <li><i></i><span>Write the launch post</span><small class="late">4 days late</small></li>
+            <li><i></i><span>Cold emails: batch 3</span><small class="late">3 days late</small></li>
+            <li><i></i><span>Post the job description</span><small>Due Friday</small></li>
+            <li><i></i><span>Pitch the journalist</span><small>Someday</small></li>
+          </ul>
+          <div class="more"><span>+ 18 more</span><b>23 open</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · what Allya is (the one paragraph, 4 Dec), and where it started -->
+    <section aria-label="What Allya is">
+      <div class="in">
+        <p class="label rv">02 · What Allya is</p>
+        <p class="para rv">Allya is the <span class="acc-lime">brain</span> for your early-stage startup. Agents are its <span class="acc-red">hands</span>: they run your marketing, sales, hiring, PR and ops. <span class="dim">Tell it about your company once and it never forgets. It spots what needs doing, gets it done, and an expert checks anything that matters before it goes out.</span> You make the calls. Allya does the work.</p>
+        <p class="origin rv" style="--d:1">Allya started at <b>Leadwisee</b>, the performance marketing agency Sanshat co-runs. The founders we worked with didn’t need more advice. They needed the work finished.</p>
+      </div>
+    </section>
+
+    <!-- 3 · who's building it (real bios, from the deck, confirmed 27 Oct 2026) -->
+    <section aria-labelledby="whoH">
+      <div class="in">
+        <div class="shead rv">
+          <div><p class="label">03 · The team</p><h2 class="h" id="whoH">Who’s <em>building</em> it.</h2></div>
+          <p class="sub">Two founders: one from marketing and ops, one from building software.</p>
+        </div>
+        <div class="people">
+          <article class="person rv" style="--d:1">
+            <div class="id"><span class="mono" aria-hidden="true">SB</span><div><h3>Sanshat Bhatia</h3><p class="role">CEO &amp; Founder</p></div></div>
+            <ul>
+              <li>Ops and marketing at Trailytics AI, SoftwareHunt and Zenith Media.</li>
+              <li>Co-runs Leadwisee, a performance marketing agency, which is where Allya started.</li>
+            </ul>
+          </article>
+          <article class="person rv" style="--d:2">
+            <div class="id"><span class="mono" aria-hidden="true">AS</span><div><h3>Ayush Soni</h3><p class="role">CTO &amp; Co-founder</p></div></div>
+            <ul>
+              <li>IIT Bhubaneswar, with two Inter-IIT top-5 finishes.</li>
+              <li>Built software at Oracle, including LLM workflows in production.</li>
+              <li>Joined in October 2025.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · how we work: the rules, and one job going through them -->
+    <section aria-labelledby="howH">
+      <div class="in how">
+        <div class="rv">
+          <p class="label">04 · How we work</p>
+          <h2 class="h" id="howH">How we <em>work</em>.</h2>
+          <div class="drows">
+            <div class="drow does"><span>Agents do it</span><span>Agents do most of every job, about 85 parts in 100. The split is shown, not hidden.</span></div>
+            <div class="drow check"><span>A person checks</span><span>Our own people check anything that matters before it reaches you: our operator, your PR expert, your hiring expert.</span></div>
+            <div class="drow you"><span>You say yes</span><span>Nothing goes out without your yes, and every job shows its price before it runs.</span></div>
+            <div class="drow"><span>It remembers</span><span>Tell Allya about your company once and it never forgets. Every agent works from the same brain, so nothing is explained twice.</span></div>
+          </div>
+        </div>
+        <div class="win job rv" style="--d:2" data-after="Approved · goes out Thursday at 8:30">
+          <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>PR</b><span class="muted">· One job</span><span class="right">Example work</span></div>
+          <div class="stages">
+            <div class="stage s1"><i>1</i><div><b>Written by an agent</b><small>Thursday’s founder post, from your company’s brain, in your voice.</small></div></div>
+            <div class="stage s2"><i>2</i><div><b>Checked by your PR expert</b><small>2 changes before it reached you.</small>
+              <div class="post"><s>the fastest tool in India</s> → a tool we built for early-stage founders</div></div></div>
+            <div class="stage s3"><i>3</i><div><b>Waiting for your yes</b><small data-after-text>Nothing goes out until you approve it.</small>
+              <div class="row"><button type="button" class="approve" data-approve>Approve the founder post</button></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · ZeroTo10, as a short strip -->
+    <section class="firm-s" aria-labelledby="firmH">
+      <div class="in firm rv">
+        <h2 id="firmH">Made by ZeroTo10<span>The company behind Allya</span></h2>
+        <div class="facts">
+          <div class="fact"><span>What it is</span><b>A registered partnership firm</b></div>
+          <div class="fact"><span>Where</span><b>Faridabad, Haryana, India</b></div>
+          <div class="fact"><span>Write to us</span><b><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · the close: the same as the homepage's -->
+    <section id="start" aria-labelledby="startH">
+      <div class="close rv">
+        <p class="label">05 · Start</p>
+        <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+        <p class="sub">Discuss it. Approve it. Allya does it.</p>
+        <div class="box">
+          <form id="startForm" autocomplete="off">
+            <label class="sr" for="startTask">Your first task for Allya</label>
+            <input id="startTask" name="task" type="text" placeholder="Hand Allya your first task…" />
+            <button type="submit" aria-label="Hand it to Allya"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <p class="note" id="startNote" aria-live="polite"></p>
+        </div>
+        <p class="price-line">₹1,000 a month + pay per job, for initial customers. <a href="pricing.html">How pricing works</a></p>
+        <p class="fine">Already have an account? <a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+        <div class="in">
+          <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
+          <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
+        </div>
+        <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
+      </footer>
+  </main>
+<script src="bar.js"></script>
+<script src="sections.js"></script>
+</body>
+</html>

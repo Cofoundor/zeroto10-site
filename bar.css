@@ -1,0 +1,165 @@
+/* The top bar, on every page (7 Dec 2026; LinkedIn and Pricing added 8 Dec): Home · What we do ·
+   Services · LinkedIn · Pricing · About us, with the task
+   box one tap away. Services opens the five department pages. On phones it folds into one Menu
+   button and a sheet. The menu and the sheet are built by bar.js from one list, so the five
+   departments read the same everywhere. Everything here is prefixed bar- / sheet- so it never
+   collides with a page's own classes. */
+
+/* every page: iPhones keep the sizes we set when turned sideways */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 20; height: 72px;
+  display: flex; align-items: center; gap: 16px; padding: 0 clamp(16px, 3vw, 36px);
+  font-family: "Inter Tight", system-ui, sans-serif; color: #f3f4f6;
+  border-bottom: 1px solid transparent;
+  transition: background-color 240ms ease-out, border-color 240ms ease-out;
+}
+/* once the film is behind you, the bar is a layer of dark glass: the page slides under it, blurred,
+   so the words never collide with the menu. Solid where blur isn't available or isn't wanted. */
+.bar.solid {
+  background: rgba(10, 10, 10, 0.72); border-bottom-color: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar.solid { background: rgba(10, 10, 10, 0.94); } }
+@media (prefers-reduced-transparency: reduce) { .bar.solid { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .bar.solid { background: #0a0a0a; border-bottom-color: rgba(255, 255, 255, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.bar a { color: inherit; text-decoration: none; }
+.bar-logo { display: block; line-height: 0; flex: none; }
+.bar-logo img { height: 34px; width: auto; }
+
+.bar-nav {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 2px; align-items: center; padding: 5px; border-radius: 999px;
+  background: rgba(18, 18, 18, 0.8); border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.bar-nav > a, .bar-svc-btn {
+  font: inherit; font-size: 14px; height: 36px; padding: 0 16px; border-radius: 999px; border: 0;
+  color: #c9ccd2; background: none; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px;
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+.bar-svc-btn { padding-right: 13px; }
+.bar-nav > a:hover, .bar-svc-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.bar-nav > a[aria-current="page"], .bar-svc-btn[aria-expanded="true"] { color: #f3f4f6; background: rgba(255, 255, 255, 0.1); }
+.bar-nav > a:focus-visible, .bar-svc-btn:focus-visible, .bar-cta:focus-visible, .bar-menu-btn:focus-visible,
+.bar-menu a:focus-visible, .sheet a:focus-visible, .sheet-close:focus-visible { outline: 2px solid #f3f4f6; outline-offset: 2px; }
+.bar-svc-btn svg { flex: none; transition: transform 200ms ease-out; }
+.bar-svc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Services: the five pages, each with what Allya covers there */
+.bar-svc { position: relative; }
+.bar-menu {
+  position: absolute; top: calc(100% + 12px); left: 50%; width: 480px; z-index: 2;
+  padding: 8px; border-radius: 18px; background: #141414; border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 0s linear 160ms;
+}
+.bar-menu.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 160ms ease-out, transform 160ms ease-out; }
+/* a bridge over the gap, so the pointer can travel from the button to the menu */
+.bar-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.bar-menu a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center;
+  padding: 12px 14px; border-radius: 12px; transition: background-color 140ms ease-out;
+}
+/* black, white, red and lime only (8 Dec): department colours live on the department pages */
+.bar-menu a:hover, .bar-menu a:focus-visible { background: rgba(255, 255, 255, 0.06); }
+.bar-menu a[aria-current="page"] { background: rgba(255, 255, 255, 0.1); }
+.bar-menu span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bar-menu strong { font-weight: 500; font-size: 15px; }
+.bar-menu small { font-size: 13px; color: #9ca3af; }
+.bar-menu em { font-style: normal; font-size: 13px; color: #91d45f; white-space: nowrap; }
+.bar-menu .bar-all { display: flex; justify-content: space-between; margin-top: 4px; padding: 12px 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); border-radius: 0 0 12px 12px; font-size: 14px; color: #c9ccd2; }
+.bar-menu .bar-all:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
+
+.bar-cta {
+  margin-left: auto; flex: none; height: 40px; padding: 0 18px; border-radius: 999px;
+  background: #91d45f; color: #0a0a0a !important; font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; transition: background-color 160ms ease-out, transform 120ms ease-out;
+}
+.bar-cta:hover { background: #a3df76; }
+/* sign-up is the button; log-in is a quiet link beside it */
+.bar-login { margin-left: auto; margin-right: 16px; flex: none; font-size: 14px; color: #c9ccd2; transition: color 160ms ease-out; }
+.bar-login:hover { color: #fff; }
+.bar-login:focus-visible { outline: 2px solid #f3f4f6; outline-offset: 4px; border-radius: 4px; }
+.bar-login + .bar-cta { margin-left: 0; }
+.bar.in-app .bar-login { font-size: 13px; margin-right: 12px; }
+.bar-cta:active { transform: scale(0.97); }
+.bar-menu-btn {
+  display: none; margin-left: auto; flex: none; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(18, 18, 18, 0.8); color: #f3f4f6;
+  font: inherit; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- on a department page: the same bar, inside the app, with the department named ---------- */
+.bar.in-app { position: relative; inset: auto; z-index: 5; height: 56px; flex: none; padding: 0 18px; border-bottom-color: rgba(255, 255, 255, 0.08); }
+.bar.in-app .bar-logo img { height: 24px; }
+.bar.in-app .bar-nav { position: static; transform: none; background: none; border: 0; padding: 0; margin-left: 4px; }
+.bar.in-app .bar-nav > a, .bar.in-app .bar-svc-btn { height: 34px; padding: 0 12px; color: #9ca3af; }
+.bar.in-app .bar-nav > a:hover, .bar.in-app .bar-svc-btn:hover { color: #f3f4f6; }
+.bar.in-app .bar-svc-btn.here { color: #f3f4f6; gap: 8px; }
+.bar.in-app .bar-svc-btn .bar-sep { color: #6b7280; }
+.bar.in-app .bar-svc-btn b { font-weight: 500; }
+.bar.in-app .bar-svc-btn .bar-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.bar.in-app .bar-menu { left: 0; transform: translate(0, -6px); }
+.bar.in-app .bar-menu.open { transform: translate(0, 0); }
+.bar.in-app .bar-cta { height: 34px; padding: 0 15px; font-size: 13px; }
+
+/* ---------- phones: one Menu button, and a sheet ---------- */
+.sheet {
+  position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain;
+  background: #0b0b0b; color: #f3f4f6; font-family: "Inter Tight", system-ui, sans-serif;
+  display: flex; flex-direction: column; gap: 22px;
+  padding: 14px 20px max(22px, env(safe-area-inset-bottom));
+  opacity: 0; visibility: hidden; transition: opacity 180ms ease-out, visibility 0s linear 180ms;
+}
+.sheet.open { opacity: 1; visibility: visible; transition: opacity 180ms ease-out; }
+.sheet a { color: inherit; text-decoration: none; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.sheet-top img { height: 28px; width: auto; display: block; }
+.sheet-close { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: none; color: #f3f4f6; display: grid; place-items: center; cursor: pointer; }
+.sheet nav { display: flex; flex-direction: column; gap: 2px; }
+.sheet .big { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; padding: 7px 0; color: #c9ccd2; }
+.sheet .big[aria-current="page"] { color: #f3f4f6; }
+.sheet-svc { display: flex; flex-direction: column; padding: 0 0 8px 4px; }
+.sheet-svc a { display: flex; gap: 12px; align-items: center; font-size: 17px; padding: 10px 0; }
+.sheet-svc a[aria-current="page"] { color: #f3f4f6; }
+.sheet-svc em { margin-left: auto; font-style: normal; font-size: 13px; color: #91d45f; }
+.sheet-login { margin-top: 16px; text-align: center; font-size: 15px; color: #9ca3af; flex: none; }
+.sheet-login b { font-weight: 500; color: #f3f4f6; }
+.sheet-cta { margin-top: auto; height: 52px; border-radius: 999px; background: #91d45f; color: #0a0a0a !important; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+html.sheet-on { overflow: hidden; }
+
+@media (max-width: 1099px) {
+  .bar:not(.in-app) .bar-nav > a, .bar:not(.in-app) .bar-svc-btn { padding: 0 12px; }
+  .bar:not(.in-app) .bar-cta { padding: 0 14px; }
+}
+@media (max-width: 939px) {
+  .bar { height: 64px; }
+  .bar-nav, .bar-cta, .bar-login { display: none; }
+  .bar-menu-btn { display: inline-flex; align-items: center; }
+  .bar-logo img { height: 30px; }
+  .bar.in-app { height: 52px; padding: 0 12px; gap: 10px; }
+  .bar.in-app .bar-logo img { height: 20px; }
+  .bar.in-app .bar-menu-btn { margin-left: 0; height: 34px; padding: 0 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .bar-menu, .sheet, .bar-svc-btn svg { transition: none !important; }
+}
+
+/* ---------- touch (8 Dec): a response the moment it's pressed (iPhones need the touch listener in
+   bar.js for this), and 44px to tap on a touch screen ---------- */
+.bar-nav > a:active, .bar-svc-btn:active { background-color: rgba(255, 255, 255, 0.12); }
+.bar-menu a:active { background-color: rgba(255, 255, 255, 0.1); }
+.bar-menu-btn:active, .sheet-close:active { transform: scale(0.96); }
+.sheet-cta:active { transform: scale(0.98); }
+.bar-logo:active, .bar-login:active, .sheet .big:active, .sheet-svc a:active, .sheet-login:active { opacity: 0.6; }
+@media (pointer: coarse) {
+  .bar-logo, .bar-menu-btn { position: relative; }
+  .bar-logo::after, .bar-menu-btn::after { content: ""; position: absolute; }
+  .bar-logo::after { inset: -10px -8px; }
+  .bar-menu-btn::after { inset: -5px -2px; }
+  .sheet-svc a { min-height: 44px; padding: 11px 0; }
+  .sheet-login { padding: 12px 0; }
+}

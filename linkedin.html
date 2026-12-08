@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>LinkedIn · Allya</title>
+<meta name="description" content="Allya writes your LinkedIn in your voice: it plans the month, writes every post from your company’s brain, a person reads it, and it publishes once you say yes." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Allya" />
+<meta property="og:title" content="LinkedIn · Allya" />
+<meta property="og:description" content="Allya writes your LinkedIn in your voice: it plans the month, writes every post from your company’s brain, a person reads it, and it publishes once you say yes." />
+<meta property="og:image" content="https://www.zeroto10.xyz/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="bar.css" />
+<link rel="stylesheet" href="sections.css" />
+<style>
+  /* LinkedIn (8 Dec 2026): a page of its own for the feature, asked by the founder. Same system as
+     the sections under the film (sections.css): product greys, hairlines, one numbered label per
+     section, one serif phrase per headline. Outside the department pages, so only black, white,
+     red (waiting on you) and lime (Allya at work, your yes). Every post and week is example work. */
+  @view-transition { navigation: auto; }
+  * { box-sizing: border-box; }
+  html { background: #0a0a0a; color: #f3f4f6; }
+  body { margin: 0; font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .sx > section:first-of-type { padding-top: clamp(136px, 14vw, 176px); }
+
+  /* 1 · the promise, and one post waiting for your yes */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 48px 80px; align-items: center; }
+  .hero h1 { margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+  .hero .says { margin: 24px 0 0; max-width: 520px; font-family: var(--serif); font-variation-settings: "opsz" 36; font-size: clamp(20px, 1.8vw, 23px); line-height: 1.45; color: var(--body); text-wrap: pretty; }
+  .hero .says em { font-style: normal; color: var(--lime); }
+  .post .win-head .right b { font-weight: 400; }
+  .post .win-head .right .y { color: var(--red); }
+  .post .win-head .right .n { display: none; color: var(--lime); }
+  .post.ok .win-head .right .y { display: none; }
+  .post.ok .win-head .right .n { display: inline; }
+  .post .wdot { background: var(--red); transition: background-color 300ms var(--ease); }
+  .post.ok .wdot { background: var(--lime); }
+  .pbody { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .pwho { display: flex; align-items: center; gap: 12px; }
+  .pwho .av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--s3); box-shadow: inset 0 0 0 1px var(--hair2); font-size: 14px; font-weight: 500; }
+  .pwho b { display: block; font-size: 15px; font-weight: 500; line-height: 20px; }
+  .pwho small { display: block; font-size: 13px; line-height: 18px; color: var(--faint); }
+  .ptext { margin: 0; font-family: var(--serif); font-variation-settings: "opsz" 30; font-size: 19px; line-height: 1.45; color: var(--fg); text-wrap: pretty; }
+  .pmeta { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: 13px; color: var(--faint); }
+  .pgo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--soft); }
+  .post.ok .pgo small { color: var(--lime-ink); }
+
+  /* 2 · four steps, one product piece under each */
+  .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* 3 · a week of posts */
+  .weekgrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 80px; align-items: start; }
+  .weekgrid .sub { margin-top: 20px; max-width: 420px; }
+  .week .win-head .right { transition: color 300ms var(--ease); }
+  .week .win-head .right.y { color: var(--red); }
+  .week .win-head .right.n { color: var(--lime); }
+  .days { list-style: none; margin: 0; padding: 4px 20px; }
+  .day { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 72px; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+  .day:last-child { border-bottom: 0; }
+  .day .when { font-family: var(--mono); font-size: 13px; line-height: 18px; color: var(--soft); }
+  .day .when small { display: block; font-size: 12px; color: var(--faint); }
+  .day .t { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .day .t b { font-size: 15px; font-weight: 500; line-height: 20px; }
+  .day .t small { font-size: 13px; line-height: 18px; color: var(--faint); }
+  .day.ok .t small { color: var(--lime-ink); }
+  .day .st { margin: 0 8px 0 0; justify-self: end; }
+  .day.run .t b { color: var(--soft); font-weight: 400; }
+
+  /* 5 · you stay in charge: the rules, and the chat that does it */
+  .ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 48px 80px; align-items: start; }
+  .ctl .h { margin-bottom: 32px; }
+  .chat .win-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .chat .bubble { font-size: 15px; }
+  .chat .reply { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.55; color: var(--body); }
+  .chat .reply .av { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; background: rgba(145, 212, 95, 0.14); color: var(--lime); font-size: 12px; font-weight: 500; }
+  .chat .reply + .bubble { margin-top: 8px; }
+
+  /* 6 · the price, as a short strip */
+  .sx section.strip-s { padding-top: 64px; padding-bottom: 64px; }
+  .strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: center; }
+  .strip h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
+  .strip h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.015em; font-variation-settings: "opsz" 96; }
+  .strip p { margin: 12px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+
+  @media (max-width: 1099px) {
+    .steps.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 939px) {
+    .hero, .weekgrid, .ctl, .strip { grid-template-columns: minmax(0, 1fr); }
+    .strip .floor-link { justify-self: start; }
+  }
+  @media (max-width: 599px) {
+    .steps.four { grid-template-columns: minmax(0, 1fr); }
+    .days { padding: 4px 16px; }
+    .day { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; }
+    .day > .approve { grid-column: 2 / -1; justify-self: start; margin: 4px 0 0; }
+    .post .win-head { padding: 0 16px; }
+    .post .win-head .muted { display: none; }
+    .post .win-head .right { white-space: nowrap; }
+    .pbody, .chat .win-body { padding: 16px; }
+    .pgo { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar solid" id="bar">
+    <a class="bar-logo" href="index.html" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#what">What we do</a>
+      <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <a href="linkedin.html" aria-current="page">LinkedIn</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <a class="bar-cta" href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a>
+    <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
+  </header>
+
+  <main class="sx">
+    <!-- 1 · the promise, and one post waiting for your yes -->
+    <section aria-labelledby="heroH">
+      <div class="in hero">
+        <div class="rv">
+          <p class="label">01 · LinkedIn</p>
+          <h1 id="heroH">Your LinkedIn, written in <em>your voice</em>.</h1>
+          <p class="says">Allya plans the month, writes every post from your company’s brain, and publishes it once you say yes. <em>Nothing posts without your yes.</em></p>
+        </div>
+        <div class="win post rv" style="--d:2" data-after="Approved · goes out Tuesday at 9:00">
+          <div class="win-head"><i class="wdot"></i><b>Tuesday’s post</b><span class="muted">· Example work</span><span class="right"><b class="y">Waiting on you</b><b class="n">Approved</b></span></div>
+          <div class="pbody">
+            <div class="pwho"><span class="av" aria-hidden="true">You</span><div><b>Your name</b><small>Founder · goes out Tuesday at 9:00</small></div></div>
+            <p class="ptext">Last week we shipped the thing our first customers kept asking for. Here’s what we got wrong on the way, and the one call we’d make again.</p>
+            <div class="pmeta"><span class="chip checked">Read by our operator</span><span>Written from last week’s launch</span></div>
+          </div>
+          <div class="pgo"><small data-after-text>Nothing posts until you approve it</small><button type="button" class="approve" data-approve>Approve</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · how it works: four steps -->
+    <section aria-labelledby="howH">
+      <div class="in">
+        <div class="shead rv">
+          <div><p class="label">02 · How it works</p><h2 class="h" id="howH">From your company to <em>your feed</em>.</h2></div>
+          <p class="sub">You tell it about your company once. After that, the posts come to you ready, and you decide.</p>
+        </div>
+        <ol class="steps four" style="list-style:none;margin:0;padding:0">
+          <li class="step rv" style="--d:1"><div class="step-top"><span class="snum">1</span><b>It learns your company</b></div><div class="sviz"><div class="bubble">We help Indian clinics fill empty appointment slots.</div></div><p class="note">A 3–5 minute onboarding builds your company’s brain: what you sell, who it’s for, how you sound.</p></li>
+          <li class="step rv" style="--d:2"><div class="step-top"><span class="snum">2</span><b>It plans the month</b></div><div class="sviz"><div class="chips"><span class="chip">A launch</span><span class="chip">A customer win</span><span class="chip">A lesson</span><span class="chip">A hire</span></div></div><p class="note">Each week it picks what’s worth saying from what’s happening at your company.</p></li>
+          <li class="step rv" style="--d:3"><div class="step-top"><span class="snum">3</span><b>It writes each post</b></div><div class="sviz"><i class="wdot" style="background:var(--lime)" aria-hidden="true"></i><span class="doing"><b>Allya</b> is writing Thursday’s post</span></div><p class="note">In your voice, with the day and time each one goes out.</p></li>
+          <li class="step rv" style="--d:4"><div class="step-top"><span class="snum">4</span><b>You approve, it publishes</b></div><div class="sviz"><span class="chip yes">Published · saved to your brain</span></div><p class="note">How each post did goes back into your brain, so the next one starts smarter.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · a week of posts: the product, working -->
+    <section aria-labelledby="weekH">
+      <div class="in weekgrid">
+        <div class="rv">
+          <p class="label">03 · Your week</p>
+          <h2 class="h" id="weekH">A week of posts, <em>ready for your yes</em>.</h2>
+          <p class="sub">Every post is written and given a day and time. Approve them here the way you would in Allya: edit or drop any of them, and nothing goes out without you.</p>
+        </div>
+        <div class="win week rv" style="--d:2">
+          <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>LinkedIn</b><span class="muted">· Example week</span><span class="right y" id="weekN">3 waiting on you</span></div>
+          <ol class="days">
+            <li class="day"><span class="when">Mon<small>9:10</small></span><span class="t"><b>Why we stopped offering a free plan</b><small>Published · how it did is saved to your brain</small></span><i class="st done" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></li>
+            <li class="day" data-after="Approved · goes out Tuesday at 9:00"><span class="when">Tue<small>9:00</small></span><span class="t"><b>What we got wrong shipping last week’s launch</b><small data-after-text>From last week’s launch · read by our operator</small></span><button type="button" class="approve" data-approve>Approve</button></li>
+            <li class="day" data-after="Approved · goes out Wednesday at 12:30"><span class="when">Wed<small>12:30</small></span><span class="t"><b>Three things a customer told us on a call</b><small data-after-text>From your call notes · read by our operator</small></span><button type="button" class="approve" data-approve>Approve</button></li>
+            <li class="day" data-after="Approved · goes out Thursday at 8:30"><span class="when">Thu<small>8:30</small></span><span class="t"><b>We’re hiring someone to own onboarding</b><small data-after-text>From your hiring plan · read by our operator</small></span><button type="button" class="approve" data-approve>Approve</button></li>
+            <li class="day run"><span class="when">Fri<small>9:00</small></span><span class="t"><b>Being written</b><small>Agent · from this week’s wins</small></span><i class="st run" aria-hidden="true"></i></li>
+          </ol>
+          <div class="win-foot">Approve, edit or drop each one. Nothing posts without your yes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · a person reads every post -->
+    <section aria-labelledby="chkH">
+      <div class="in checkgrid" data-on>
+        <div class="rv">
+          <p class="label">04 · The check</p>
+          <h2 class="h" id="chkH">A <em>person</em> reads every post.</h2>
+          <p class="sub">Agents write it. Our operator reads every post before it reaches you and fixes what’s off: a claim you can’t stand behind, a line that doesn’t sound like you.</p>
+          <div class="split"><div class="bar85" aria-hidden="true"><i></i><i></i></div><div class="legend"><span>85% agents</span><span>15% a person</span></div></div>
+        </div>
+        <div class="review rv" style="--d:2" data-after="Approved · goes out Tuesday at 9:00">
+          <div class="rhead">Read by our operator<span>2 changes</span></div>
+          <div class="rbody">
+            <p class="fix"><s>We’re revolutionising healthcare</s> → We help clinics fill the slots that sit empty</p>
+            <p class="fix"><s>Thrilled to announce</s> → removed: it doesn’t sound like you</p>
+            <div class="row"><button type="button" class="approve" data-approve>Approve Tuesday’s post</button><small data-after-text>Nothing posts until you do</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · what you control: say it, and it's done -->
+    <section aria-labelledby="ctlH">
+      <div class="in ctl">
+        <div class="rv">
+          <p class="label">05 · Your control</p>
+          <h2 class="h" id="ctlH">You stay <em>in charge</em>.</h2>
+          <div class="drows">
+            <div class="drow you"><span>Your yes</span><span>Nothing posts without it. Approve, edit or drop every post.</span></div>
+            <div class="drow does"><span>Edit by talking</span><span>Tell Allya what to change in plain words, and it rewrites the post. No forms to fill in.</span></div>
+            <div class="drow"><span>Pause any time</span><span>One message stops posting for as long as you like. Nothing goes out while you’re paused.</span></div>
+            <div class="drow check"><span>Your voice</span><span>Every post starts from your company’s brain, so it sounds like you, not a template.</span></div>
+          </div>
+        </div>
+        <div class="win chat rv" style="--d:2">
+          <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>Allya</b><span class="muted">· Marketing</span><span class="right">Example chat</span></div>
+          <div class="win-body">
+            <div class="bubble">Make Tuesday’s post shorter, and end it with a question.</div>
+            <div class="reply"><span class="av" aria-hidden="true">A</span><span>Done. It’s 80 words now and ends with a question. It’s back at the top of Work for your yes.</span></div>
+            <div class="bubble">Pause posting until the 20th.</div>
+            <div class="reply"><span class="av" aria-hidden="true">A</span><span>Paused. Nothing goes out until the 20th, and I’ll keep drafting so the week after is ready.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · the price, in one line -->
+    <section class="strip-s" aria-labelledby="priceH">
+      <div class="in strip rv">
+        <div>
+          <p class="label">06 · Price</p>
+          <h2 id="priceH">₹1,000 a month + <em>pay per job</em>.</h2>
+          <p>For initial customers. Each post is a job: it shows its price and waits for your yes before it runs. Billed once, at the end of the month.</p>
+        </div>
+        <a class="floor-link" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 7 · the close: the same as the homepage's -->
+    <section id="start" aria-labelledby="startH">
+      <div class="close rv">
+        <p class="label">07 · Start</p>
+        <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+        <p class="sub">Discuss it. Approve it. Allya does it.</p>
+        <div class="box">
+          <form id="startForm" autocomplete="off">
+            <label class="sr" for="startTask">Your first task for Allya</label>
+            <input id="startTask" name="task" type="text" placeholder="Hand Allya your first task…" />
+            <button type="submit" aria-label="Hand it to Allya"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <p class="note" id="startNote" aria-live="polite"></p>
+        </div>
+        <p class="fine">Already have an account? <a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+        <div class="in">
+          <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
+          <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
+        </div>
+        <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
+      </footer>
+  </main>
+<script src="bar.js"></script>
+<script src="sections.js"></script>
+<script>
+// the week's count follows your yes (sections.js marks each approved post first)
+(() => {
+  const week = document.querySelector(".week"), n = document.getElementById("weekN");
+  if (!week || !n) return;
+  // on the document, after sections.js's own listener, so the post is already marked when this counts
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest || !week.contains(e.target.closest("[data-approve]"))) return;
+    const left = week.querySelectorAll(".day[data-after]:not(.ok)").length;
+    n.textContent = left ? `${left} waiting on you` : "The week is set";
+    n.className = "right " + (left ? "y" : "n");
+  });
+})();
+</script>
+</body>
+</html>

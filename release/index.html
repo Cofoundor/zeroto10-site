@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Allya · The brain for your startup</title>
+<meta name="description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Allya" />
+<meta property="og:title" content="Allya · The brain for your startup" />
+<meta property="og:description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
+<meta property="og:image" content="https://www.zeroto10.in/og.png" />
+<meta property="og:url" content="https://www.zeroto10.in/" />
+<link rel="canonical" href="https://www.zeroto10.in/" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- the same font address as the department pages, so it's one download for the whole site;
+     Fraunces is Allya's voice in the sections under the film -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<!-- 8 Dec: the serif phrase in each headline (Fraunces italic) and the typewriter labels and figures -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="bar.css" />
+<link rel="stylesheet" href="sections.css" />
+<style>
+  /* going to a department page and back crossfades instead of cutting (where the browser can) */
+  @view-transition { navigation: auto; }
+  :root {
+    --bg: #0a0a0a;
+    --ink: #f3f4f6;
+    --ink-muted: #8b919c;
+    --lime: #91d45f;
+    --red: #ff4b3e;
+    --hair: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); }
+  body {
+    margin: 0;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* the top bar is bar.css (the same on every page); .nav is kept so the fly-in still fades it */
+
+  /* ---------- the film: one sticky stage, scrubbed by scroll ---------- */
+  #film { position: relative; height: 1900vh; } /* scroll is warped in JS: the brain's forming gets the most,
+     and (9 Dec) the one-liner on the lime gets two extra screens so it's read before the brain shows */
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+  /* frame 1's lime: a breath of colour behind the line, gone once the tasks arrive */
+  .lime {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 55% 45% at 50% 52%, rgba(145, 212, 95, 0.13) 0%, rgba(145, 212, 95, 0.04) 45%, rgba(145, 212, 95, 0) 75%);
+  }
+
+  /* Frame 1's line sits UNDER the canvas, so the tasks literally bury it. */
+  .line {
+    position: absolute; inset: 0; z-index: 1;
+    display: grid; place-items: center; padding: 0 clamp(20px, 6vw, 80px) 7vh; /* a little high: the pile needs the floor */
+  }
+  .line p {
+    margin: 0; max-width: 22ch; text-align: center;
+    font-size: clamp(30px, 4.6vw, 64px); font-weight: 500;
+    line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance;
+  }
+  .line .muted { display: block; color: #ff6a5e; margin-top: 0.12em; }
+
+  /* the walls close in, warm red at the edges, while it's crowded: over the cards, under the box.
+     Its gradient is set to the screen's size in resize(); the frame only fades it. */
+  .vig { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; will-change: opacity; }
+  #cards { pointer-events: none; } /* the flood's layer (WebGL), over the brain canvas */
+  canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 30px; z-index: 7; transform: translate(-50%, 8px);
+    padding: 10px 16px; border-radius: 999px; font-size: 14px; color: var(--ink);
+    background: rgba(16, 17, 19, 0.95); border: 1px solid rgba(145, 212, 95, 0.4);
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast b { color: var(--lime); font-weight: 600; }
+
+  /* the running count while the pile grows */
+  .tally {
+    position: absolute; left: 50%; top: 74px; z-index: 6; transform: translateX(-50%);
+    display: flex; gap: 14px; align-items: center;
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(10, 10, 10, 0.86); border: 1px solid rgba(255, 75, 62, 0.35);
+    font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink);
+    opacity: 0; white-space: nowrap;
+  }
+  .tally .over { color: #ff6a5e; }
+
+  .well {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    will-change: opacity, transform; /* its own layer, painted up front: it only fades and moves */
+    background: radial-gradient(ellipse 30% 13% at 50% 51%, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.55) 60%, rgba(10,10,10,0) 100%);
+  }
+
+  .ask {
+    position: absolute; inset: 0; z-index: 4;
+    display: grid; place-items: center; padding: 0 20px;
+    opacity: 0; pointer-events: none;
+    will-change: opacity, transform; /* painted up front, so the box arrives without a hitch */
+  }
+  /* only the form itself catches the pointer — the brain around it stays touchable */
+  .ask form, .ask .note { pointer-events: none; }
+  .ask.on form { pointer-events: auto; }
+  .ask form {
+    width: min(640px, 100%);
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 8px 8px 22px;
+    background: rgba(21, 23, 26, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    box-shadow: 0 0 0 6px rgba(145, 212, 95, 0.05), 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  .ask form:focus-within { border-color: rgba(145, 212, 95, 0.55); box-shadow: 0 0 0 6px rgba(145, 212, 95, 0.1), 0 24px 60px -20px rgba(0, 0, 0, 0.8); }
+  .ask input {
+    flex: 1; min-width: 0; height: 48px;
+    background: none; border: 0; outline: none;
+    color: var(--ink); font: inherit; font-size: clamp(16px, 1.5vw, 18px);
+  }
+  .ask input::placeholder { color: #9aa0aa; }
+  .ask button {
+    flex: none; width: 48px; height: 48px; border-radius: 999px; border: 0;
+    background: var(--lime); color: #0a0a0a; cursor: pointer;
+    display: grid; place-items: center;
+    transition: transform 160ms ease-out, background 160ms ease-out;
+  }
+  .ask button:hover { background: #a3df76; }
+  .ask button:active { transform: scale(0.94); }
+  .ask button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .ask .note { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--ink-muted); min-height: 1.4em; }
+
+  .cue { position: absolute; left: 50%; bottom: 28px; z-index: 5; transform: translateX(-50%); font-size: 13px; color: var(--ink-muted); }
+
+  /* ---------- pane 2: what we do ---------- */
+  .pane2 {
+    position: relative; z-index: 3;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    margin-top: -55vh;
+    padding: calc(55vh + 40px) clamp(20px, 6vw, 80px) 120px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0) 0, rgba(10,10,10,0.9) 38vh, var(--bg) 55vh);
+  }
+  .pane2 h2 {
+    margin: 0; max-width: 24ch;
+    font-size: clamp(30px, 4.4vw, 60px); font-weight: 500;
+    line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance;
+  }
+  .pane2 h2 .muted { display: block; color: var(--ink-muted); margin-top: 0.3em; }
+  /* "What we do" lands with the one-liner in the upper third, not at the bottom of the screen */
+  .pane2 h2 { scroll-margin-top: 24vh; }
+  /* 9 Dec: the pane's top is see-through as it rises over the brain, so it lets taps through to what
+     you can still see there (Sales, Ops and the task box on a phone); only its words catch the pointer */
+  .pane2 { pointer-events: none; }
+  .pane2 h2 { pointer-events: auto; }
+  .pane2 .acc-lime { color: var(--lime); }
+  .pane2 .acc-red { color: #ff6a5e; }
+
+  /* the light: the product onboarding's finale wash, same colours. It pours out of the hub as the
+     last tasks arrive, fills the whole page (nav included), then lifts off a brain that's whole. */
+  .wash {
+    position: fixed; inset: 0; z-index: 25; pointer-events: none; visibility: hidden; overflow: hidden;
+    will-change: opacity;
+  }
+  /* A small soft disc that only ever scales, so the light grows on the graphics chip and the page
+     never repaints (it used to be a mask redrawn over the whole screen every frame). The stops are
+     the old wash's colours: the bright middle over the lime, a feathered edge. */
+  .wash i {
+    position: absolute; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px;
+    will-change: transform; transform: scale(0);
+    /* 9 Dec: less glare (the founder: "reduce the glare a little"): a calmer middle, a touch deeper */
+    background: radial-gradient(closest-side, rgba(158, 214, 118, 0.96) 0%, rgba(150, 210, 108, 0.92) 32%,
+      rgba(138, 200, 92, 0.88) 60%, rgba(138, 200, 92, 0.88) 72%, rgba(138, 200, 92, 0) 100%);
+  }
+  /* 9 Dec: what Allya is, said on the lime before the brain shows (the founder: people won't scroll far
+     to find out what we do). It lives inside the light, so it leaves when the light lifts. */
+  .wline {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    padding: 0 clamp(20px, 6vw, 80px); opacity: 0; will-change: opacity, transform;
+  }
+  .wline h2 {
+    margin: 0; max-width: 24ch; color: #0b0f07;
+    font-size: clamp(28px, 4vw, 56px); font-weight: 500;
+    line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance;
+  }
+  .wline h2 span { display: block; margin-top: 0.34em; }
+  .wline .wl-bridge { color: rgba(11, 15, 7, 0.8); }
+  .wline .wl-hands { color: rgba(11, 15, 7, 0.58); }
+  /* the brand red, deepened so it reads on lime (3.6:1 at this size) */
+  .wline .wl-name { color: #c0291f; }
+  /* while the lime is up the bar sits on it, so it turns dark instead of washing out */
+  .bar.lit { z-index: 26; }
+  .bar .bar-logo img { transition: filter 200ms ease-out; }
+  .bar.lit .bar-logo img { filter: brightness(0); }
+  .bar.lit .bar-cta { background: #0b0f07; color: #a8e07c !important; }
+  .bar.lit .bar-login { color: #0b0f07; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Reduced motion: no film. The line and the box, together, over a still brain. */
+  .rm #film { height: auto; }
+  .rm .stage { position: relative; }
+  /* tapping a department flies into it: the brain rushes toward the dot and goes dark */
+  .flying #c { transform: scale(3.4); opacity: 0; transition: transform 600ms cubic-bezier(0.55, 0, 0.85, 0.35), opacity 420ms ease-in 160ms; }
+  .flying .ask, .flying .nav, .flying .toast { opacity: 0 !important; transition: opacity 180ms ease-out; }
+  .rm .line { inset: 0 0 auto 0; height: 38%; align-items: end; padding-bottom: 28px; }
+  .rm .line p { font-size: clamp(24px, 3.2vw, 40px); }
+  .rm .well, .rm .ask { opacity: 1; }
+  .rm .cue, .rm .tally, .rm .wash { display: none; }
+</style>
+</head>
+<body>
+  <header class="nav bar" id="bar">
+    <a class="bar-logo" href="#top" aria-label="ZeroTo10, back to the start"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="#what">What we do</a>
+      <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <a href="linkedin.html">LinkedIn</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About us</a>
+    </nav>
+    <a class="bar-cta" href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a>
+    <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
+  </header>
+  <div class="wash" id="wash" aria-hidden="true"><i></i>
+    <div class="wline" id="wline"><h2><b class="wl-name" style="font-weight:inherit">Allya</b> is the brain for your early-stage startup.<span class="wl-bridge" id="wlBridge">Your goals, customers, people and decisions live in it, all connected.</span><span class="wl-hands">Agents are the hands that run your marketing, sales, hiring, PR and ops.</span></h2></div>
+  </div>
+
+  <main id="top">
+    <section id="film" aria-label="Allya">
+      <div class="stage">
+        <div class="lime" id="lime"></div>
+        <div class="line" id="line">
+          <p>23 tasks, all waiting on you.<span class="muted">Two hands, not ten.</span></p>
+        </div>
+        <script>
+          // 9 Dec, the founder: "put all 4, they will change every time someone opens it". Each visit
+          // shows one of four lines (from the locked problem statement and the founder's own words), and
+          // never the one this browser saw last time. All this remembers is a number from 0 to 3; where
+          // the browser won't keep it (some frames), the pick is simply random. Runs before the page is
+          // drawn, so the line never flickers from one to another.
+          (() => {
+            const LINES = [
+              ["23 tasks, all waiting on you.", "Two hands, not ten."],
+              ["You start everything and finish half.", "It’s always the same half."],
+              ["You started a company to solve one problem.", "Four weeks in, it’s 23 unfinished tasks."],
+              ["The campaign, the cold emails, the investor update.", "Still on the list."],
+            ];
+            let last = -1;
+            try { const v = localStorage.getItem("allya-line"); if (v !== null) last = +v; } catch (e) {}
+            let i = Math.floor(Math.random() * LINES.length);
+            if (i === last) i = (last + 1 + Math.floor(Math.random() * (LINES.length - 1))) % LINES.length;
+            if (typeof window.__lineForce === "number") i = window.__lineForce; // checks: show a given line
+            try { localStorage.setItem("allya-line", String(i)); } catch (e) {}
+            const p = document.querySelector("#line p");
+            p.firstChild.nodeValue = LINES[i][0];
+            p.lastChild.textContent = LINES[i][1];
+            window.__line = i;
+          })();
+        </script>
+        <canvas id="c" aria-hidden="true"></canvas>
+        <canvas id="cards" aria-hidden="true"></canvas>
+        <div class="vig" id="vig" aria-hidden="true"></div>
+        <div class="tally" id="tally" aria-hidden="true"><span><b id="openN">0</b> open</span><span class="over"><b id="overN">0</b> overdue</span></div>
+        <div class="well" id="well"></div>
+        <div class="ask" id="ask">
+          <div style="width:min(640px,100%)">
+            <form id="askForm" autocomplete="off">
+              <label class="sr" for="task">Your first task for Allya</label>
+              <input id="task" name="task" type="text" placeholder="Hand Allya your first task…" />
+              <button type="submit" aria-label="Hand it to Allya">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+            <p class="note" id="note" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="cue" id="cue">Scroll</div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="pane2">
+      <h2 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup.<span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h2>
+    </section>
+
+    <!-- ===== Under the film (7 Dec 2026, direction B: the product is the page). Order approved 7 Dec:
+         five departments → why not just a chat tool → how it works → a person checks → proof → price → footer ===== -->
+    <div class="sx" id="sections">
+
+      <!-- 1 · Services: pick a department and everything in the section changes, inside the window and out -->
+      <section class="svc" id="services" aria-labelledby="svcH">
+        <div class="in">
+          <div class="shead rv">
+            <div>
+              <p class="label">01 · Services</p>
+              <h2 class="h" id="svcH">Five departments. One <em>brain</em> under all of them.</h2>
+            </div>
+            <p class="sub">Pick one. Everything here changes to show what Allya does for it, and who checks the work.</p>
+          </div>
+          <!-- 9 Dec, the founder couldn't find the way from a tab to its page: the page is now one click
+               away, beside the tabs, and follows the pick -->
+          <div class="dbar rv" style="--d:1">
+          <div class="dtabs" role="tablist" aria-label="Departments">
+            <button type="button" class="dtab" role="tab" data-k="marketing" aria-controls="dPanel" aria-selected="true" tabindex="0">Marketing</button>
+            <button type="button" class="dtab" role="tab" data-k="sales" aria-controls="dPanel" aria-selected="false" tabindex="-1">Sales</button>
+            <button type="button" class="dtab" role="tab" data-k="hiring" aria-controls="dPanel" aria-selected="false" tabindex="-1">Hiring</button>
+            <button type="button" class="dtab" role="tab" data-k="pr" aria-controls="dPanel" aria-selected="false" tabindex="-1">PR</button>
+            <button type="button" class="dtab" role="tab" data-k="ops" aria-controls="dPanel" aria-selected="false" tabindex="-1">Ops</button>
+          </div>
+          <a class="floor-link dopen" id="dOpen" href="marketing.html">Open the Marketing page <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="dgrid rv" style="--d:2" id="dPanel" role="tabpanel" aria-labelledby="dName">
+            <div class="dinfo" id="dInfo">
+              <h3 class="dname" id="dName">Marketing</h3>
+              <p class="dlead" id="dLead">I plan, write and publish your marketing, from LinkedIn and email to ads, launches and search.</p>
+              <div class="drows">
+                <div class="drow does"><span>What Allya does</span><span id="dDoes">LinkedIn posts in your voice, email campaigns, Meta and Google ads, launches, search and community, all planned from your company’s brain.</span></div>
+                <div class="drow check"><span>Checked by</span><span id="dCheck">Our operator checks what matters, and nothing goes out without your yes.</span></div>
+              </div>
+              <a class="floor-link" id="dFloor" href="marketing.html">Open the Marketing page <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="win dwin">
+              <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b id="wName">Marketing</b><span class="muted">· Work</span><span class="right">Example work</span></div>
+              <div id="wBody"><!-- Marketing, written in so the page reads whole before sections.js runs; it redraws the same --><div class="wgroup"><p class="wlabel needs">Needs you<span class="n">1</span></p><div class="wneed" data-after="Approved · goes out Tuesday at 9:00"><span class="t"><b>Tuesday’s LinkedIn post</b><small data-after-text="">agent · written from last week’s launch</small></span><button type="button" class="approve" data-approve="">Approve</button></div></div><div class="wgroup"><p class="wlabel">Running<span class="n">2</span></p><div class="wrow"><i class="st run" aria-hidden="true"></i><span class="t"><b>LinkedIn campaign: 3 posts this week</b><small>agent · 1 of 3 published</small></span></div><div class="wrow"><i class="st run" aria-hidden="true"></i><span class="t"><b>Welcome email for new sign-ups</b><small>our operator checks it before it reaches you</small></span></div></div><div class="wgroup"><p class="wlabel">Shipped<span class="n">1</span></p><div class="wrow"><i class="st done" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="t"><b>LinkedIn post published</b><small>agent · Monday 9:10am</small></span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · why not just a chat tool -->
+      <section aria-labelledby="vsH">
+        <div class="in">
+          <div class="shead rv">
+            <div><p class="label">02 · Why Allya</p><h2 class="h" id="vsH">AI tells you what to do. Allya <em>does it</em>.</h2></div>
+            <p class="sub">Ask a chat tool for a launch post and you get advice. Ask Allya and you get the post, checked and ready to go out.</p>
+          </div>
+          <div class="vs">
+            <div class="win rv" style="--d:1">
+              <div class="win-head"><i class="wdot" style="background:#4b5058"></i><b>A chat tool</b></div>
+              <div class="win-body">
+                <div class="bubble">Help me with my launch post</div>
+                <div class="reply">Here’s a plan for your launch post:<ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol></div>
+              </div>
+              <div class="win-foot">Then you write it, post it, and remember how it went.</div>
+            </div>
+            <div class="win rv" style="--d:2">
+              <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>Allya</b><span class="muted">· Marketing</span></div>
+              <div class="win-body">
+                <div class="task" data-after="Goes out Tuesday at 9:00 · how it does is saved to your brain">
+                  <div class="meta"><span>Launch post · LinkedIn</span><span class="chip checked">Checked by our operator</span></div>
+                  <p>The post, written in your voice from your brain, checked, and ready to go out on Tuesday at 9.</p>
+                  <div class="go"><span data-after-text>Goes out from Allya when you say yes</span><button type="button" class="approve" data-approve>Approve</button></div>
+                </div>
+              </div>
+              <div class="win-foot">How it went is written back, so the next post starts smarter.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · how it works: one job, five product pieces -->
+      <section aria-labelledby="howH">
+        <div class="in">
+          <div class="shead rv">
+            <div><p class="label">03 · How it works</p><h2 class="h" id="howH">Discuss it. <em>Approve it</em>. Allya does it.</h2></div>
+            <p class="sub">One job, from the first chat to the result coming back into your brain.</p>
+          </div>
+          <ol class="steps" style="list-style:none;margin:0;padding:0">
+            <li class="step rv" style="--d:1"><div class="step-top"><span class="snum">1</span><b>Brief it once</b></div><div class="sviz"><div class="bubble">We help Indian clinics fill empty appointment slots.</div></div><p class="note">A 3–5 minute chat. Talk, type, or drop in your deck.</p></li>
+            <li class="step rv" style="--d:2"><div class="step-top"><span class="snum">2</span><b>One brain</b></div><div class="sviz"><div class="chips"><span class="chip">Goals</span><span class="chip">Customers</span><span class="chip">Positioning</span><span class="chip">Decisions</span></div></div><p class="note">Everything connected, so nothing asks you twice.</p></li>
+            <li class="step rv" style="--d:3"><div class="step-top"><span class="snum">3</span><b>Specialists do it</b></div><div class="sviz"><i class="wdot" style="background:var(--lime)" aria-hidden="true"></i><span class="doing" id="doing"><b>Marketing</b> is writing Tuesday’s LinkedIn post</span></div><p class="note">Each department works from the same brain.</p></li>
+            <li class="step rv" style="--d:4"><div class="step-top"><span class="snum">4</span><b>A person checks</b></div><div class="sviz"><span class="chip checked">Checked by our operator</span></div><p class="note">Then it waits for your yes.</p></li>
+            <li class="step rv" style="--d:5"><div class="step-top"><span class="snum">5</span><b>It ships</b></div><div class="sviz"><span class="chip yes">Published · saved to your brain</span></div><p class="note">So the next job starts smarter.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4 · a person checks -->
+      <section aria-labelledby="chkH">
+        <div class="in checkgrid" data-on>
+          <div class="rv">
+            <p class="label">04 · The check</p>
+            <h2 class="h" id="chkH">A <em>person</em> checks the work. You approve it.</h2>
+            <p class="sub">Most of it is agent work. The part that has to be right is checked by one of our own people before it reaches you.</p>
+            <div class="split"><div class="bar85" aria-hidden="true"><i></i><i></i></div><div class="legend"><span>85% agents</span><span>15% a person</span></div></div>
+          </div>
+          <div class="review rv" style="--d:2" data-after="Approved · goes out Thursday at 8:30">
+            <div class="rhead">Checked by your PR expert<span>2 changes</span></div>
+            <div class="rbody">
+              <p class="fix"><s>the fastest tool in India</s> → a tool we built for early-stage founders</p>
+              <p class="fix"><s>500 customers</s> → removed: we can’t stand behind that number</p>
+              <div class="row"><button type="button" class="approve" data-approve>Approve the founder post</button><small data-after-text>Nothing goes out until you do</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · proof: only the proof bank -->
+      <section aria-labelledby="prfH">
+        <div class="in">
+          <div class="shead rv">
+            <div><p class="label">05 · Proof</p><h2 class="h" id="prfH">Early work, <em>shipped</em>.</h2></div>
+            <p class="sub">What Allya and our people delivered for the first clients.</p>
+          </div>
+          <div class="stats rv" style="--d:1">
+            <div class="stat"><span class="k">Marketing client</span><b>13</b><span>campaigns launched in month one</span></div>
+            <div class="stat"><span class="k">Ops client</span><b>28</b><span>tasks completed in 30 days</span></div>
+            <div class="stat"><span class="k">On every job</span><b>85/15</b><span>agents to people, and the split is shown, not hidden</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · price -->
+      <section id="pricing" aria-labelledby="priceH">
+        <div class="in">
+          <div class="shead rv">
+            <div><p class="label">06 · Pricing</p><h2 class="h" id="priceH">₹1,000 a month + <em>pay per job</em>.</h2></div>
+            <p class="sub">For initial customers. Every job shows its price and waits for your yes before it runs.</p>
+          </div>
+          <div class="plan rv" style="--d:1">
+            <div class="fig">
+              <span class="k">For initial customers</span>
+              <div class="amt"><b>₹1,000</b><span class="per">a month</span></div>
+              <span class="plus">+ pay per job</span>
+              <a class="floor-link" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="drows">
+              <div class="drow does"><span>First week</span><span>The ₹1,000 is free for your first week. Jobs are paid from day one.</span></div>
+              <div class="drow you"><span>Each job</span><span>Priced on its own, shown before it runs, and run only once you approve it.</span></div>
+              <div class="drow check"><span>Checks</span><span>Every customer gets the operator check.</span></div>
+              <div class="drow"><span>Billing</span><span>In rupees, at the end of the month.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · the close -->
+      <section id="start" aria-labelledby="startH">
+        <div class="close rv">
+          <p class="label">07 · Start</p>
+          <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+          <p class="sub">Discuss it. Approve it. Allya does it.</p>
+          <div class="box">
+            <form id="startForm" autocomplete="off">
+              <label class="sr" for="startTask">Your first task for Allya</label>
+              <input id="startTask" name="task" type="text" placeholder="Hand Allya your first task…" />
+              <button type="submit" aria-label="Hand it to Allya"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+            <p class="note" id="startNote" aria-live="polite"></p>
+          </div>
+          <p class="fine">Already have an account? <a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="in">
+          <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
+          <div><h3>Allya</h3><ul><li><a href="#top">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
+        </div>
+        <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
+      </footer>
+    </div>
+  </main>
+
+
+<script>
+// iPhones on iOS 15 (Safari 15) have no canvas roundRect; the task cards need it
+if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    r = Math.max(0, Math.min(+r || 0, w / 2, h / 2));
+    this.moveTo(x + r, y);
+    this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r);
+    this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r);
+    this.closePath();
+  };
+}
+(() => {
+  // ------------------------------------------------------------------
+  // Story, scrubbed by scroll (p = 0 → 1 across #film):
+  //   0.00–0.10  frame 1: the line, on a breath of lime, over a pile of its own tasks that won't sit still;
+  //              the first scroll tips the top one off
+  //   0.10–0.46  frame 2: tasks pour in, slowly and then all at once
+  //   0.47–0.70  frame 3: every task is pulled, slowly, into the brain and becomes a dot
+  //   0.68–0.80  the light: lime pours out of the hub, fills the page, lifts off the formed brain;
+  //              while it's full (0.73–0.755) it carries the one-liner, with two extra screens of scroll
+  //   0.78–0.86  the product's brain, named
+  //   0.86–1.00  frame 4: the brain dims behind the box: "Hand Allya your first task"
+  // ------------------------------------------------------------------
+
+  const TASKS = [
+    "Send the investor update", "Write the launch post", "Follow up with that lead",
+    "Cold emails: batch 3", "Post the job description", "Reply to 14 DMs",
+    "Update the pitch deck", "Draft the newsletter", "Pitch the journalist",
+    "Clean up the CRM", "Screen 6 candidates", "Plan the Meta ads",
+    "Record the demo video", "Chase the unpaid invoice", "Rewrite the homepage",
+    "Thank the angel who passed", "LinkedIn post: the pivot", "Write the onboarding doc",
+    "Case study for client #1", "Call back the warm leads", "Set up referrals",
+    "Finish the incubator form", "Build the press kit", "Competitor teardown",
+    "Weekly metrics sheet", "Answer the VC's questions", "Hire a designer",
+    "Book the podcast slot", "Fix the pricing page", "Write the sales script",
+    "Plan next month's content", "Reply to the partnership email", "Interview round 2",
+    "Draft the offer letter", "Submit the GST return", "Win back churned users",
+    "Shoot the reel", "Brief the freelancer", "Prep the demo day pitch",
+    "Renew the domain", "Price the annual plan", "Send the proposal",
+  ];
+  const META = [
+    ["Overdue · 6 days", "#ff6a5e", 1], ["Overdue · 2 weeks", "#ff6a5e", 1], ["Overdue · 3 days", "#ff6a5e", 1],
+    ["Since last week", "#8b919c"], ["Waiting on you", "#8b919c"], ["Moved to tomorrow, again", "#8b919c"],
+    null, null,
+  ];
+
+  // ---- the product's brain: same graph, palette, layout and labels as product-next ----
+  // 9 Dec, the founder ("add colours to this", on the home brain): each department and every thought
+  // on its branch wear that department's colour, the same five as the Services tabs and the department
+  // pages. One colour per branch, never mixed within one. The hub stays lime, and the thoughts waiting
+  // on you stay red.
+  const GROUPS = {
+    core: "#91d45f", marketing: "#b96a4a", sales: "#5fbfa8", hiring: "#d9a441", pr: "#a78bda", ops: "#6f9fd8",
+  };
+  const RING = [["co","Your company",0,"core",""],["marketing","Marketing",1,"marketing","co"],["hiring","Hiring",1,"hiring","co"],["pr","PR",1,"pr","co"],["sales","Sales",1,"sales","co"],["ops","Ops",1,"ops","co"],["positioning","Positioning",2,"b1","marketing"],["ideas","Post ideas",2,"b2","marketing"],["community","Community",2,"b7","marketing"],["linkedin","LinkedIn",2,"b2","marketing"],["email","Email",2,"b4","marketing"],["meta","Meta ads",2,"b8","marketing"],["launch","Launches",2,"b5","marketing"],["site","Search",2,"b6","marketing"],["google","Google ads",2,"b3","marketing"],["mk_approve","Approve Tuesday’s post",2,"marketing","marketing"],["hi_post","Hiring post",2,"b1","hiring"],["hi_story","Why join",2,"b2","hiring"],["hi_role","Job descriptions",2,"b3","hiring"],["hi_source","Sourcing",2,"b4","hiring"],["hi_approve","Approve the hiring post",2,"hiring","hiring"],["pr_voice","Founder posts",2,"b1","pr"],["pr_news","Announcements",2,"b2","pr"],["pr_approve","Approve the founder post",2,"pr","pr"],["pr_angle","Story angles",2,"b3","pr"],["pr_list","Media list",2,"b4","pr"],["pr_pitch","Pitches",2,"b5","pr"],["sa_icp","Who you sell to",2,"b1","sales"],["sa_out","Outreach emails",2,"b2","sales"],["sa_follow","Follow-ups",2,"b3","sales"],["sa_leads","Lead lists",2,"b4","sales"],["sa_crm","CRM",2,"b5","sales"],["sa_approve","Approve batch 3",2,"sales","sales"],["op_dec","Decisions",2,"b1","ops"],["op_cal","Calendar",2,"b2","ops"],["op_week","Weekly update",2,"b3","ops"],["op_inv","Investor update",2,"b4","ops"],["op_confirm","Confirm 3 decisions",2,"ops","ops"]];
+  // The ring started as the product demo's sample brain (product-api/data.py). Every branch is now
+  // our own, matching its department page (marketing/hiring/pr/sales/ops.html) and
+  // Content/allya-messaging.md (7 Dec). The last thought of each branch is the red one, waiting on you.
+  const LINKS = [["hi_story", "pr_voice"]];
+  // degrees, clockwise from 3 o'clock, unwrapped so they only increase: marketing left and a little
+  // up, hiring up and a little right, PR up-right, sales and ops low (clear of the box under the hub)
+  const DEPT_DEG = { marketing: 210, hiring: 286, pr: 342, sales: 418, ops: 494 };
+  const LEAF_SPREAD = 0.24, LEAF_REACH = 0.82; // what the product's /brain uses for this ring
+  const TAU = Math.PI * 2;
+  const R = [5.6, 3.6, 3.1]; // hub, departments, thoughts (main two cut ~20–25% on 7 Dec)
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const smooth = (a, b, t) => { const x = seg(t, a, b); return x * x * (3 - 2 * x); };
+  function hash01(key) {
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13;
+    return ((h >>> 0) % 100000) / 100000;
+  }
+  const jit = (k) => hash01(k) - 0.5;
+  // colours are parsed once per hex, not once per dot per frame
+  const RGB = new Map(), LIGHT = new Map();
+  function rgba(hex, a) {
+    let pre = RGB.get(hex);
+    if (!pre) {
+      const h = hex.replace("#", "");
+      pre = `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},`;
+      RGB.set(hex, pre);
+    }
+    return pre + (a <= 0 ? 0 : a >= 1 ? 1 : Math.round(a * 1000) / 1000) + ")";
+  }
+  function lighten(hex) {
+    let out = LIGHT.get(hex);
+    if (!out) {
+      const h = hex.replace("#", "");
+      const m = (i) => Math.round(parseInt(h.slice(i, i + 2), 16) + (255 - parseInt(h.slice(i, i + 2), 16)) * 0.4).toString(16).padStart(2, "0");
+      out = "#" + m(0) + m(2) + m(4); LIGHT.set(hex, out);
+    }
+    return out;
+  }
+  const LIME = "#91d45f", RED = "#ff6a5e";
+  const HOLD = 0.6; // viewport-heights of stillness at the end, while pane 2 rises over it
+  const FACE = (w, px) => `${w} ${px}px "Inter Tight", system-ui, sans-serif`;
+
+  const root = document.documentElement;
+  const film = document.getElementById("film");
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const el = (id) => document.getElementById(id);
+  const washEl = el("wash"), washDisc = washEl.firstElementChild, wlineEl = el("wline"), barEl = el("bar");
+  const lineEl = el("line"), limeEl = el("lime"), wellEl = el("well"), askEl = el("ask"), cueEl = el("cue");
+  const vigEl = el("vig");
+  const tallyEl = el("tally"), openN = el("openN"), overN = el("overN");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TOUCH = matchMedia("(pointer: coarse)").matches;
+  if (reduce) root.classList.add("rm");
+
+  const params = new URLSearchParams(location.search);
+  const frozenP = params.has("p") ? clamp(parseFloat(params.get("p")) || 0, 0, 1) : null;
+
+  // A thought belongs to its department's branch and wears its colour (one colour per branch); the
+  // thoughts waiting on you are red.
+  const nodes = RING.map(([id, label, tier, group, parent]) => ({
+    id, label, tier, group: tier === 2 ? parent : group, parent: parent || null,
+    // the department's own thoughts breathe, like work that needs your eyes
+    live: tier === 2 && group === parent,
+    x: 0, y: 0, hx: 0, hy: 0, bx: 0, by: 0, ox: 0, oy: 0, vx: 0, vy: 0,
+    phase: hash01(id + "ph") * TAU, ex: 0, kids: 0, lv: 0, lw: 0,
+  }));
+  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  nodes.forEach((n) => { if (n.parent) byId[n.parent].kids += 1; });
+  const edges = nodes.filter((n) => n.parent).map((n) => [n.parent, n.id]).concat(LINKS);
+  // who gets named first: hub, departments, then the red (waiting-on-you) thoughts, then the rest
+  const ORDER = nodes.slice().sort((a, b) => a.tier - b.tier || (b.live ? 1 : 0) - (a.live ? 1 : 0));
+
+  let W = 0, H = 0, dpr = 1, S = 1;
+  // the brain lives in a box with the product's proportions, not the whole screen
+  let BX = 0, BY = 0, BW = 0, BH = 0;
+  let chips = [];
+  let pulses = [];
+  let hover = null, drag = null, askRect = null, boxIn = 0, named = [];
+  let pile = [], pileTop = 0, lineBottom = 0, jolt = 0, prevFall = 0;
+  let T0 = performance.now() / 1000; // the pile builds itself from here
+
+  // ---------------- layout: the product's 'web' layout, inside the box ----------------
+  function layoutBrain() {
+    const cx = BX + BW / 2, cy = BY + BH / 2;
+    byId.co.hx = cx; byId.co.hy = cy;
+    const phone = W < 700;
+    const rx1 = BW * (phone ? 0.27 : 0.22), ry1 = BH * (phone ? 0.24 : 0.3);
+    const rx2 = BW * 0.4 * LEAF_REACH, ry2 = BH * 0.4 * LEAF_REACH;
+    // Departments sit on hand-set angles: none straight up, down or sideways, and no two at right
+    // angles to each other, so the brain reads as grown rather than drawn on a grid. Each one's
+    // thoughts fan across a wedge that ends where its neighbour's begins, sized by how many it holds.
+    const depts = nodes.filter((n) => n.tier === 1);
+    const ang = depts.map((d) => (DEPT_DEG[d.id] * Math.PI) / 180);
+    const kk = depts.map((d) => Math.max(1, d.kids));
+    const bound = depts.map((d, i) => {
+      const j = (i + 1) % depts.length, next = ang[j] + (j === 0 ? TAU : 0);
+      return ang[i] + ((next - ang[i]) * kk[i]) / (kk[i] + kk[j]);
+    });
+    depts.forEach((d, i) => {
+      d.lo = i === 0 ? bound[depts.length - 1] - TAU : bound[i - 1];
+      d.slice = bound[i] - d.lo; d.angle = ang[i];
+      d.hx = cx + Math.cos(d.angle) * rx1; d.hy = cy + Math.sin(d.angle) * ry1;
+    });
+    depts.forEach((d) => {
+      const leaves = nodes.filter((n) => n.parent === d.id);
+      const step = d.slice / leaves.length;
+      leaves.forEach((l, j) => {
+        const a = d.lo + (j + 0.5) * step;
+        const depth = 1 + (j % 2) * 0.22; // alternate rings, so neighbouring names sit at different heights
+        l.hx = cx + Math.cos(a) * rx2 * depth; l.hy = cy + Math.sin(a) * ry2 * depth;
+      });
+    });
+    // 9 Dec: on a laptop the task box sits just under the hub, and a thought that lands beneath it
+    // can't be seen or named. Each such thought slides out along its own branch until it clears the
+    // box (or, failing that, straight up or down past it), staying inside the brain's area.
+    const bx = boxWhere();
+    if (bx) {
+      const pad = 8 + 6 * S;
+      const under = (x, y) => x > bx.l - pad && x < bx.r + pad && y > bx.t - pad && y < bx.b + pad;
+      const inside = (x, y) => x >= BX && x <= BX + BW && y >= BY && y <= BY + BH;
+      for (const l of nodes) {
+        if (l.tier !== 2 || !under(l.hx, l.hy)) continue;
+        const dx = l.hx - cx, dy = l.hy - cy;
+        let done = false;
+        for (let k = 1.04; k <= 2.4 && !done; k += 0.03) {
+          const x = cx + dx * k, y = cy + dy * k;
+          if (!under(x, y)) { if (inside(x, y)) { l.hx = x; l.hy = y; } done = true; }
+        }
+        if (under(l.hx, l.hy)) {
+          const y = l.hy < (bx.t + bx.b) / 2 ? bx.t - pad : bx.b + pad;
+          if (inside(l.hx, y)) l.hy = y;
+        }
+      }
+    }
+  }
+  // where the task box will sit once it's in (laptops only: on a phone it sits below the brain), in
+  // canvas pixels. Measured from the page, with the box's own slide taken out.
+  function boxWhere() {
+    if (W < 700) return null;
+    const wrap = askEl.firstElementChild, form = wrap && wrap.querySelector("form");
+    if (!form) return null;
+    const wr = wrap.getBoundingClientRect(), f = form.getBoundingClientRect(), st = canvas.getBoundingClientRect();
+    if (!f.width) return null;
+    const t = byId.co.hy + 92 - wr.height / 2 + (f.top - wr.top);
+    return { l: f.left - st.left, r: f.right - st.left, t, b: t + f.height };
+  }
+  const labelSize = (n) => (n.tier === 0 ? 12.7 : n.tier === 1 ? 11.6 : n.kids ? 10.8 : 10);
+  const LS = () => clamp(S, 0.88, W >= 700 ? 1.15 : 1.0); // label scale: names stay small next to the dots
+
+  const measurer = document.createElement("canvas").getContext("2d");
+  function cardSize(text, meta, k) {
+    const fs = 14 * k, ms = 11.5 * k, padX = 14 * k, dot = 14 * k;
+    measurer.font = FACE(500, fs);
+    let w = measurer.measureText(text).width;
+    if (meta) { measurer.font = FACE(500, ms); w = Math.max(w, measurer.measureText(meta[0]).width); }
+    return [Math.ceil(w + padX * 2 + dot + 8 * k), Math.ceil((meta ? 52 : 38) * k)];
+  }
+  // paints one card at the origin of g, in CSS pixels
+  function paintCardAt(g, text, meta, k, cw, ch) {
+    const fs = 14 * k, ms = 11.5 * k, padX = 14 * k, dot = 14 * k;
+    g.beginPath(); g.roundRect(0.5, 0.5, cw - 1, ch - 1, 10 * k);
+    g.fillStyle = meta && meta[2] ? "#1b1514" : "#15171a"; g.fill();
+    g.strokeStyle = meta && meta[2] ? "rgba(255,90,80,0.28)" : "rgba(255,255,255,0.09)"; g.lineWidth = 1; g.stroke();
+    const bx = padX + dot / 2, by = meta ? 19 * k : ch / 2;
+    g.beginPath(); g.arc(bx, by, dot / 2 - 1, 0, TAU);
+    g.strokeStyle = "rgba(255,255,255,0.32)"; g.lineWidth = 1.3 * k; g.stroke();
+    g.textBaseline = "middle";
+    g.font = FACE(500, fs); g.fillStyle = "#e8eaed"; g.fillText(text, padX + dot + 8 * k, by + 0.5);
+    if (meta) { g.font = FACE(500, ms); g.fillStyle = meta[1]; g.fillText(meta[0], padX + dot + 8 * k, 37 * k); }
+  }
+  function makeSprite(text, meta, k) {
+    const [cw, ch] = cardSize(text, meta, k);
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(cw * dpr); c.height = Math.ceil(ch * dpr);
+    const g = c.getContext("2d");
+    g.scale(dpr, dpr);
+    paintCardAt(g, text, meta, k, cw, ch);
+    return { img: c, sx: 0, sy: 0, sw: c.width, sh: c.height, w: cw, h: ch };
+  }
+  // The flood's cards are painted once onto one shared sheet (cards with the same words share a
+  // picture), with a dot beside each one (white; the hub's lime). With WebGL the sheet becomes a
+  // texture and the whole flood is drawn in one call (see "the flood on the graphics chip");
+  // without it, the 2D canvas draws each card from the sheet.
+  let sheetsFor = null;
+  function buildSheets() {
+    if (sheetsFor === chips) return;
+    sheetsFor = chips;
+    const PW = 2048, gap = 2;
+    const maxH = gl && !gl.isContextLost() ? Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)) : 4096;
+    const groups = Object.keys(GROUPS);
+    const flood = chips.filter((c) => !c.floor);
+    const kinds = new Map();
+    for (const c of flood) {
+      const key = c.text + "|" + META.indexOf(c.meta);
+      if (!kinds.has(key)) kinds.set(key, { text: c.text, meta: c.meta, k: c.k, size: cardSize(c.text, c.meta, c.k) });
+      c.kind = kinds.get(key);
+    }
+    // pack at full sharpness; if the sheet would be too tall for the graphics chip, a little softer
+    let f = dpr, H0 = 0, dotR = 3.2 * S, dotD = 0;
+    for (let tries = 0; tries < 8; tries++, f *= 0.85) {
+      dotD = Math.ceil((dotR + 1) * 2 * f);
+      let x = 0, y = 0, row = 0;
+      const dots = {};
+      for (const g of groups) { if (x + dotD > PW) { x = 0; y += dotD + gap; } dots[g] = [x, y]; x += dotD + gap; }
+      x = 0; y += dotD + gap + 1;
+      for (const kd of kinds.values()) {
+        kd.sw = Math.ceil(kd.size[0] * f); kd.sh = Math.ceil(kd.size[1] * f);
+        if (x + kd.sw + 1 > PW) { x = 0; y += row + gap; row = 0; }
+        kd.sx = x + 1; kd.sy = y; x += kd.sw + gap + 1; row = Math.max(row, kd.sh + 1);
+      }
+      H0 = y + row + gap; sheetDots = dots;
+      if (H0 <= maxH) break;
+    }
+    const cv = document.createElement("canvas");
+    cv.width = PW; cv.height = H0;
+    const g = cv.getContext("2d");
+    for (const k of groups) {
+      const [dx, dy] = sheetDots[k];
+      g.setTransform(f, 0, 0, f, dx, dy);
+      g.fillStyle = GROUPS[k]; g.beginPath(); g.arc(dotR + 1, dotR + 1, dotR, 0, TAU); g.fill();
+    }
+    for (const kd of kinds.values()) {
+      g.setTransform(f, 0, 0, f, kd.sx, kd.sy);
+      paintCardAt(g, kd.text, kd.meta, kd.k, kd.size[0], kd.size[1]);
+    }
+    for (const c of flood) {
+      const kd = c.kind;
+      Object.assign(c, { img: cv, sx: kd.sx, sy: kd.sy, sw: kd.sw, sh: kd.sh, w: kd.size[0], h: kd.size[1], f, dots: sheetDots, dotD, dotR: dotR + 1 });
+    }
+    sheetF = f;
+    glUpload(cv);
+  }
+  let sheetDots = {}, sheetF = 1;
+
+  function buildChips() {
+    const k = clamp(Math.min(W, H) / 820, 0.74, 1.12);
+    const cellW = 205 * k, cellH = 60 * k;
+    const cols = Math.max(2, Math.ceil(W / cellW)), rows = Math.max(5, Math.ceil(H / cellH));
+    const spots = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const key = r + ":" + c;
+      spots.push([(c + 0.5 + jit(key + "x") * 0.8) * (W / cols), (r + 0.5 + jit(key + "y") * 0.8) * (H / rows)]);
+    }
+    // a second and third layer on top: the pile, not a grid
+    const extra = Math.round(spots.length * (W < 700 ? 0.9 : 1.4));
+    for (let i = 0; i < extra; i++) spots.push([hash01("ex" + i) * W, hash01("ey" + i) * H]);
+    spots.sort((a, b) => hash01(a[0].toFixed(1) + "," + a[1].toFixed(1)) - hash01(b[0].toFixed(1) + "," + b[1].toFixed(1)));
+    const N = spots.length;
+    chips = spots.map(([x, y], i) => {
+      const meta = META[Math.floor(hash01("m" + i) * META.length)];
+      // the card's picture is painted later, all at once onto shared sheets (buildSheets)
+      return {
+        x, y, text: TASKS[i % TASKS.length], meta, k, img: null, w: 0, h: 0, sx: 0, sy: 0, sw: 0, sh: 0,
+        node: nodes[i % nodes.length], overdue: !!(meta && meta[2]),
+        rot: jit("rot" + i) * 0.09,
+        // later cards land bigger, as if closer: the pile comes at you
+        size: 0.82 + 0.34 * (i / N) + jit("sz" + i) * 0.12,
+        born: 0.1 + 0.34 * Math.pow(i / N, 0.62), // slow first, then a flood
+        leave: 0.47 + hash01("lv" + i) * 0.08,
+        phase: hash01("cp" + i) * TAU,
+      };
+    });
+    pile = buildPile(k);
+    chips = pile.concat(chips); // first in, so the flood lands on top of them
+    prefill();
+  }
+  function paintCard(c) { if (!c.img) buildSheets(); }
+
+  // ---------------- the flood on the graphics chip ----------------
+  // A hundred-odd cards moving at once is WebGL's job: every card, its sinking-into-the-dark and
+  // its dot go out as one draw call from one texture, instead of 250 separate canvas commands a
+  // frame. Same look: the darkening is the same page-black, at the same strength, done as each
+  // card is drawn. If WebGL is missing or lost, the 2D canvas draws the cards as before.
+  const glCanvas = el("cards");
+  let gl = null, glTex = null, glRes = null, glData = new Float32Array(0), glN = 0, glShown = false, sheetW = 1, sheetH = 1;
+  function glInit() {
+    gl = null; glTex = null;
+    if (reduce) return;
+    let g = null;
+    try { g = glCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (e) { g = null; }
+    if (!g) return;
+    const shader = (type, src) => { const o = g.createShader(type); g.shaderSource(o, src); g.compileShader(o); return o; };
+    const prog = g.createProgram();
+    g.attachShader(prog, shader(g.VERTEX_SHADER, `attribute vec2 p; attribute vec2 uv; attribute vec2 ad; uniform vec2 res;
+      varying vec2 vUv; varying vec2 vAd;
+      void main() { gl_Position = vec4(p.x / res.x * 2.0 - 1.0, 1.0 - p.y / res.y * 2.0, 0.0, 1.0); vUv = uv; vAd = ad; }`));
+    g.attachShader(prog, shader(g.FRAGMENT_SHADER, `precision mediump float; uniform sampler2D tex; varying vec2 vUv; varying vec2 vAd;
+      void main() { vec4 t = texture2D(tex, vUv); gl_FragColor = vec4(mix(t.rgb, vec3(0.0392) * t.a, vAd.y), t.a) * vAd.x; }`));
+    g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) return;
+    g.useProgram(prog);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    for (const [name, off] of [["p", 0], ["uv", 8], ["ad", 16]]) {
+      const l = g.getAttribLocation(prog, name);
+      g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 24, off);
+    }
+    g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    g.clearColor(0, 0, 0, 0);
+    glRes = g.getUniformLocation(prog, "res");
+    gl = g;
+  }
+  function glSize() {
+    if (!gl) return;
+    glCanvas.width = W * dpr; glCanvas.height = H * dpr;
+    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    gl.uniform2f(glRes, W, H);
+  }
+  function glUpload(cv) {
+    if (!gl || gl.isContextLost()) return;
+    if (glTex) gl.deleteTexture(glTex);
+    glTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, glTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    sheetW = cv.width; sheetH = cv.height;
+    glData = new Float32Array(chips.length * 2 * 36);
+    gl.bufferData(gl.ARRAY_BUFFER, glData.byteLength, gl.DYNAMIC_DRAW);
+    cv.width = cv.height = 0; // the texture holds it now
+  }
+  const glOn = () => gl !== null && glTex !== null;
+  // one quad: centre, half size, rotation (cos, sin), texture rect in sheet pixels, alpha, darkness
+  function glQuad(x, y, hw, hh, cs, sn, sx, sy, sw, sh, a, d) {
+    const ax = -hw * cs + hh * sn, ay = -hw * sn - hh * cs, bx = hw * cs + hh * sn, by = hw * sn - hh * cs;
+    const u0 = sx / sheetW, v0 = sy / sheetH, u1 = (sx + sw) / sheetW, v1 = (sy + sh) / sheetH;
+    const D = glData; let i = glN * 36;
+    D[i++] = x + ax; D[i++] = y + ay; D[i++] = u0; D[i++] = v0; D[i++] = a; D[i++] = d;
+    D[i++] = x + bx; D[i++] = y + by; D[i++] = u1; D[i++] = v0; D[i++] = a; D[i++] = d;
+    D[i++] = x - ax; D[i++] = y - ay; D[i++] = u1; D[i++] = v1; D[i++] = a; D[i++] = d;
+    D[i++] = x + ax; D[i++] = y + ay; D[i++] = u0; D[i++] = v0; D[i++] = a; D[i++] = d;
+    D[i++] = x - ax; D[i++] = y - ay; D[i++] = u1; D[i++] = v1; D[i++] = a; D[i++] = d;
+    D[i++] = x - bx; D[i++] = y - by; D[i++] = u0; D[i++] = v1; D[i++] = a; D[i++] = d;
+    glN++;
+  }
+  function glDraw() {
+    if (!gl) return;
+    if (gl.isContextLost()) { glN = 0; return; }
+    if (glN === 0) { if (glShown) { gl.clear(gl.COLOR_BUFFER_BIT); glShown = false; } return; }
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, glData.subarray(0, glN * 36));
+    gl.drawArrays(gl.TRIANGLES, 0, glN * 6);
+    glShown = true; glN = 0;
+  }
+  glCanvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); glTex = null; sheetsFor = null; for (const c of chips) if (!c.floor) c.img = null; });
+  glCanvas.addEventListener("webglcontextrestored", () => { glInit(); glSize(); sheetsFor = null; buildSheets(); });
+  glInit();
+  // painted while the page is idle (after the type has loaded), long before the flood needs them
+  function prefill() {
+    const ric = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    const mine = chips;
+    ric(() => { if (chips === mine && (!document.fonts || document.fonts.status === "loaded")) buildSheets(); }, { timeout: 2500 });
+  }
+
+
+  // ---------------- frame 1: the line's own tasks, in a pile that won't sit still ----------------
+  // Each card rests on the one below, so a sway at the bottom carries all the way up.
+  // [text, meta, rests on (index, -1 = the floor), dx from the centre or the card below, tilt, sway]
+  const PILE = [
+    ["Chase the unpaid invoice", META[2], -1, -480, 0.07, 0.003, "stray"],
+    ["Post the job description", null, -1, 490, -0.06, 0.003, "stray"],
+    ["Update the pitch deck", META[3], -1, -175, -0.03, 0.006],
+    ["Plan the Meta ads", null, -1, 30, 0.02, 0.005],
+    ["Screen 6 candidates", META[4], -1, 235, 0.035, 0.006],
+    ["Launch the campaign", META[1], 2, 55, 0.045, 0.014],
+    ["Reply to 14 DMs", null, 3, -10, -0.05, 0.016],
+    ["Cold emails: batch 3", META[5], 6, -38, 0.04, 0.02],
+    ["Send the investor update", META[0], 7, 0, -0.01, 0, "top"], // half over the edge
+  ];
+  function buildPile(k) {
+    const phone = W < 700, kp = phone ? 0.86 : k; // phone cards are bigger than the flood's
+    const u = phone ? 0.5 * kp : Math.min(1, W / 900) * k;
+    const now = performance.now() / 1000;
+    const out = [];
+    PILE.forEach(([text, meta, parent, dx, rot, amp, role], i) => {
+      if (role === "stray" && W < 900) return;
+      const sp = makeSprite(text, meta, kp);
+      const c = {
+        ...sp, k: kp, floorY: phone ? H - 26 : H + 4 * k, floor: true, top: role === "top", parent: parent < 0 ? null : out.find((o) => o.src === parent),
+        src: i, dx: dx * u, rot, amp, speed: 1.4 + hash01("ps" + i) * 0.8, phase: hash01("pp" + i) * TAU,
+        node: nodes[(i * 7 + 3) % nodes.length], overdue: !!(meta && meta[2]),
+        x: 0, y: 0, cx: 0, cy: 0, ox: 0, oy: 0, ang: 0, land: 1,
+        size: 1, born: -1, leave: 0.47 + hash01("pl" + i) * 0.08,
+        landAt: 0.35 + out.length * 0.26, // they land one by one, bottom first
+      };
+      c.level = c.parent ? c.parent.level + 1 : 0;
+      // a resize must not replay the landings (or the whole pile shudders at once)
+      c.landed = now - T0 - c.landAt > 0.24;
+      out.push(c);
+    });
+    const top = out.find((c) => c.top);
+    if (top) top.dx = top.parent.w / 2 - top.w * 0.02; // its middle sits right on the corner below
+    return out;
+  }
+
+  // the top card leans out, hangs there trembling, and drops back; every few seconds, again
+  function teeter(t) {
+    const T = 3.4, tau = (((t - T0 - 2.6) % T) + T) % T;
+    let a;
+    if (tau < 0.7) a = 0.19 * ease(tau / 0.7);
+    else if (tau < 0.95) a = 0.19 + 0.012 * Math.sin((tau - 0.7) * 40);
+    else a = 0.19 * Math.exp(-(tau - 0.95) * 4.5) * Math.cos((tau - 0.95) * 10);
+    return 0.035 + a + 0.012 * Math.sin(t * 2.1);
+  }
+
+  function solvePile(time, p) {
+    const fall = seg(p, 0.03, 0.1); // the first scroll tips the top card off
+    if (prevFall < 0.97 && fall >= 0.97) jolt = Math.min(1.6, jolt + 0.9);
+    prevFall = fall;
+    pileTop = H;
+    for (const c of pile) {
+      const since = time - T0 - c.landAt;
+      c.land = c.landed ? 1 : clamp(since / 0.24, 0, 1);
+      if (!c.landed && c.land >= 1) { c.landed = true; jolt = Math.min(1.6, jolt + 0.55); }
+      const sway = Math.sin(time * c.speed + c.phase) + 0.35 * Math.sin(time * c.speed * 2.3 + c.phase * 1.7);
+      const shake = jolt * 0.03 * Math.sin(time * 23 + c.phase) * (c.level + 1) * 0.5;
+      let own = c.rot + sway * c.amp + shake;
+      if (c.top) own += teeter(time) + (1 - teeter(time)) * ease(clamp(fall / 0.45, 0, 1));
+      const P = c.parent;
+      if (!P) {
+        c.ang = own; c.ox = W / 2 + c.dx; c.oy = c.floorY; // bottom-centre, on the floor
+      } else {
+        // the point it rests on, along the top edge of the card below
+        const pv = c.top ? P.w / 2 - 4 : c.dx;
+        const sa = Math.sin(P.ang), ca = Math.cos(P.ang);
+        const qx = P.ox + pv * ca + P.h * sa, qy = P.oy + pv * sa - P.h * ca;
+        c.ang = P.ang + own;
+        c.ox = qx - (pv - c.dx) * Math.cos(c.ang); c.oy = qy - (pv - c.dx) * Math.sin(c.ang);
+      }
+      // landing: it drops the last few pixels, and everything above follows it
+      c.oy -= Math.pow(1 - c.land, 2) * 46 * c.k;
+      c.cx = c.ox + (c.h / 2) * Math.sin(c.ang); c.cy = c.oy - (c.h / 2) * Math.cos(c.ang);
+      if (c.top && fall > 0.45) {
+        // past the point of no return: it slides off the corner and lands on the floor
+        const g = (fall - 0.45) / 0.55, gx = 1 - Math.pow(1 - g, 2);
+        const x1 = Math.min(c.ox + c.w * 0.62, W - c.w * 0.3), y1 = c.floorY - c.h * 0.5, a1 = 0.16;
+        c.cx += (x1 - c.cx) * gx; c.cy += (y1 - c.cy) * g * g;
+        c.ang += (a1 - c.ang) * gx;
+      }
+      if (c.land > 0 && !c.top) pileTop = Math.min(pileTop, c.cy - c.h / 2);
+    }
+  }
+
+  // Every name is drawn once into one sheet: its page-black bed and its ink, side by side. Each
+  // frame just stamps them with an alpha (two image draws), instead of laying out and outlining
+  // 38 strings of type every frame. Same look: bed at 0.78 of the name's alpha, ink on top.
+  let labelSheet = null;
+  function measureLabels() {
+    const fit = [];
+    for (const n of nodes) {
+      n.fs = labelSize(n) * LS(); n.font = FACE(n.tier === 0 ? 600 : 500, n.fs);
+      ctx.font = n.font; n.lw = ctx.measureText(n.label).width;
+      const pad = 3;
+      n.sw = Math.ceil(n.lw + pad * 2); n.sh = Math.ceil(n.fs * 1.4 + pad * 2);
+      fit.push(n);
+    }
+    // shelf-pack: [bed | ink] per name, rows of device pixels so nothing bleeds between them
+    const maxW = 1024, gap = 2;
+    let x = 0, y = 0, row = 0;
+    for (const n of fit) {
+      const w = Math.ceil(n.sw * dpr) * 2 + gap * 2, h = Math.ceil(n.sh * dpr) + gap;
+      if (x + w > maxW) { x = 0; y += row; row = 0; }
+      n.sx = x; n.sy = y; x += w; row = Math.max(row, h);
+    }
+    const c = document.createElement("canvas");
+    c.width = maxW; c.height = Math.max(1, y + row);
+    const g = c.getContext("2d");
+    g.textAlign = "center"; g.textBaseline = "top";
+    for (const n of fit) {
+      const dw = Math.ceil(n.sw * dpr);
+      g.font = n.font;
+      g.setTransform(dpr, 0, 0, dpr, n.sx, n.sy);
+      g.lineWidth = 3.5; g.strokeStyle = "#0a0a0a"; g.strokeText(n.label, n.sw / 2, 3);
+      g.setTransform(dpr, 0, 0, dpr, n.sx + dw + gap, n.sy);
+      g.fillStyle = n.live ? "#ffb3ab" : n.tier >= 2 ? "#c7ccd4" : "#f3f4f6"; g.fillText(n.label, n.sw / 2, 3);
+    }
+    labelSheet = c;
+    placeAt = -1e9; // re-place with the new sizes
+  }
+
+  function resize() {
+    const stage = canvas.parentElement;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const nd = Math.min(devicePixelRatio || 1, 1.5);
+    if (w === W && h === H && nd === dpr) return;
+    W = w; H = h; dpr = nd;
+    // ~1.1 : 1, about what the product's brain panel is; clear of the nav at the top
+    BH = Math.min(H - 92, 940);
+    BW = Math.min(W - 32, BH * 1.22);
+    if (W < 700) BH = Math.min(H - 190, BW * 1.45); // phones: boxy but tall, so the ring has room
+    else if (BW < BH * 0.9) BH = BW / 0.9;
+    BX = (W - BW) / 2; BY = Math.max(66, (H - BH) / 2 + 14);
+    S = clamp(Math.min(BW, BH) / 300, 0.82, 1.75);
+    if (W >= 700) {
+      // bigger (7 Dec): a slightly larger box and much larger dots and names, with the ring kept
+      // tight, so it grows without opening up empty space
+      BH = H - 84; BW = Math.min(W - 32, BH * 1.28);
+      BX = (W - BW) / 2; BY = Math.max(58, (H - BH) / 2 + 6);
+      S = clamp(Math.min(BW, BH) / 300, 0.82, 2.3);
+    }
+    if (W < 700) {
+      // phones: edge to edge and tall, above the box, which sits low where the thumb is
+      BW = W - 12; BH = H - 250; BX = 6; BY = 70;
+      S = clamp(Math.min(BW, BH) / 300, 0.82, 1.3);
+    }
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    glSize();
+    {
+      // the vignette the canvas used to draw: clear inside 0.22 of the short side, out to 0.72 of the long
+      const r0 = Math.min(W, H) * 0.22, r1 = Math.max(W, H) * 0.72;
+      vigEl.style.background = `radial-gradient(circle at 50% 50%, rgba(10,10,10,0) ${r0}px, rgba(26,7,6,0.45) ${r0 + (r1 - r0) * 0.6}px, rgba(42,8,6,0.85) ${r1}px)`;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layoutBrain(); measureLabels(); buildChips();
+    const lr = lineEl.querySelector("p").getBoundingClientRect();
+    lineBottom = lr.bottom - stage.getBoundingClientRect().top;
+  }
+
+  // Scroll → story. Mess to brain (story 0.46–0.80: the gathering, the light, the forming) gets
+  // about 3.9× the scroll per unit of story that the line, the flood and the box get. 9 Dec: the
+  // full light (0.735–0.755), where the one-liner sits, gets 2 more screens (2.6 in all); every other
+  // stretch keeps exactly the scroll it had (the film grew from 1700vh to 1900vh to pay for it).
+  const WARP = [[0, 0], [0.22471, 0.46], [0.68029, 0.735], [0.82833, 0.755], [0.90287, 0.8], [1, 1]];
+  function warp(q) {
+    for (let i = 1; i < WARP.length; i++) {
+      const [q0, p0] = WARP[i - 1], [q1, p1] = WARP[i];
+      if (q <= q1) return p0 + ((p1 - p0) * (q - q0)) / (q1 - q0);
+    }
+    return 1;
+  }
+  function progress() {
+    if (reduce) return 1;
+    if (frozenP !== null) return frozenP;
+    if (typeof window.__filmP === "number") return window.__filmP; // debug: freeze a story frame
+    if (typeof window.__filmQ === "number") return warp(window.__filmQ); // debug: a raw scroll position
+    const top = film.getBoundingClientRect().top;
+    const span = film.offsetHeight - innerHeight - innerHeight * HOLD;
+    return span > 0 ? warp(clamp(-top / span, 0, 1)) : 1;
+  }
+
+  // ---------------- brain motion ----------------
+  // drift, plus a spring that pulls a dragged node back home (the product's constants)
+  const K_HOME = 34, DAMP = 5.2;
+  function stepBrain(t, dt = 0) {
+    const fr = Math.exp(-DAMP * dt);
+    for (const n of nodes) {
+      const amp = n.tier === 0 ? 2 : 6;
+      n.bx = n.hx + Math.sin(t * 0.5 + n.phase) * amp;
+      n.by = n.hy + Math.cos(t * 0.42 + n.phase) * amp;
+      if (n !== drag && dt > 0) {
+        n.vx += -n.ox * K_HOME * dt; n.vy += -n.oy * K_HOME * dt;
+        n.vx *= fr; n.vy *= fr;
+        n.ox += n.vx * dt; n.oy += n.vy * dt;
+      }
+      n.x = n.bx + n.ox; n.y = n.by + n.oy;
+    }
+  }
+  function fireThought(target) {
+    const pool = Math.random() < 0.6 ? nodes.filter((n) => n.live) : nodes.filter((n) => n.tier === 2);
+    let n = target || pool[(Math.random() * pool.length) | 0];
+    const path = [];
+    while (n) { path.push(n); n = n.parent ? byId[n.parent] : null; }
+    for (let i = 0; i < path.length - 1; i++) pulses.push({ a: path[i], b: path[i + 1], delay: i * 0.16, t: 0, dur: 0.55 + Math.random() * 0.2 });
+    path[0].ex = Math.min(1.4, path[0].ex + 0.5);
+  }
+  const nodeR = (n) => R[n.tier] * S * (1 + n.ex * 0.5);
+
+  // ---------------- labels: every node named, hub first, then departments, then the rest ----------------
+  // A bed of page-black under each name so the strands never fray the type (the product's rules).
+  // The red ones (waiting on you) are named before the other thoughts, so they never lose their place.
+  // Stores each name's spot relative to its dot (n.lab), or null when it doesn't fit.
+  let placeAt = -1e9, placeKey = "";
+  function placeLabels(hintRect) {
+    const placed = (askRect && boxIn > 0.3 ? [askRect] : []).concat(hintRect ? [hintRect] : []);
+    const hits = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    const dots = nodes.map((m) => ({ n: m, l: m.x - m._r - 2, r: m.x + m._r + 2, t: m.y - m._r - 2, b: m.y + m._r + 2 }));
+    // names may use a little of the margin beside the brain (never past the screen's edge)
+    const L0 = Math.max(8, BX - 40 * S), R0 = Math.min(W - 8, BX + BW + 40 * S);
+    const inBox = (bx) => bx.l >= L0 && bx.r <= R0 && bx.t >= BY - 10 && bx.b <= BY + BH + 10;
+    const fits = (bx, n) => inBox(bx) && !placed.some((q) => hits(bx, q)) && !dots.some((d) => d.n !== n && hits(bx, d));
+    // every place a name may go, nearest first
+    const slotsFor = (n) => {
+      const fs = n.fs;
+      let w = n.lw;
+      if (n.tier === 1 && n === hover) { ctx.font = n.font; w = ctx.measureText(n.label + "  →").width; }
+      const cl = (x) => clamp(x, L0 + w / 2 + 6, R0 - w / 2 - 6);
+      const mk = (x, y) => ({ n, x, y, l: x - w / 2 - 5, r: x + w / 2 + 5, t: y - 3, b: y + fs + 3 });
+      const gap = n._r + 3 * S;
+      const slots = [
+        mk(cl(n.x), n.y + gap), mk(cl(n.x), n.y - gap - fs),
+        mk(n.x + gap + w / 2 + 2, n.y - fs / 2), mk(n.x - gap - w / 2 - 2, n.y - fs / 2),
+      ];
+      if (n.tier === 2) {
+        // a thought tries harder before going unnamed (9 Dec: every thought, not only the red ones):
+        // nudged to either side, beside and a little up or down, then a step further out
+        for (const dx of [-w * 0.38, w * 0.38]) slots.push(mk(cl(n.x + dx), n.y + gap), mk(cl(n.x + dx), n.y - gap - fs));
+        for (const dy of [-fs * 0.9, fs * 0.9]) slots.push(mk(n.x + gap + w / 2 + 2, n.y - fs / 2 + dy), mk(n.x - gap - w / 2 - 2, n.y - fs / 2 + dy));
+        for (const dy of [gap * 2 + fs * 0.4, -(gap * 2 + fs * 1.4)])
+          for (const dx of [0, -w * 0.38, w * 0.38]) slots.push(mk(cl(n.x + dx), n.y + dy));
+      }
+      return slots;
+    };
+    const put = (n, box) => { placed.push(box); n.lab = { dx: box.x - n.x, dy: box.y - n.y }; };
+    named = [];
+    const left = [];
+    for (const n of ORDER) {
+      n.lab = null;
+      const slots = slotsFor(n);
+      let box = slots.find((b) => fits(b, n));
+      // last resort for a red one: it may sit over another thought's dot, never over a name
+      if (!box && n.live) box = slots.find((b) => inBox(b) && !placed.some((q) => hits(b, q)) && !dots.some((d) => d.n.tier < 2 && hits(b, d)));
+      if (!box && n.tier === 0) box = slots[0];
+      if (!box) { if (n.tier === 2) left.push(n); continue; }
+      put(n, box); named.push(n.id);
+    }
+    // a thought still unnamed asks one named neighbour in the way to move to another of its places
+    for (const n of left) {
+      for (const b of slotsFor(n)) {
+        if (!inBox(b) || dots.some((d) => d.n !== n && hits(b, d))) continue;
+        const inWay = placed.filter((q) => hits(b, q));
+        if (inWay.length !== 1 || !inWay[0].n || inWay[0].n.tier !== 2) continue;
+        const q = inWay[0], m = q.n;
+        placed.splice(placed.indexOf(q), 1); placed.push(b);
+        const alt = slotsFor(m).find((c) => fits(c, m));
+        placed.pop();
+        if (!alt) { placed.push(q); continue; }
+        put(m, alt); put(n, b); named.push(n.id);
+        break;
+      }
+    }
+  }
+
+  // ---------------- draw ----------------
+  function draw(p, time) {
+    ctx.clearRect(0, 0, W, H);
+
+    const nodeIn = smooth(0.53, 0.7, p);
+    const edgeIn = smooth(0.64, 0.75, p);
+    const ambient = smooth(0.84, 0.94, p);
+    const labelIn = smooth(0.76, 0.82, p) * (1 - 0.2 * ambient);
+    // the hub swells as the last tasks reach it, just before the light pours out of it
+    const flare = smooth(0.6, 0.71, p) * (1 - smooth(0.75, 0.8, p));
+    ctx.save();
+    // Colour goes in as a plain hex and the fade as globalAlpha: a fresh "rgba(…)" string per dot
+    // made the canvas parse CSS colour text thousands of times a second.
+    const A0 = 1 - ambient * 0.08;
+    ctx.globalAlpha = A0;
+
+    // no panel: the brain keeps the product's boxy proportions, nothing is drawn around it
+    const hintA = smooth(0.8, 0.85, p) * (W < 700 ? 1 - boxIn : 1); // on phones the box takes its place
+    if (hintA > 0) {
+      ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.font = FACE(500, 12.5);
+      ctx.fillStyle = rgba("#8b919c", 0.75 * hintA);
+      ctx.fillText(TOUCH ? "Tap a department to open it." : "Drag a dot. Tap a department to open it.", BX + BW / 2, H - 22);
+    }
+    const hintRect = hintA > 0 ? { l: BX + BW / 2 - 140, r: BX + BW / 2 + 140, t: H - 34, b: H - 10 } : null;
+
+    if (nodeIn > 0) {
+      // edges: straight strands, as in the product. The resting ones go out as one path per
+      // department; only the lit ones (a pulse or the pointer nearby) are drawn one by one.
+      const calm = {};
+      for (const [aid, bid] of edges) {
+        const a = byId[aid], b = byId[bid];
+        const lit = Math.max(a.ex, b.ex);
+        if (lit < 0.01) { (calm[a.group] || (calm[a.group] = [])).push(a, b); continue; }
+        ctx.strokeStyle = GROUPS[a.group]; ctx.globalAlpha = A0 * (0.22 + lit * 0.4) * edgeIn;
+        ctx.lineWidth = (0.8 + lit * 1.2) * S;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      ctx.lineWidth = 0.9 * S; ctx.globalAlpha = A0 * 0.22 * edgeIn;
+      for (const g in calm) {
+        const v = calm[g];
+        ctx.strokeStyle = GROUPS[g]; ctx.beginPath();
+        for (let i = 0; i < v.length; i += 2) { ctx.moveTo(v[i].x, v[i].y); ctx.lineTo(v[i + 1].x, v[i + 1].y); }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = A0;
+      for (const s of pulses) {
+        if (s.delay > 0) continue;
+        const t = clamp(s.t, 0, 1);
+        const x = s.a.x + (s.b.x - s.a.x) * t, y = s.a.y + (s.b.y - s.a.y) * t;
+        const tt = Math.max(0, t - 0.16);
+        const tx = s.a.x + (s.b.x - s.a.x) * tt, ty = s.a.y + (s.b.y - s.a.y) * tt;
+        const fade = Math.sin(t * Math.PI) * edgeIn;
+        const tg = ctx.createLinearGradient(tx, ty, x, y);
+        tg.addColorStop(0, rgba("#b4e88a", 0)); tg.addColorStop(1, rgba("#b4e88a", 0.6 * fade));
+        ctx.strokeStyle = tg; ctx.lineWidth = 2 * S;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+        const hg = ctx.createRadialGradient(x, y, 0, x, y, 7 * S);
+        hg.addColorStop(0, rgba("#eafbdc", 0.95 * fade)); hg.addColorStop(1, rgba("#91d45f", 0));
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(x, y, 7 * S, 0, TAU); ctx.fill();
+      }
+      for (const n of nodes) {
+        const col = n.live ? RED : GROUPS[n.group];
+        const hub = n.tier === 0;
+        const breath = n.live ? 0.5 + 0.5 * Math.sin(time * 2.4 + n.phase) : 0;
+        const r = nodeR(n) * (hub ? 1 + 0.05 * Math.sin(time * 1.6) : 1);
+        const glow = (hub ? 1 + flare * 3 : n.tier === 1 ? 0.45 : 0) + n.ex + breath;
+        if (glow > 0.03) {
+          const haloR = r + (hub ? 26 + flare * 120 : 11) * S + n.ex * 12 * S + breath * 8 * S;
+          const hg = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, haloR);
+          hg.addColorStop(0, rgba(n.live ? RED : col, (0.05 + glow * 0.16) * nodeIn));
+          hg.addColorStop(1, rgba(col, 0));
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(n.x, n.y, haloR, 0, TAU); ctx.fill();
+        }
+        // 9 Dec, the founder ("add colours to these nodes"): full colour, so every branch reads as its
+        // department at a glance; the departments a touch brighter than their thoughts
+        const base = (hub ? 0.98 : n.tier === 1 ? 1 : n.kids ? 0.95 : 0.9) * nodeIn;
+        if (n.tier >= 2 && n.ex < 0.02) { ctx.fillStyle = col; ctx.globalAlpha = A0 * base; }
+        else {
+          const cg = ctx.createRadialGradient(n.x - r * 0.3, n.y - r * 0.3, 0, n.x, n.y, r);
+          cg.addColorStop(0, rgba(lighten(col), clamp(base + n.ex * 0.5, 0, 1)));
+          cg.addColorStop(1, rgba(col, clamp(base + n.ex * 0.4, 0, 1)));
+          ctx.fillStyle = cg;
+        }
+        ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, TAU); ctx.fill();
+        ctx.globalAlpha = A0;
+        if (hub) { ctx.lineWidth = 1.5 * S; ctx.strokeStyle = rgba("#eafbdc", 0.6 * nodeIn); ctx.stroke(); }
+        if (n.tier === 1) {
+          // a ring says "this opens": the department's colour at rest, lime under the pointer
+          const on = n === hover ? 1 : 0;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r + (3 + on * 2) * S, 0, TAU);
+          ctx.lineWidth = (1 + on * 0.6) * S;
+          ctx.strokeStyle = on ? rgba(LIME, 0.9 * nodeIn) : rgba(col, 0.55 * nodeIn);
+          ctx.stroke();
+        }
+        n._r = r; n._breath = breath;
+      }
+      // labels (see placeLabels)
+      if (labelIn > 0.01) {
+        // where each name goes is worked out a few times a second (and at once when the pointer
+        // or the box changes it); between times every name rides along with its dot
+        const nowMs = performance.now();
+        const key = (hover ? hover.id : "") + "|" + (askRect && boxIn > 0.3 ? 1 : 0) + (hintRect ? 1 : 0) + "|" + W + "x" + H;
+        if (key !== placeKey || nowMs - placeAt > (drag ? 50 : 160)) { placeLabels(hintRect); placeKey = key; placeAt = nowMs; }
+        const base = ctx.globalAlpha;
+        for (const n of ORDER) {
+          if (!n.lab) continue;
+          const lx = n.x + n.lab.dx, ly = n.y + n.lab.dy;
+          const rest = n.tier === 0 ? 0.9 : n.tier === 1 ? 0.55 : n.kids ? 0.5 : 0.3;
+          const la = clamp(rest + n.ex * 0.7 + n._breath * 0.4 + (n.tier === 1 ? 0.2 : 0), 0, 1) * labelIn;
+          if (n.tier === 1 && n === hover) {
+            // the hovered department says where it goes: drawn as type, it's only ever one
+            const text = n.label + "  →";
+            ctx.globalAlpha = base;
+            ctx.font = n.font; ctx.textAlign = "center"; ctx.textBaseline = "top";
+            ctx.lineWidth = 3.5; ctx.strokeStyle = rgba("#0a0a0a", 0.78 * la);
+            ctx.strokeText(text, lx, ly);
+            ctx.fillStyle = rgba(LIME, labelIn); ctx.fillText(text, lx, ly);
+            continue;
+          }
+          // snapped to the device pixel grid, so a stamped name is exactly as crisp as type
+          const dx = Math.round((lx - n.sw / 2) * dpr) / dpr, dy = Math.round((ly - 3) * dpr) / dpr;
+          const sw = Math.ceil(n.sw * dpr), sh = Math.ceil(n.sh * dpr);
+          ctx.globalAlpha = base * 0.78 * la;
+          ctx.drawImage(labelSheet, n.sx, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+          ctx.globalAlpha = base * la;
+          ctx.drawImage(labelSheet, n.sx + sw + 2, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+        }
+        ctx.globalAlpha = base;
+      }
+    }
+    ctx.restore();
+
+    // ---- tasks: the pile, then the flood, then all of it pulled into the brain ----
+    const crowd = smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p));
+    if (p < 0.75) solvePile(time, p);
+    let fill = "";
+    for (const c of chips) {
+      const appear = c.floor ? c.land : seg(p, c.born, c.born + 0.014);
+      if (appear <= 0) continue;
+      const go = ease(seg(p, c.leave, c.leave + 0.15));
+      if (go >= 1) continue;
+      const wob = (1 - go) * ((c.floor ? 0 : 1.2) + 2.4 * crowd); // restless, and worse as it fills
+      const sx = (c.floor ? c.cx : c.x) + Math.sin(time * 1.3 + c.phase) * wob;
+      const sy = (c.floor ? c.cy : c.y) + Math.cos(time * 1.1 + c.phase) * wob;
+      const x = sx + (c.node.x - sx) * go;
+      const y = sy + (c.node.y - sy) * go;
+      const cardA = (c.floor ? Math.min(1, appear * 2.5) : appear) * (1 - smooth(0.25, 0.75, go));
+      // lands slightly too big, then settles: each one arrives with a thud
+      const land = 1 + (c.floor ? 0.06 : 0.12) * (1 - appear);
+      const scale = c.size * land * (1 - 0.8 * go);
+      const buried = clamp((p - (c.floor ? 0.1 : c.born)) / 0.16, 0, 1) * 0.68 * (1 - go);
+      const dotA = smooth(0.3, 0.7, go) * (1 - smooth(0.9, 1, go));
+      if (!c.floor) paintCard(c);
+      if (!c.floor && glOn()) {
+        if (cardA > 0.01) {
+          // the quad reaches one sheet pixel past the card on every side, into the clear gap
+          // around it, so its tilted edges come out smooth
+          const a = c.rot * (1 - go), q = (c.w / c.sw) * scale;
+          glQuad(x, y, (c.sw / 2 + 1) * q, (c.sh / 2 + 1) * q, Math.cos(a), Math.sin(a), c.sx - 1, c.sy - 1, c.sw + 2, c.sh + 2, cardA, buried > 0.02 ? buried : 0);
+        }
+        if (dotA > 0.01) {
+          const d = c.dots[c.node.group], r = c.dotD / (2 * c.f);
+          glQuad(x, y, r, r, 1, 0, d[0], d[1], c.dotD, c.dotD, 0.9 * dotA, 0);
+        }
+        continue;
+      }
+      if (cardA > 0.01) {
+        // one matrix per card (no save/translate/rotate/scale/restore)
+        const a = (c.floor ? c.ang : c.rot) * (1 - go), m = dpr * scale, cs = Math.cos(a) * m, sn = Math.sin(a) * m;
+        ctx.setTransform(cs, sn, -sn, cs, x * dpr, y * dpr);
+        ctx.globalAlpha = cardA;
+        // the pile has weight: each card throws a soft shadow on the one below, until the flood
+        // has buried it (a shadowed draw is costly, and by then it can't be seen)
+        const shade = c.floor && go < 0.3 ? 1 - smooth(0.14, 0.24, p) : 0;
+        const shadow = shade > 0.01;
+        if (shadow) { ctx.shadowColor = shade > 0.99 ? "rgba(0,0,0,0.6)" : rgba("#000000", 0.6 * shade); ctx.shadowBlur = 16; ctx.shadowOffsetY = 5; }
+        ctx.drawImage(c.img, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
+        if (shadow) ctx.shadowColor = "rgba(0,0,0,0)";
+        if (buried > 0.02) {
+          // sinking into the dark: page-black over the card (square corners only ever land on
+          // the black page or another sunk card, where they can't be seen)
+          ctx.globalAlpha = cardA * buried;
+          if (fill !== "#0a0a0a") ctx.fillStyle = fill = "#0a0a0a";
+          ctx.fillRect(-c.w / 2 + 0.5, -c.h / 2 + 0.5, c.w - 1, c.h - 1);
+        }
+      }
+      if (dotA > 0.01) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalAlpha = 0.9 * dotA;
+        const d = c.dots && c.dots[c.node.group];
+        if (d) ctx.drawImage(c.img, d[0], d[1], c.dotD, c.dotD, x - c.dotR, y - c.dotR, c.dotD / c.f, c.dotD / c.f);
+        else {
+          const col = GROUPS[c.node.group];
+          if (fill !== col) ctx.fillStyle = fill = col;
+          ctx.beginPath(); ctx.arc(x, y, 3.2 * S, 0, TAU); ctx.fill();
+        }
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    glDraw();
+
+    // ---- the walls close in, warm red at the edges, while it's crowded: see #vig ----
+  }
+
+  // ---------------- DOM layers ----------------
+  // A style is written only when its value changes, so a still frame touches nothing on the page
+  // (writing, then measuring, every frame made the browser re-lay the page out every frame).
+  const op = (v) => String(Math.round(v * 1000) / 1000);
+  function css(node, prop, v) {
+    const k = node.__css || (node.__css = {});
+    if (k[prop] !== v) { k[prop] = v; node.style[prop] = v; }
+  }
+  function txt(node, v) { if (node.__txt !== v) { node.__txt = v; node.textContent = v; } }
+  const formEl = askEl.querySelector("form");
+  let askKey = "", onState = null, barLit = false;
+  function setLayers(p) {
+    if (reduce) return;
+    css(lineEl, "opacity", op(1 - smooth(0.3, 0.42, p)));
+    css(limeEl, "opacity", op(1 - smooth(0.08, 0.24, p)));
+    css(cueEl, "opacity", op(1 - smooth(0.0, 0.04, p)));
+    if (pileTop < H && lineBottom) { css(cueEl, "top", Math.round((lineBottom + pileTop) / 2 - 9) + "px"); css(cueEl, "bottom", "auto"); }
+    // the tally: counts every card that has landed
+    let open = 0, over = 0;
+    for (const c of chips) if (p >= c.born) { open++; if (c.overdue) over++; }
+    css(tallyEl, "opacity", op(smooth(0.13, 0.17, p) * (1 - smooth(0.47, 0.52, p))));
+    css(vigEl, "opacity", op(smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p))));
+    txt(openN, open); txt(overN, over);
+    // the light: a circle of lime grows out of the hub until it covers the page, holds, then lifts
+    const grow = smooth(0.685, 0.735, p), lift = smooth(0.755, 0.8, p);
+    if (grow > 0 && lift < 1) {
+      const hx = byId.co.x || W / 2, hy = byId.co.y || H / 2;
+      const far = Math.hypot(Math.max(hx, W - hx), Math.max(hy, H - hy)) * 1.25;
+      const r = far * ease(grow);
+      // the disc is 200px across with its solid part ending at 72%, as the old mask did
+      css(washDisc, "transform", `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${(r / 100).toFixed(4)})`);
+      css(washEl, "opacity", op(1 - lift));
+      css(washEl, "visibility", "visible");
+      // the one-liner comes up once the lime has covered the page, and leaves with it as it lifts
+      const say = smooth(0.726, 0.737, p);
+      css(wlineEl, "opacity", op(say));
+      css(wlineEl, "transform", `translateY(${(Math.round((1 - say) * 16 * 10) / 10)}px)`);
+    } else css(washEl, "visibility", "hidden");
+    const lit = grow > 0.9 && lift < 0.5;
+    if (barEl && lit !== barLit) { barLit = lit; barEl.classList.toggle("lit", lit); }
+    boxIn = smooth(0.88, 0.96, p);
+    // never quite 0: a layer at 0 isn't painted, and painting it on arrival cost a dropped frame
+    css(wellEl, "opacity", op(Math.max(0.002, boxIn)));
+    // under the hub's name, not on top of it
+    const off = W < 700 ? Math.round(H - 104 - H / 2) : Math.round(byId.co.hy + 92 - H / 2);
+    const lift2 = Math.round((1 - boxIn) * 14 * 10) / 10;
+    css(wellEl, "transform", `translateY(${off}px)`);
+    css(askEl, "opacity", op(Math.max(0.002, boxIn)));
+    css(askEl, "transform", `translateY(${off + lift2}px)`);
+    if (boxIn > 0.3) {
+      // measured only when the box has actually moved (or the window changed)
+      const key = off + "|" + lift2 + "|" + W + "x" + H;
+      if (key !== askKey || !askRect) {
+        askKey = key;
+        const f = formEl.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+        askRect = { l: f.left - c.left - 8, r: f.right - c.left + 8, t: f.top - c.top - 8, b: f.bottom - c.top + 8 };
+      }
+    } else askRect = null;
+    const on = boxIn > 0.6;
+    if (on !== onState) { onState = on; askEl.classList.toggle("on", on); }
+  }
+
+  // ---------------- loop ----------------
+  // The film glides after the scroll instead of jumping with each wheel notch.
+  // (Debug frames and reduced motion are shown exactly, never eased.)
+  let shownP = null, lastPaint = 0;
+  const exact = () => reduce || frozenP !== null || typeof window.__filmP === "number" || typeof window.__filmQ === "number";
+  function storyP(dt) {
+    const target = progress();
+    if (shownP === null || exact()) return (shownP = target);
+    shownP += (target - shownP) * (1 - Math.exp(-dt * 4.5));
+    if (Math.abs(target - shownP) < 0.0002) shownP = target;
+    return shownP;
+  }
+
+  // Past the film (the sections under it), the brain isn't on screen: it stops drawing, so scrolling
+  // the sections costs nothing extra. It settles on its final frame first, so the light can never be
+  // left over the page.
+  let filmOn = true, parked = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { filmOn = es[es.length - 1].isIntersecting; if (filmOn) parked = false; }).observe(film);
+  // a jump of more than two screens (a bar link, the End key) shows where you landed, not a fast-forward
+  let lastY = scrollY;
+  addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - lastY) > innerHeight * 2) shownP = null; lastY = y; }, { passive: true });
+  // the bar gets a floor of its own (dark glass) as "What we do" rises over the brain, before its
+  // words reach the bar, and keeps it through the sections. Where that happens is measured once (and
+  // on resize); each scroll only compares two numbers, so a jump straight past it (a bar link, the
+  // End key) still turns it on, which an observer on a marker would miss.
+  const paneEl = document.querySelector(".pane2") || el("sections");
+  if (barEl && paneEl) {
+    let floorY = 0, solid = null;
+    const checkFloor = () => { const on = scrollY + 72 > floorY; if (on !== solid) { solid = on; barEl.classList.toggle("solid", on); } };
+    const measureFloor = () => {
+      floorY = paneEl.getBoundingClientRect().top + scrollY + (paneEl.classList.contains("pane2") ? innerHeight * 0.45 : 0);
+      checkFloor();
+    };
+    addEventListener("scroll", checkFloor, { passive: true });
+    addEventListener("resize", measureFloor);
+    addEventListener("load", measureFloor);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureFloor);
+    measureFloor();
+  }
+
+  let last = performance.now(), thoughtClock = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!filmOn) {
+      if (!parked) { parked = true; shownP = progress(); setLayers(shownP); draw(shownP, now / 1000); }
+      last = now; return;
+    }
+    const dt = Math.min(0.08, (now - last) / 1000); last = now; lastPaint = performance.now();
+    const p = storyP(dt);
+    const t = now / 1000;
+    stepBrain(t, dt);
+    // once it's formed, it keeps thinking — often enough that you see it work
+    if (p > 0.78) { thoughtClock += dt; if (thoughtClock > 1.4) { thoughtClock = 0; fireThought(); } }
+    for (const s of pulses) {
+      if (s.delay > 0) s.delay -= dt;
+      else { s.t += dt / s.dur; if (s.t >= 0.5 && !s.hit) { s.hit = true; s.b.ex = Math.min(1.4, s.b.ex + 0.6); } }
+    }
+    pulses = pulses.filter((s) => s.t < 1);
+    for (const n of nodes) n.ex = Math.max(0, n.ex - dt * 1.1);
+    jolt *= Math.exp(-dt * 3.2);
+    setLayers(p);
+    draw(p, t);
+    if (p > 0.7 && !warmed) warmPages();
+  }
+
+  // A hidden tab never runs rAF, so scroll also paints directly.
+  // used when the frame loop isn't running (a background tab), and for pointer moves
+  // Scroll and pointer events land several times a frame; the frame loop already paints, so they
+  // only paint themselves when it has stalled (a background tab, a frozen debug frame).
+  function paintSoon() { if (filmOn && performance.now() - lastPaint > 100) paintNow(); }
+  function paintNow() { const p = performance.now() - lastPaint > 250 || shownP === null || exact() ? (shownP = progress()) : shownP; const t = performance.now() / 1000; stepBrain(t); setLayers(p); draw(p, t); }
+
+  // Back from a department page (index.html#brain) lands on the formed brain, not the top of the
+  // film; #hand does the same and puts the cursor in the box. Neither hash names an element.
+  const jumpTo = /^#(brain|hand)$/.test(location.hash) ? location.hash : null;
+  function jumpToEnd() {
+    if (!jumpTo) return;
+    scrollTo(0, film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD);
+    shownP = null;
+  }
+  jumpToEnd();
+  addEventListener("load", () => { jumpToEnd(); if (jumpTo === "#hand") el("task").focus({ preventScroll: true }); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { document.body.classList.remove("flying"); canvas.style.transform = ""; } });
+  resize();
+  if (reduce) { stepBrain(0); draw(1, 0); }
+  else { paintNow(); requestAnimationFrame(frame); }
+  addEventListener("resize", () => { resize(); paintNow(); });
+  addEventListener("scroll", paintSoon, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; resize(); paintNow(); });
+
+  // ---------------- interactions: the brain is touchable once it's formed ----------------
+  // Departments open their own pages: all five are built (Marketing first, the other four 7 Dec).
+  const PAGES = { marketing: "marketing.html", hiring: "hiring.html", pr: "pr.html", sales: "sales.html", ops: "ops.html" };
+  const BUILT = new Set(["marketing", "hiring", "pr", "sales", "ops"]);
+  // Once the brain has formed, the built pages and their type are fetched in the background, so a
+  // tap opens them at once (the same font address as marketing.html, so it's the same download).
+  const PAGE_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap";
+  let warmed = false;
+  function warmPages() {
+    if (warmed || reduce) return;
+    warmed = true;
+    const add = (attrs) => { const l = document.createElement("link"); Object.assign(l, attrs); document.head.appendChild(l); return l; };
+    // five pages now: hand them out one at a time when the main thread is idle, not in one burst
+    // while the light is still pouring
+    const queue = [...BUILT].map((id) => PAGES[id]);
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
+    const next = () => { const href = queue.shift(); if (!href) return; add({ rel: "prefetch", href }); setTimeout(() => idle(next, { timeout: 2000 }), 400); };
+    idle(next, { timeout: 2000 });
+    add({ rel: "stylesheet", href: PAGE_FONTS }).onload = () => {
+      if (document.fonts) for (const w of [400, 460]) document.fonts.load(`${w} 20px "Fraunces"`).catch(() => {});
+    };
+  }
+  function flyInto(n) {
+    if (reduce) { location.href = PAGES[n.id]; return; }
+    canvas.style.transformOrigin = `${n.x}px ${n.y}px`;
+    n.ex = 1.4;
+    document.body.classList.add("flying");
+    setTimeout(() => { location.href = PAGES[n.id]; }, 480); // the page crossfades in over the last of the flight
+  }
+  const toastEl = el("toast");
+  let toastT = 0;
+  function toast(html) {
+    toastEl.innerHTML = html; toastEl.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+  const live = () => progress() > 0.8;
+  function local(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function nodeAt(px, py) {
+    let best = null, bd = 1e9;
+    for (const n of nodes) {
+      const d = Math.hypot(px - n.x, py - n.y);
+      const hit = (n._r || 4) + (n.tier === 1 ? 22 : 13);
+      if (d < hit && d < bd) { best = n; bd = d; }
+    }
+    return best;
+  }
+  function neighbours(n) { return edges.filter(([a, b]) => a === n.id || b === n.id).map(([a, b]) => byId[a === n.id ? b : a]); }
+  let grab = [0, 0], downAt = null;
+  canvas.addEventListener("pointermove", (e) => {
+    if (!live()) { canvas.style.cursor = "default"; return; }
+    const [px, py] = local(e);
+    // a mouse that moves with no button held has let go somewhere we didn't hear: drop the node
+    if (drag && e.pointerType === "mouse" && e.buttons === 0) { letGo(); return; }
+    if (drag) {
+      // 1:1 under the finger, from where it was grabbed; past the brain's edge it resists more the
+      // further it goes, instead of stopping dead
+      const give = 110 * S, x = soft(px - grab[0], BX + 6, BX + BW - 6, give), y = soft(py - grab[1], BY + 6, BY + BH - 6, give);
+      drag.ox = x - drag.bx; drag.oy = y - drag.by; drag.vx = drag.vy = 0;
+      trail.push([performance.now(), x, y]); if (trail.length > 8) trail.shift();
+      paintSoon(); return;
+    }
+    const n = nodeAt(px, py);
+    if (n !== hover) {
+      hover = n;
+      if (n) {
+        n.ex = Math.min(1.4, n.ex + 0.7);
+        for (const m of neighbours(n)) pulses.push({ a: n, b: m, delay: 0, t: 0, dur: 0.5 });
+      }
+      paintSoon();
+    }
+    canvas.style.cursor = n ? (n.tier === 1 ? "pointer" : "grab") : "default";
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!live()) return;
+    const [px, py] = local(e);
+    downAt = [px, py];
+    const n = nodeAt(px, py);
+    if (n) { drag = n; grab = [px - n.x, py - n.y]; trail = [[performance.now(), n.x, n.y]]; canvas.setPointerCapture(e.pointerId); n.ex = Math.min(1.4, n.ex + 0.5); canvas.style.cursor = "grabbing"; }
+  });
+  // A let-go dot leaves at the speed the finger was moving (measured over the last ~80ms), so a flick
+  // throws it and the spring swings it home; a dot held still and let go just settles.
+  let trail = [];
+  const rb = (over, dim) => (over * dim * 0.55) / (dim + 0.55 * Math.abs(over));
+  const soft = (v, lo, hi, dim) => (v < lo ? lo - rb(lo - v, dim) : v > hi ? hi + rb(v - hi, dim) : v);
+  function throwSpeed() {
+    const now = performance.now(), last = trail[trail.length - 1];
+    if (!last || now - last[0] > 80) return [0, 0];
+    let first = last;
+    for (let i = trail.length - 1; i >= 0 && last[0] - trail[i][0] <= 80; i--) first = trail[i];
+    const dt = (last[0] - first[0]) / 1000;
+    if (dt < 0.008) return [0, 0];
+    let vx = (last[1] - first[1]) / dt, vy = (last[2] - first[2]) / dt;
+    const sp = Math.hypot(vx, vy), cap = 1100 * S;
+    if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+    return [vx * 0.7, vy * 0.7];
+  }
+  function release(e) {
+    if (!downAt) return;
+    const [px, py] = local(e);
+    const moved = Math.hypot(px - downAt[0], py - downAt[1]);
+    const n = drag; drag = null; downAt = null;
+    if (n && moved >= 5) [n.vx, n.vy] = throwSpeed();
+    trail = [];
+    if (moved < 5) {
+      if (n && BUILT.has(n.id)) flyInto(n);
+      else if (n && PAGES[n.id]) toast(`<b>${n.label}</b> gets its own page next.`);
+      else fireThought(n && n.tier > 0 ? n : undefined);
+    }
+    paintNow();
+  }
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
+  // A drag must never outlive the press: if the release lands outside the frame, the capture is
+  // lost, or the window loses focus, the node is dropped and springs home.
+  function letGo() {
+    if (!drag && !downAt) return;
+    drag = null; downAt = null; canvas.style.cursor = "default"; paintNow();
+  }
+  canvas.addEventListener("lostpointercapture", () => { if (drag) letGo(); });
+  addEventListener("pointerup", (e) => { if (e.target !== canvas) letGo(); });
+  addEventListener("blur", letGo);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) letGo(); });
+  canvas.addEventListener("pointerleave", () => { if (!drag) { hover = null; paintSoon(); } });
+  // "Hand Allya your first task" in the bar (and the phone sheet): inside the film it goes to the
+  // film's own box, as "Skip intro" used to; once you're past the film, to the box at the end.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#hand"]');
+    if (!a) return;
+    e.preventDefault();
+    const end = film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD;
+    const start = el("start");
+    if (start && scrollY > end + innerHeight) {
+      start.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      setTimeout(() => el("startTask").focus({ preventScroll: true }), reduce ? 0 : 700);
+      return;
+    }
+    scrollTo({ top: end, behavior: reduce ? "auto" : "smooth" });
+    setTimeout(() => el("task").focus({ preventScroll: true }), reduce ? 0 : 900);
+  });
+  // the box: handing Allya a task starts with an account, so it opens sign-up
+  el("askForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    el("note").textContent = "Opening sign-up…";
+    if (window.__go) window.__go("signup"); else location.href = "https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup";
+  });
+
+  // Debug handle for checking frames: __film.paint(0.5), __film.live()
+  window.__film = { nodes: () => nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, ox: n.ox })), paint: (p) => { window.__filmP = p; placeAt = -1e9; paintNow(); }, live: () => { delete window.__filmP; delete window.__filmQ; paintNow(); }, chips: () => chips.length, named: () => named.slice(), labs: () => nodes.filter((n) => n.lab).map((n) => ({ id: n.id, x: Math.round(n.x + n.lab.dx), y: Math.round(n.y + n.lab.dy), w: Math.round(n.lw), fs: n.fs })), pile: () => ({ T0, jolt, cards: pile.map((c) => [c.top, +c.ang.toFixed(3), c.land, Math.round(c.cx), Math.round(c.cy)]) }), replay: () => { T0 = performance.now() / 1000; for (const c of pile) c.landed = false; jolt = 0; } };
+})();
+</script>
+<script src="bar.js"></script>
+<script src="sections.js"></script>
+</body>
+</html>
