@@ -11,8 +11,9 @@ import argparse, datetime, json, pathlib, re, shutil, subprocess
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "about.html", "linkedin.html", "pricing.html",
-         "marketing.html", "sales.html", "hiring.html", "pr.html", "ops.html"]
-FILES = PAGES + ["bar.css", "bar.js", "sections.css", "sections.js",
+         "marketing.html", "sales.html", "hiring.html", "pr.html", "ops.html",
+         "how-it-works.html", "allya-vs-marketing-agency.html", "linkedin-ghostwriter-cost-india.html"]
+FILES = PAGES + ["bar.css", "bar.js", "sections.css", "sections.js", "thread.css",
                  "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "og.png",
                  "assets/zeroto10-logo.png"]
 

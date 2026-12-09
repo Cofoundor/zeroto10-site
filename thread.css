@@ -1,0 +1,148 @@
+/* Direction A, "The thread" (seo/06-design-directions.md, RECOMMENDED; built 9 Dec 2026 on site-v1).
+   Loaded after sections.css and switched on by .thread on the .sx wrapper, so a page opts in.
+   - The film's world continues: dark, the product's greys, lime = Allya at work / your yes, red = waiting on you.
+   - Each section gets its own composition; no numbered kickers, no italic-word headline tic, no framed column.
+   - Lime floods the page once (.t-lime), at the moment of your yes.
+   - Fraunces only for text Allya wrote (.t-voice, .t-post). Mono only for real data (times).
+   - Motion: opacity/transform once (sections.js .rv), nothing else; reduced motion = static.
+   The homepage's Services section (#services) is the founder's standard and is left exactly as it was. */
+.thread {
+  --lime-on: #2b4415; --dim: #5b616c;
+  --t-h2: clamp(40px, 5.6vw, 80px);
+}
+/* drop the framed column and its "+" marks; sections separate by space and ground, not hairlines */
+.thread::before, .thread section::before, .thread section::after, .thread .foot::before, .thread .foot::after { display: none; }
+.thread section { border-top: 0; padding-top: 144px; padding-bottom: 144px; }
+.thread section#services { border-top: 0; }
+.thread .t-in { position: relative; max-width: 1200px; margin: 0 auto; }
+
+/* type */
+.thread .t-h { margin: 0; font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; max-width: 14ch; text-wrap: balance; }
+.thread .t-h.wide { max-width: 18ch; }
+.thread .t-lede { margin: 24px 0 0; font-size: 20px; line-height: 1.55; color: var(--soft); max-width: 46ch; text-wrap: pretty; }
+.thread .t-small { font-size: 14px; color: var(--faint); }
+.thread .t-lime-t { color: var(--lime); }
+.thread .t-red-t { color: var(--red); }
+.thread .t-voice { font-family: var(--serif); font-weight: 400; }
+.thread .t-more { display: inline-flex; gap: 6px; margin-top: 32px; font-size: 16px; color: var(--fg); border-bottom: 1px solid var(--hair2); padding-bottom: 2px; transition: border-color 160ms var(--ease); }
+.thread .t-more:hover { border-color: var(--lime); }
+.thread .t-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* .t-split: statement beside the thing itself */
+.t-split { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+.t-split.rev { grid-template-columns: 7fr 5fr; }
+
+/* .t-vs: a chat tool's advice (dim, small) against the finished post (large, Allya's voice) */
+.t-vs { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; margin-top: 72px; align-items: start; }
+.t-chat { background: #0f0f0f; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 24px; color: var(--soft); font-size: 15px; line-height: 1.55; }
+.t-chat h3 { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--faint); }
+.t-chat .q { margin: 0 0 16px auto; width: max-content; max-width: 100%; background: var(--s3); color: var(--fg); padding: 8px 14px; border-radius: 12px; }
+.t-chat ol { padding-left: 20px; margin: 12px 0; }
+.t-chat p { margin: 0; }
+.t-post { background: var(--s1); border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
+.t-post-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--hair); font-size: 14px; }
+.t-post-bar .wdot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+.t-post-bar span { margin-left: auto; color: var(--faint); font-family: var(--mono); font-size: 13px; }
+.t-post-body { padding: 8px 24px 4px; font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--body); }
+.t-post-body p { margin: 12px 0; }
+.t-post .go { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px 18px; font-size: 13px; color: var(--soft); }
+
+/* .t-week: one example week, a day per row (Direction C's pattern, used once on the homepage) */
+.t-week { margin-top: 72px; border-top: 1px solid var(--hair); }
+.t-day { display: grid; grid-template-columns: 160px minmax(0, 1fr) minmax(0, 320px); gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.t-day dt { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.t-day dt small { display: block; font-family: var(--mono); font-size: 13px; color: var(--faint); font-weight: 400; letter-spacing: 0; margin-top: 4px; }
+.t-day .what { margin: 0; font-size: 18px; line-height: 1.5; color: var(--body); }
+.t-day .you { margin: 0; font-size: 15px; color: var(--soft); padding-left: 16px; border-left: 2px solid var(--red); }
+.t-day.yes .you { border-color: var(--lime); color: var(--fg); }
+.t-week-note { margin: 20px 0 0; font-size: 14px; color: var(--faint); }
+
+/* .t-tiles: what goes into the brain, six open tiles around a small brain */
+.t-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; margin-top: 72px; }
+.t-tiles div { padding: 28px 0; border-top: 1px solid var(--hair); }
+.t-tiles h3 { margin: 0 0 8px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; display: flex; align-items: center; gap: 12px; }
+.t-tiles h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(145, 212, 95, 0.14); }
+.t-tiles p { margin: 0; font-size: 16px; color: var(--soft); line-height: 1.55; }
+.t-point { margin: 64px 0 0; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.25; letter-spacing: -0.02em; max-width: 30ch; color: var(--fg); }
+.t-point span { color: var(--dim); }
+
+/* .t-lime: the page's one lime flood, at the moment of your yes */
+.thread section.t-lime { background: var(--lime); color: #0a0a0a; }
+.t-lime .t-lede { color: var(--lime-on); }
+.t-lime .t-more { color: #0a0a0a; border-color: rgba(10, 10, 10, 0.3); }
+.t-lime .t-more:hover { border-color: #0a0a0a; }
+.t-lime .review { background: #0a0a0a; color: var(--fg); border: 0; box-shadow: 0 40px 80px -40px rgba(20, 40, 0, 0.6); }
+.t-85 { display: flex; gap: 4px; margin-top: 40px; max-width: 420px; }
+.t-85 b { height: 10px; border-radius: 5px; background: #0a0a0a; }
+.t-85 b + b { background: rgba(10, 10, 10, 0.25); }
+.t-85-legend { display: flex; justify-content: space-between; max-width: 420px; font-size: 14px; margin-top: 10px; color: var(--lime-on); }
+.t-lime :focus-visible { outline-color: #0a0a0a; }
+
+/* .t-proof: the three figures inside one sentence */
+.t-proof { margin: 0; font-size: clamp(36px, 4.6vw, 68px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 500; max-width: 22ch; color: var(--dim); text-wrap: pretty; }
+.t-proof b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* .t-price: the figure at full size beside a short definition list; no CTA here */
+.t-price { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; border-top: 1px solid var(--hair); padding-top: 56px; margin-top: 96px; }
+.t-price .k { margin: 0 0 16px; font-size: 16px; color: var(--soft); }
+.t-price .big { margin: 0; font-size: clamp(72px, 10vw, 152px); letter-spacing: -0.05em; line-height: 0.9; font-weight: 500; }
+.t-price .per { margin: 12px 0 0; font-size: 22px; }
+.t-price dl { display: grid; grid-template-columns: 140px 1fr; gap: 14px 24px; margin: 0; font-size: 16px; }
+.t-price dt { color: var(--faint); }
+.t-price dd { margin: 0; color: var(--body); }
+
+/* .t-faq: questions as an open list, one answer each */
+.t-faq { margin-top: 64px; border-top: 1px solid var(--hair); }
+.t-faq details { border-bottom: 1px solid var(--hair); }
+.t-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.t-faq summary::-webkit-details-marker { display: none; }
+.t-faq summary::after { content: "+"; color: var(--faint); font-weight: 400; transition: transform 200ms var(--ease); }
+.t-faq details[open] summary::after { transform: rotate(45deg); }
+.t-faq summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.t-faq .a { margin: 0; padding: 0 0 28px; max-width: 64ch; font-size: 17px; line-height: 1.6; color: var(--soft); }
+.t-faq .a a { color: var(--fg); border-bottom: 1px solid var(--hair2); }
+
+/* .t-close: the brain returns, small, above the last line and the box */
+.t-brain { display: block; width: 100%; max-width: 420px; margin: 0 auto 40px; }
+.thread .close .h { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.035em; max-width: 16ch; }
+
+/* tables in the guides and how-it-works */
+.t-table { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 16px; }
+.t-table th, .t-table td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--hair); }
+.t-table thead th { font-size: 14px; font-weight: 500; color: var(--faint); }
+.t-table tbody th { font-weight: 500; color: var(--fg); }
+.t-table td { color: var(--body); }
+.t-scroll { overflow-x: auto; }
+
+/* long-form pages (guides): a readable column */
+.t-prose { max-width: 68ch; margin-top: 40px; font-size: 18px; line-height: 1.65; color: var(--body); }
+.t-prose p, .t-prose ul, .t-prose ol { margin: 0 0 20px; }
+.t-prose ul, .t-prose ol { padding-left: 22px; }
+.t-prose li { margin-bottom: 8px; }
+.t-prose b, .t-prose strong { color: var(--fg); font-weight: 500; }
+.t-prose a { color: var(--fg); border-bottom: 1px solid var(--hair2); }
+.t-prose a:hover { border-color: var(--lime); }
+.t-answer { margin-top: 40px; padding: 28px 32px; border-radius: 16px; background: var(--s1); border: 1px solid var(--hair); font-size: 19px; line-height: 1.6; color: var(--fg); max-width: 68ch; }
+.t-answer p { margin: 0; }
+.t-answer p + p { margin-top: 12px; }
+.t-byline { margin-top: 24px; font-size: 14px; color: var(--faint); }
+.t-hero { padding-top: 176px !important; }
+.t-hero h1 { margin: 0; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; max-width: 20ch; text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .thread section { padding-top: 96px; padding-bottom: 96px; }
+  .t-split, .t-split.rev, .t-vs, .t-price { grid-template-columns: 1fr; gap: 40px; }
+  .t-vs { margin-top: 48px; }
+  .t-day { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .t-tiles { grid-template-columns: 1fr; margin-top: 48px; }
+  .t-price { margin-top: 72px; }
+  .t-price dl { grid-template-columns: 110px 1fr; }
+  .thread .t-lede { font-size: 18px; }
+  .t-post-body { font-size: 17px; padding: 4px 20px; }
+  .t-faq summary { font-size: 18px; }
+  .t-hero { padding-top: 128px !important; }
+  .t-table { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-faq summary::after, .thread .t-more { transition: none; }
+}

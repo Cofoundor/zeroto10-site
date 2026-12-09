@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <link rel="stylesheet" href="sections.css" />
+<link rel="stylesheet" href="thread.css" />
 <style>
   /* going to a department page and back crossfades instead of cutting (where the browser can) */
   @view-transition { navigation: auto; }
@@ -297,7 +298,7 @@
 
     <!-- ===== Under the film (7 Dec 2026, direction B: the product is the page). Order approved 7 Dec:
          five departments → why not just a chat tool → how it works → a person checks → proof → price → footer ===== -->
-    <div class="sx" id="sections">
+    <div class="sx thread" id="sections">
 
       <!-- 1 · Services: pick a department and everything in the section changes, inside the window and out -->
       <section class="svc" id="services" aria-labelledby="svcH">
@@ -339,62 +340,85 @@
         </div>
       </section>
 
-      <!-- 2 · why not just a chat tool -->
+      <!-- ===== Below the Services tabs: Direction A "The thread" (site-v1, 9 Dec 2026; seo/06 + copy from seo/07).
+           Order: why not a chat tool → a week with Allya → what goes into the brain → the check (the page's one lime
+           flood) → proof + price → questions → the close, with the brain back. ===== -->
+
+      <!-- why not just a chat tool: the size difference is the argument -->
       <section aria-labelledby="vsH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">02 · Why Allya</p><h2 class="h" id="vsH">AI tells you what to do. Allya <em>does it</em>.</h2></div>
-            <p class="sub">Ask a chat tool for a launch post and you get advice. Ask Allya and you get the post, checked and ready to go out.</p>
-          </div>
-          <div class="vs">
-            <div class="win rv" style="--d:1">
-              <div class="win-head"><i class="wdot" style="background:#4b5058"></i><b>A chat tool</b></div>
-              <div class="win-body">
-                <div class="bubble">Help me with my launch post</div>
-                <div class="reply">Here’s a plan for your launch post:<ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol></div>
-              </div>
-              <div class="win-foot">Then you write it, post it, and remember how it went.</div>
-            </div>
-            <div class="win rv" style="--d:2">
-              <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>Allya</b><span class="muted">· Marketing</span></div>
-              <div class="win-body">
-                <div class="task" data-after="Goes out Tuesday at 9:00 · how it does is saved to your brain">
-                  <div class="meta"><span>Launch post · LinkedIn</span><span class="chip checked">Checked by our operator</span></div>
-                  <p>The post, written in your voice from your brain, checked, and ready to go out on Tuesday at 9.</p>
-                  <div class="go"><span data-after-text>Goes out from Allya when you say yes</span><button type="button" class="approve" data-approve>Approve</button></div>
-                </div>
-              </div>
-              <div class="win-foot">How it went is written back, so the next post starts smarter.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 · how it works: one job, five product pieces -->
-      <section aria-labelledby="howH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">03 · How it works</p><h2 class="h" id="howH">Discuss it. <em>Approve it</em>. Allya does it.</h2></div>
-            <p class="sub">One job, from the first chat to the result coming back into your brain.</p>
-          </div>
-          <ol class="steps" style="list-style:none;margin:0;padding:0">
-            <li class="step rv" style="--d:1"><div class="step-top"><span class="snum">1</span><b>Brief it once</b></div><div class="sviz"><div class="bubble">We help Indian clinics fill empty appointment slots.</div></div><p class="note">A 3–5 minute chat. Talk, type, or drop in your deck.</p></li>
-            <li class="step rv" style="--d:2"><div class="step-top"><span class="snum">2</span><b>One brain</b></div><div class="sviz"><div class="chips"><span class="chip">Goals</span><span class="chip">Customers</span><span class="chip">Positioning</span><span class="chip">Decisions</span></div></div><p class="note">Everything connected, so nothing asks you twice.</p></li>
-            <li class="step rv" style="--d:3"><div class="step-top"><span class="snum">3</span><b>Specialists do it</b></div><div class="sviz"><i class="wdot" style="background:var(--lime)" aria-hidden="true"></i><span class="doing" id="doing"><b>Marketing</b> is writing Tuesday’s LinkedIn post</span></div><p class="note">Each department works from the same brain.</p></li>
-            <li class="step rv" style="--d:4"><div class="step-top"><span class="snum">4</span><b>A person checks</b></div><div class="sviz"><span class="chip checked">Checked by our operator</span></div><p class="note">Then it waits for your yes.</p></li>
-            <li class="step rv" style="--d:5"><div class="step-top"><span class="snum">5</span><b>It ships</b></div><div class="sviz"><span class="chip yes">Published · saved to your brain</span></div><p class="note">So the next job starts smarter.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 4 · a person checks -->
-      <section aria-labelledby="chkH">
-        <div class="in checkgrid" data-on>
+        <div class="t-in">
           <div class="rv">
-            <p class="label">04 · The check</p>
-            <h2 class="h" id="chkH">A <em>person</em> checks the work. You approve it.</h2>
-            <p class="sub">Most of it is agent work. The part that has to be right is checked by one of our own people before it reaches you.</p>
-            <div class="split"><div class="bar85" aria-hidden="true"><i></i><i></i></div><div class="legend"><span>85% agents</span><span>15% a person</span></div></div>
+            <h2 class="t-h" id="vsH">AI tells you what to do. Allya <span class="t-lime-t">does it.</span></h2>
+            <p class="t-lede">Ask a chat tool for a launch post and you get advice. Ask Allya and you get the post, checked and ready to go out.</p>
+          </div>
+          <div class="t-vs">
+            <div class="t-chat rv" style="--d:1">
+              <h3>A chat tool</h3>
+              <p class="q">Help me with my launch post</p>
+              <p>Here’s a plan for your launch post:</p>
+              <ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol>
+              <p>Then you write it, post it, and remember how it went.</p>
+            </div>
+            <div class="t-post rv" style="--d:2" data-after="Approved · goes out Tuesday at 9:00 · how it does is saved to your brain">
+              <div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>Allya</b><span class="muted" style="font-family:inherit;margin:0;color:var(--faint)">· Marketing · LinkedIn post</span><span>Tue 9:00</span></div>
+              <div class="t-post-body">
+                <p>Last week we shipped the thing our first customers kept asking for. It took us three tries.</p>
+                <p>The first two solved the problem we thought they had. The third solved the one they described, in their own words, on calls we almost didn’t take.</p>
+                <p>If you’re building something, the fastest research you can do is to read your own call notes again.</p>
+              </div>
+              <div class="go"><small data-after-text>Example post · written from your launch notes · checked by our operator</small><button type="button" class="approve" data-approve>Approve</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- a week with Allya (Direction C's pattern, used once; an example scene, never a stat) -->
+      <section aria-labelledby="weekH">
+        <div class="t-in">
+          <div class="rv">
+            <h2 class="t-h" id="weekH">One week, and what arrives on your desk.</h2>
+            <p class="t-lede">An example week for a company that sells to clinics. Every day, the work comes to you finished, and waits for your yes.</p>
+          </div>
+          <dl class="t-week rv" style="--d:1">
+            <div class="t-day"><dt>Monday<small>9:00</small></dt><dd class="what">Your week, planned from your brain: what’s worth saying, who’s worth writing to, what’s overdue.</dd><dd class="you">Read it over chai. Drop what you don’t want.</dd></div>
+            <div class="t-day yes"><dt>Tuesday<small>9:00</small></dt><dd class="what">The launch post, written in your voice from last week’s call notes. Our operator has already taken out a claim you couldn’t stand behind.</dd><dd class="you">Approve. It goes out at 9.</dd></div>
+            <div class="t-day"><dt>Wednesday<small>12:30</small></dt><dd class="what">Twenty outreach emails, one per person, each saying why you’re writing to them.</dd><dd class="you">Approve the batch, or cut five.</dd></div>
+            <div class="t-day"><dt>Thursday<small>16:00</small></dt><dd class="what">The job description for your first sales hire, and the post that goes with it. Your hiring expert has read both.</dd><dd class="you">Change one line by saying so. Approve.</dd></div>
+            <div class="t-day"><dt>Friday<small>18:00</small></dt><dd class="what">The weekly update: what shipped, what’s stuck, who replied. It’s already in your brain, so Monday starts from here.</dd><dd class="you">Nothing. Read it.</dd></div>
+          </dl>
+          <p class="t-week-note">Example week. Yours is built from your own company.</p>
+          <a class="t-more" href="how-it-works.html">See how a person checks each of these <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- what goes into the brain -->
+      <section aria-labelledby="brainH">
+        <div class="t-in">
+          <div class="rv">
+            <h2 class="t-h wide" id="brainH">Everything your company knows, in one place every agent reads.</h2>
+            <p class="t-lede">Tell Allya about your company once. Talk, type, paste a link or drop in your deck. The onboarding takes 3–5 minutes, and the brain grows with every job after it.</p>
+          </div>
+          <div class="t-tiles rv" style="--d:1">
+            <div><h3>Goals</h3><p>What you’re trying to get done this quarter, so the work points at it.</p></div>
+            <div><h3>Customers</h3><p>Who buys, why, and the words they use, so posts and emails sound like you know them.</p></div>
+            <div><h3>Positioning</h3><p>What you are and what you’re not, so marketing, sales and PR say the same thing.</p></div>
+            <div><h3>People</h3><p>Who’s on the team and who you’re hiring, so hiring and ops know who to ask.</p></div>
+            <div><h3>Decisions</h3><p>What you decided, when and why, so nobody asks you twice.</p></div>
+            <div><h3>Results</h3><p>What happened after each job: who replied, what got read, what you dropped.</p></div>
+          </div>
+          <p class="t-point rv" style="--d:2">Other tools remember. <span>In Allya, the thing that remembers is the thing that does the work, so the tenth job starts as informed as the first.</span></p>
+        </div>
+      </section>
+
+      <!-- the check: the page's one lime flood, at the moment of your yes -->
+      <section class="t-lime" aria-labelledby="chkH">
+        <div class="t-in t-split" data-on>
+          <div class="rv">
+            <h2 class="t-h" id="chkH">A person checks the work. You approve it.</h2>
+            <p class="t-lede">Most of it is agent work. The part that has to be right is checked by one of our own people before it reaches you.</p>
+            <div class="t-85" aria-hidden="true"><b style="flex:85"></b><b style="flex:15"></b></div>
+            <div class="t-85-legend"><span>85% agents</span><span>15% a person</span></div>
+            <a class="t-more" href="how-it-works.html">How a job is checked <span aria-hidden="true">→</span></a>
           </div>
           <div class="review rv" style="--d:2" data-after="Approved · goes out Thursday at 8:30">
             <div class="rhead">Checked by your PR expert<span>2 changes</span></div>
@@ -407,50 +431,49 @@
         </div>
       </section>
 
-      <!-- 5 · proof: only the proof bank -->
-      <section aria-labelledby="prfH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">05 · Proof</p><h2 class="h" id="prfH">Early work, <em>shipped</em>.</h2></div>
-            <p class="sub">What Allya and our people delivered for the first clients.</p>
-          </div>
-          <div class="stats rv" style="--d:1">
-            <div class="stat"><span class="k">Marketing client</span><b>13</b><span>campaigns launched in month one</span></div>
-            <div class="stat"><span class="k">Ops client</span><b>28</b><span>tasks completed in 30 days</span></div>
-            <div class="stat"><span class="k">On every job</span><b>85/15</b><span>agents to people, and the split is shown, not hidden</span></div>
+      <!-- proof (only the proof bank), then the price at full size; no CTA beside it -->
+      <section id="pricing" aria-labelledby="prfH">
+        <div class="t-in">
+          <h2 class="sr" id="prfH">Early work, shipped</h2>
+          <p class="t-proof rv">Month one for a marketing client: <b>13 campaigns</b> launched. Thirty days for an ops client: <b>28 tasks</b> completed. On every job, <b>85% agents and 15% a person</b>, shown, not hidden.</p>
+          <div class="t-price rv" style="--d:1">
+            <div>
+              <h3 class="k" style="font-weight:400">Pricing, for initial customers</h3>
+              <p class="big">₹1,000</p>
+              <p class="per">a month + pay per job</p>
+              <a class="t-more" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
+            </div>
+            <dl>
+              <dt class="t-lime-t">First week</dt><dd>The ₹1,000 is free for your first week. Jobs are paid from day one.</dd>
+              <dt class="t-red-t">Each job</dt><dd>Priced on its own, shown before it runs, and run only once you approve it.</dd>
+              <dt>Checks</dt><dd>Every customer gets the operator check.</dd>
+              <dt>Billing</dt><dd>In rupees, at the end of the month.</dd>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- 6 · price -->
-      <section id="pricing" aria-labelledby="priceH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">06 · Pricing</p><h2 class="h" id="priceH">₹1,000 a month + <em>pay per job</em>.</h2></div>
-            <p class="sub">For initial customers. Every job shows its price and waits for your yes before it runs.</p>
-          </div>
-          <div class="plan rv" style="--d:1">
-            <div class="fig">
-              <span class="k">For initial customers</span>
-              <div class="amt"><b>₹1,000</b><span class="per">a month</span></div>
-              <span class="plus">+ pay per job</span>
-              <a class="floor-link" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="drows">
-              <div class="drow does"><span>First week</span><span>The ₹1,000 is free for your first week. Jobs are paid from day one.</span></div>
-              <div class="drow you"><span>Each job</span><span>Priced on its own, shown before it runs, and run only once you approve it.</span></div>
-              <div class="drow check"><span>Checks</span><span>Every customer gets the operator check.</span></div>
-              <div class="drow"><span>Billing</span><span>In rupees, at the end of the month.</span></div>
-            </div>
+      <!-- questions (price questions live on /pricing) -->
+      <section aria-labelledby="faqH">
+        <div class="t-in">
+          <h2 class="t-h wide rv" id="faqH">What founders ask before their first task.</h2>
+          <div class="t-faq rv" style="--d:1">
+            <details><summary>What is Allya?</summary><p class="a">Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops. It’s made by ZeroTo10, a partnership firm in Faridabad, India.</p></details>
+            <details><summary>Who is it for?</summary><p class="a">Founders of early-stage startups who are doing marketing, sales, hiring, PR and ops on top of building the company. If the work is waiting on you, it’s for you.</p></details>
+            <details><summary>What do I do, and what does Allya do?</summary><p class="a">You make the calls: what the company stands for, who you sell to, who you hire, and a yes on every piece of work. Allya does the rest: plans it, writes it, sends it, follows up and remembers how it went.</p></details>
+            <details><summary>Isn’t this just ChatGPT?</summary><p class="a">ChatGPT is good at answers. Ask it for a launch post and you get advice, or a draft you still have to fix, post and track. Allya starts from everything it knows about your company, writes the post, has a person check it, publishes it once you approve, and saves how it did. AI tells you what to do. Allya does it.</p></details>
+            <details><summary>Who checks the work?</summary><p class="a">One of our own people: our operator, your PR expert or your hiring expert, depending on the job. Agents do about 85% of the work; the 15% that has to be right is checked before it reaches you. Here is <a href="how-it-works.html">how a job is checked</a>.</p></details>
+            <details><summary>Will anything go out without me?</summary><p class="a">No. Nothing reaches a customer, a candidate or a reporter without your yes.</p></details>
+            <details><summary>How do I start?</summary><p class="a">Hand Allya your first task in the box below. Onboarding takes 3–5 minutes. Email sending and ad accounts are set up with our team on one onboarding call.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- 7 · the close -->
+      <!-- the close: the brain comes back, with the one thing waiting on you -->
       <section id="start" aria-labelledby="startH">
         <div class="close rv">
-          <p class="label">07 · Start</p>
-          <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+          <svg class="t-brain" viewBox="0 0 420 200" role="img" aria-label="Your company's brain: five finished jobs and one waiting on you, the investor update"><g stroke="#91d45f" stroke-opacity=".35" stroke-width="1"><line x1="210" y1="156" x2="81" y2="118"/><line x1="210" y1="156" x2="114" y2="46"/><line x1="210" y1="156" x2="210" y2="46"/><line x1="210" y1="156" x2="306" y2="46"/><line x1="210" y1="156" x2="339" y2="118"/></g><g font-family="Inter Tight, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#9ca3af"><circle cx="81" cy="118" r="4.5" fill="#91d45f"/><text x="81" y="106">Post ideas</text><circle cx="114" cy="46" r="4.5" fill="#91d45f"/><text x="114" y="34">Launch email</text><circle cx="210" cy="46" r="6" fill="#ff6a5e"/><text x="210" y="34" fill="#ff6a5e">Investor update</text><circle cx="306" cy="46" r="4.5" fill="#91d45f"/><text x="306" y="34">Hiring post</text><circle cx="339" cy="118" r="4.5" fill="#91d45f"/><text x="339" y="106">Media list</text><circle cx="210" cy="156" r="11" fill="#91d45f"/><circle cx="210" cy="156" r="18" fill="none" stroke="#91d45f" stroke-opacity=".4"/><text x="210" y="192" font-size="13" font-weight="500">Your company</text></g></svg>
+          <h2 class="h" id="startH">Hand Allya your first task.</h2>
           <p class="sub">Discuss it. Approve it. Allya does it.</p>
           <div class="box">
             <form id="startForm" autocomplete="off">
