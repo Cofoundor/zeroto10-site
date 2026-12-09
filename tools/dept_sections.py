@@ -407,9 +407,9 @@ def h(parts):
     return f"{_e(a)}<em>{_e(em)}</em>{_e(b)}"
 
 
-def shead(n, label, hid, title, sub):
+def shead(n, label, hid, title, sub, tag="h2"):
     return (f'      <div class="shead rv">\n'
-            f'        <div><p class="label">{n} · {label}</p><h2 class="h" id="{hid}">{h(title)}</h2></div>\n'
+            f'        <div><p class="label">{n} · {label}</p><{tag} class="h" id="{hid}">{h(title)}</{tag}></div>\n'
             f'        <p class="sub">{_e(sub)}</p>\n'
             f'      </div>\n')
 
@@ -476,7 +476,7 @@ def render(key):
   <!-- 01 · the jobs Allya runs here -->
   <section id="jobs" aria-labelledby="jobsH">
     <div class="in">
-{shead("01", "What Allya runs", "jobsH", c["jobs_h"], c["jobs_sub"])}      <ul class="jobs">
+{shead("01", "What Allya runs", "jobsH", c["jobs_h"], c["jobs_sub"], tag="h1")}      <ul class="jobs">
 {jobs}
       </ul>
     </div>
