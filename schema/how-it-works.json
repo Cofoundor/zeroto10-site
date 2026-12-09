@@ -1,0 +1,39 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.zeroto10.in/how-it-works.html#page",
+   "url": "https://www.zeroto10.in/how-it-works.html",
+   "name": "How Allya works: one brain, many hands, and a person who checks",
+   "description": "Allya learns your company once, its agents do the work, one of our own people checks what has to be right, and nothing goes out without your yes.",
+   "inLanguage": "en-IN",
+   "isPartOf": {
+    "@id": "https://www.zeroto10.in/#website"
+   },
+   "about": {
+    "@id": "https://www.zeroto10.in/#allya"
+   },
+   "publisher": {
+    "@id": "https://www.zeroto10.in/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.zeroto10.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How Allya works",
+     "item": "https://www.zeroto10.in/how-it-works.html"
+    }
+   ]
+  }
+ ]
+}
