@@ -14,7 +14,7 @@
 .thread::before, .thread section::before, .thread section::after, .thread .foot::before, .thread .foot::after { display: none; }
 .thread section { border-top: 0; padding-top: 144px; padding-bottom: 144px; }
 .thread section#services { border-top: 0; }
-.thread .t-in { position: relative; max-width: 1200px; margin: 0 auto; }
+.thread .t-in { position: relative; max-width: 1280px; margin: 0 auto; }
 
 /* type */
 .thread .t-h { margin: 0; font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; max-width: 14ch; text-wrap: balance; }
@@ -71,6 +71,7 @@
 .t-lime .t-lede { color: var(--lime-on); }
 .t-lime .t-more { color: #0a0a0a; border-color: rgba(10, 10, 10, 0.3); }
 .t-lime .t-more:hover { border-color: #0a0a0a; }
+.t-lime .win, .t-lime .review { color: var(--fg); }
 .t-lime .review { background: #0a0a0a; color: var(--fg); border: 0; box-shadow: 0 40px 80px -40px rgba(20, 40, 0, 0.6); }
 .t-85 { display: flex; gap: 4px; margin-top: 40px; max-width: 420px; }
 .t-85 b { height: 10px; border-radius: 5px; background: #0a0a0a; }
@@ -146,4 +147,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .t-faq summary::after, .thread .t-more { transition: none; }
+}
+
+/* the product's definition rows, when they sit on the lime band (About "How we work") */
+.t-lime .drows { border-color: rgba(10, 10, 10, 0.16); }
+.t-lime .drow { border-color: rgba(10, 10, 10, 0.16); }
+.t-lime .drow > span:first-child, .t-lime .drow.does > span:first-child, .t-lime .drow.check > span:first-child { color: var(--lime-on); font-weight: 500; }
+.t-lime .drow.you > span:first-child { color: #8a1f17; }
+.t-lime .drow > span:last-child { color: #0a0a0a; }
+.t-lime .h { color: #0a0a0a; }
+/* beliefs: a numbered list read as statements, not cards */
+.t-beliefs { list-style: none; margin: 64px 0 0; padding: 0; counter-reset: b; border-top: 1px solid var(--hair); }
+.t-beliefs li { counter-increment: b; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.t-beliefs li::before { content: counter(b); font-family: var(--mono); font-size: 14px; color: var(--faint); }
+.t-beliefs b { font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.t-beliefs p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--soft); }
+@media (max-width: 900px) {
+  .t-beliefs li { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
 }
