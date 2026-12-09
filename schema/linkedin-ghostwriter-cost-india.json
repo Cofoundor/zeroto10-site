@@ -17,7 +17,7 @@
     "@id": "https://www.zeroto10.in/#org"
    },
    "about": {
-    "@id": "https://www.zeroto10.in/linkedin.html#service"
+    "@id": "https://www.zeroto10.in/linkedin.html#page"
    },
    "isPartOf": {
     "@id": "https://www.zeroto10.in/#website"
