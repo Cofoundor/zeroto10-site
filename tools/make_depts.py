@@ -530,6 +530,12 @@ DESC = {
     "ops": "Allya keeps your company running: decisions in one place, weekly and investor updates, invoices, playbooks and your tools. Nothing goes out without your yes.",
 }
 
+# search-shaped titles from seo/07 (copy/pr.md, copy/ops.md); the rest use the shared pattern
+TITLE = {
+    "pr": "Startup PR without an agency retainer · Allya",
+    "ops": "Startup ops: updates, invoices and decisions · Allya",
+}
+
 def sub(s, old, new, count=1):
     n = s.count(old)
     if n != count:
@@ -559,8 +565,9 @@ def build(key, d):
     s = sub(s, 'const CLAY = "#B96A4A"', f'const CLAY = "{col}"')
 
     # ---- words in the page
-    s = sub(s, "<title>Marketing for early-stage startups, run by Allya</title>", f"<title>{name} for early-stage startups, run by Allya</title>")
-    s = sub(s, 'content="Marketing for early-stage startups, run by Allya"', f'content="{name} for early-stage startups, run by Allya"')
+    ttl = TITLE.get(key, f"{name} for early-stage startups, run by Allya")
+    s = sub(s, "<title>Marketing for early-stage startups, run by Allya</title>", f"<title>{ttl}</title>")
+    s = sub(s, 'content="Marketing for early-stage startups, run by Allya"', f'content="{ttl}"')
     s = sub(s, "Allya runs your marketing: LinkedIn, email, ads, launches and search, planned, written and published once you say yes.",
             DESC[key], 2)  # the page description and its share card say what Allya does there
     s = sub(s, "/* The product's own Marketing floor (product-next /marketing): same tokens, same clay.",
