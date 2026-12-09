@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Allya · The brain for your startup</title>
+<title>Allya · The brain for your early-stage startup</title>
 <meta name="description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="Allya · The brain for your startup" />
+<meta property="og:title" content="Allya · The brain for your early-stage startup" />
 <meta property="og:description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
 <meta property="og:image" content="https://www.zeroto10.in/og.png" />
 <meta property="og:url" content="https://www.zeroto10.in/" />
@@ -152,18 +152,18 @@
     padding: calc(55vh + 40px) clamp(20px, 6vw, 80px) 120px;
     background: linear-gradient(to bottom, rgba(10,10,10,0) 0, rgba(10,10,10,0.9) 38vh, var(--bg) 55vh);
   }
-  .pane2 h2 {
+  .pane2 h1 {
     margin: 0; max-width: 24ch;
     font-size: clamp(30px, 4.4vw, 60px); font-weight: 500;
     line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance;
   }
-  .pane2 h2 .muted { display: block; color: var(--ink-muted); margin-top: 0.3em; }
+  .pane2 h1 .muted { display: block; color: var(--ink-muted); margin-top: 0.3em; }
   /* "What we do" lands with the one-liner in the upper third, not at the bottom of the screen */
-  .pane2 h2 { scroll-margin-top: 24vh; }
+  .pane2 h1 { scroll-margin-top: 24vh; }
   /* 9 Dec: the pane's top is see-through as it rises over the brain, so it lets taps through to what
      you can still see there (Sales, Ops and the task box on a phone); only its words catch the pointer */
   .pane2 { pointer-events: none; }
-  .pane2 h2 { pointer-events: auto; }
+  .pane2 h1 { pointer-events: auto; }
   .pane2 .acc-lime { color: var(--lime); }
   .pane2 .acc-red { color: #ff6a5e; }
 
@@ -189,12 +189,12 @@
     position: absolute; inset: 0; display: grid; place-items: center;
     padding: 0 clamp(20px, 6vw, 80px); opacity: 0; will-change: opacity, transform;
   }
-  .wline h2 {
+  .wline .wl-text {
     margin: 0; max-width: 24ch; color: #0b0f07;
     font-size: clamp(28px, 4vw, 56px); font-weight: 500;
     line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance;
   }
-  .wline h2 span { display: block; margin-top: 0.34em; }
+  .wline .wl-text span { display: block; margin-top: 0.34em; }
   .wline .wl-bridge { color: rgba(11, 15, 7, 0.8); }
   .wline .wl-hands { color: rgba(11, 15, 7, 0.58); }
   /* the brand red, deepened so it reads on lime (3.6:1 at this size) */
@@ -219,6 +219,89 @@
   .rm .well, .rm .ask { opacity: 1; }
   .rm .cue, .rm .tally, .rm .wash { display: none; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.zeroto10.in/#org",
+   "name": "ZeroTo10",
+   "url": "https://www.zeroto10.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.zeroto10.in/assets/zeroto10-logo.png",
+    "width": 440,
+    "height": 130
+   },
+   "email": "sanshat@zeroto10.in",
+   "description": "ZeroTo10 makes Allya, the brain for your early-stage startup. A registered partnership firm in Faridabad, Haryana, India.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Faridabad",
+    "addressRegion": "Haryana",
+    "addressCountry": "IN"
+   },
+   "founder": [
+    {
+     "@id": "https://www.zeroto10.in/about.html#sanshat"
+    },
+    {
+     "@id": "https://www.zeroto10.in/about.html#ayush"
+    }
+   ],
+   "brand": {
+    "@id": "https://www.zeroto10.in/#allya"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.zeroto10.in/#website",
+   "url": "https://www.zeroto10.in/",
+   "name": "Allya",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://www.zeroto10.in/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.zeroto10.in/#allya",
+   "name": "Allya",
+   "url": "https://www.zeroto10.in/",
+   "description": "Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops. A person checks the work, and nothing goes out without your yes.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.zeroto10.in/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.zeroto10.in/pricing.html",
+    "price": "1000",
+    "priceCurrency": "INR",
+    "description": "₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price before it runs.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "1000",
+     "priceCurrency": "INR",
+     "unitCode": "MON",
+     "referenceQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 1,
+      "unitCode": "MON"
+     }
+    },
+    "eligibleRegion": {
+     "@type": "Country",
+     "name": "India"
+    }
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
   <header class="nav bar" id="bar">
@@ -235,7 +318,7 @@
     <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
   </header>
   <div class="wash" id="wash" aria-hidden="true"><i></i>
-    <div class="wline" id="wline"><h2><b class="wl-name" style="font-weight:inherit">Allya</b> is the brain for your early-stage startup.<span class="wl-bridge" id="wlBridge">Your goals, customers, people and decisions live in it, all connected.</span><span class="wl-hands">Agents are the hands that run your marketing, sales, hiring, PR and ops.</span></h2></div>
+    <div class="wline" id="wline"><p class="wl-text"><b class="wl-name" style="font-weight:inherit">Allya</b> is the brain for your early-stage startup.<span class="wl-bridge" id="wlBridge">Your goals, customers, people and decisions live in it, all connected.</span><span class="wl-hands">Agents are the hands that run your marketing, sales, hiring, PR and ops.</span></p></div>
   </div>
 
   <main id="top">
@@ -293,7 +376,7 @@
     </section>
 
     <section class="pane2">
-      <h2 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup.<span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h2>
+      <h1 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup.<span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h1>
     </section>
 
     <!-- ===== Under the film (7 Dec 2026, direction B: the product is the page). Order approved 7 Dec:

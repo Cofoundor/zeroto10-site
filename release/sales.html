@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="wait">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>document.documentElement.classList.add("wait"); setTimeout(function () { document.documentElement.classList.remove("wait"); }, 1500);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Sales · Allya</title>
+<title>Sales for early-stage startups, run by Allya</title>
 <meta name="description" content="Allya runs your sales: lead lists, outreach and follow-ups, your CRM, call notes, proposals and renewals. Nobody hears from you without your yes." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,7 +12,7 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="Sales · Allya" />
+<meta property="og:title" content="Sales for early-stage startups, run by Allya" />
 <meta property="og:description" content="Allya runs your sales: lead lists, outreach and follow-ups, your CRM, call notes, proposals and renewals. Nobody hears from you without your yes." />
 <meta property="og:image" content="https://www.zeroto10.in/og.png" />
 <meta property="og:url" content="https://www.zeroto10.in/sales.html" />
@@ -473,6 +474,55 @@
     .dx .bar85 i { transform: none; transition: none; }
   }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://www.zeroto10.in/sales.html#service",
+   "name": "Sales with Allya",
+   "serviceType": "Sales",
+   "url": "https://www.zeroto10.in/sales.html",
+   "description": "Allya runs your sales: lead lists, outreach and follow-ups, your CRM, call notes, proposals and renewals. Nobody hears from you without your yes.",
+   "provider": {
+    "@id": "https://www.zeroto10.in/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://www.zeroto10.in/#allya"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.zeroto10.in/pricing.html",
+    "price": "1000",
+    "priceCurrency": "INR",
+    "description": "₹1,000 a month for initial customers, plus the jobs you approve."
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.zeroto10.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Sales",
+     "item": "https://www.zeroto10.in/sales.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="bar in-app" id="bar">
@@ -537,7 +587,7 @@
   <section id="jobs" aria-labelledby="jobsH">
     <div class="in">
       <div class="shead rv">
-        <div><p class="label">01 · What Allya runs</p><h2 class="h" id="jobsH">Your sales, <em>from list to signed</em>.</h2></div>
+        <div><p class="label">01 · What Allya runs</p><h1 class="h" id="jobsH">Your sales, <em>from list to signed</em>.</h1></div>
         <p class="sub">Eight jobs that keep your pipeline moving, all from the same brain, so every email sounds like you know the person.</p>
       </div>
       <ul class="jobs">
