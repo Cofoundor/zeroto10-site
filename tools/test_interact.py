@@ -1,7 +1,8 @@
 import pathlib, json
 from playwright.sync_api import sync_playwright
-url = pathlib.Path(r"C:\Zeroto10.ai\site-film\index.html").as_uri()
-out = pathlib.Path(r"C:\Zeroto10.ai\site-film\preview")
+HERE = pathlib.Path(__file__).resolve().parent.parent  # the site folder this copy of the tools lives in
+url = (HERE / "index.html").as_uri()
+out = HERE / "preview"; out.mkdir(exist_ok=True)
 errs = []
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -16,7 +17,7 @@ with sync_playwright() as pw:
     login = pg.evaluate("(document.querySelector('.bar-login') || {}).href || null")
     # scroll to the end of the film for real, so progress() is 1 without the debug freeze
     pg.evaluate("window.scrollTo(0, document.getElementById('film').offsetTop + document.getElementById('film').offsetHeight - innerHeight)")
-    pg.wait_for_timeout(1500)
+    pg.wait_for_function('() => { const s = window.__film && __film.state(); return s && s.p === 1 && !s.held; }', timeout=15000)  # 10 Dec: the end of the film plays on a clock
     nodes = {n["id"]: n for n in pg.evaluate("__film.nodes()")}
     m = nodes["hiring"]
     pg.mouse.move(m["x"], m["y"])

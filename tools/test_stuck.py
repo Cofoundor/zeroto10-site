@@ -1,14 +1,14 @@
 """A drag must end when the release is missed: blur, and a buttonless mouse move."""
 import pathlib, json
 from playwright.sync_api import sync_playwright
-url = pathlib.Path(r"C:\Zeroto10.ai\site-film\index.html").as_uri()
+url = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
 errs = []
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900})
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(url); pg.wait_for_function("document.fonts.status === 'loaded' && !!window.__film")
     pg.evaluate("window.scrollTo(0, document.getElementById('film').offsetTop + document.getElementById('film').offsetHeight - innerHeight)")
-    pg.wait_for_timeout(2500)
+    pg.wait_for_function('() => { const s = window.__film && __film.state(); return s && s.p === 1 && !s.held; }', timeout=15000)  # 10 Dec: the end of the film plays on a clock
     get = lambda: {n["id"]: n for n in pg.evaluate("__film.nodes()")}["hi_post"]
     n = get(); pg.mouse.move(n["x"], n["y"]); pg.mouse.down()
     pg.mouse.move(n["x"] - 200, n["y"] - 60, steps=6)

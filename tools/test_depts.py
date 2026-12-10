@@ -97,7 +97,7 @@ with sync_playwright() as pw:
         ctx = br.new_context(**opts); pg = ctx.new_page(); watch(pg, f"home/{tag}")
         pg.goto(film); pg.wait_for_function("document.fonts.status === 'loaded' && !!window.__film"); pg.wait_for_timeout(400)
         pg.evaluate("window.scrollTo(0, document.getElementById('film').offsetTop + document.getElementById('film').offsetHeight - innerHeight)")
-        pg.wait_for_timeout(2500)
+        pg.wait_for_function('() => { const s = window.__film && __film.state(); return s && s.p === 1 && !s.held; }', timeout=15000)  # 10 Dec: the end of the film plays on a clock
         # where Back lands: the formed brain with nothing over its lower half (at the very end of the
         # film, pane 2 has risen over Sales and Ops)
         pg.goto("about:blank"); pg.goto(film + "#brain"); pg.wait_for_function("!!window.__film"); pg.wait_for_timeout(2500)

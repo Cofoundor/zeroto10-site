@@ -51,8 +51,15 @@
   /* the top bar is bar.css (the same on every page); .nav is kept so the fly-in still fades it */
 
   /* ---------- the film: one sticky stage, scrubbed by scroll ---------- */
-  #film { position: relative; height: 1900vh; } /* scroll is warped in JS: the brain's forming gets the most,
-     and (9 Dec) the one-liner on the lime gets two extra screens so it's read before the brain shows */
+  /* 10 Dec, the founder: "4-5 scrolls" to what we do, the one-liner held 2-3 s, and never the film in
+     reverse once it's been seen. So scroll runs the film only from the pile to the brain forming (4.5
+     screens, + a little give before the stage lets go); the light, the one-liner (held while the page
+     waits), the lift, the names and the box then play on a clock. As the light covers the screen the
+     film folds to its last frame (JS sets its height), so scrolling up later finds the brain, not a rewind. */
+  #film { position: relative; height: 590vh; }
+  html { overflow-anchor: none; scrollbar-gutter: stable; } /* the fold moves the page by hand: no browser help */
+  html.held { overflow: hidden; } /* while the one-liner is read (the root only: a body that clips would
+     become the stage's sticky container and drop it out of place) */
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
   /* frame 1's lime: a breath of colour behind the line, gone once the tasks arrive */
@@ -355,7 +362,7 @@
           })();
         </script>
         <canvas id="c" aria-hidden="true"></canvas>
-        <canvas id="cards" aria-hidden="true"></canvas>
+        <canvas id="cards" aria-hidden="true" style="visibility:hidden"></canvas>
         <div class="vig" id="vig" aria-hidden="true"></div>
         <div class="tally" id="tally" aria-hidden="true"><span><b id="openN">0</b> open</span><span class="over"><b id="overN">0</b> overdue</span></div>
         <div class="well" id="well"></div>
@@ -684,6 +691,10 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   }
   const LIME = "#91d45f", RED = "#ff6a5e";
   const HOLD = 0.6; // viewport-heights of stillness at the end, while pane 2 rises over it
+  // 10 Dec: scroll runs the story from 0 to PRE (the brain has formed) over RUN screens; from there the
+  // finale plays on a clock and the page waits READ seconds on the one-liner. Once the light covers the
+  // screen the film folds to LEAD + 1 + HOLD screens (its last frame), so it never plays backwards.
+  const RUN = 4.5, PRE = 0.685, LEAD = 0.3, READ = 2.6;
   const FACE = (w, px) => `${w} ${px}px "Inter Tight", system-ui, sans-serif`;
 
   const root = document.documentElement;
@@ -815,6 +826,11 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     g.font = FACE(500, fs); g.fillStyle = "#e8eaed"; g.fillText(text, padX + dot + 8 * k, by + 0.5);
     if (meta) { g.font = FACE(500, ms); g.fillStyle = meta[1]; g.fillText(meta[0], padX + dot + 8 * k, 37 * k); }
   }
+  // Safari draws a picture from an ImageBitmap faster than from another canvas: swap one in when ready
+  const toBitmap = (o, from, to) => {
+    if (window.createImageBitmap) createImageBitmap(o[from]).then((b) => { o[to] = b; }).catch(() => {});
+  };
+  const SHADE_PAD = 16;
   function makeSprite(text, meta, k) {
     const [cw, ch] = cardSize(text, meta, k);
     const c = document.createElement("canvas");
@@ -822,7 +838,16 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const g = c.getContext("2d");
     g.scale(dpr, dpr);
     paintCardAt(g, text, meta, k, cw, ch);
-    return { img: c, sx: 0, sy: 0, sw: c.width, sh: c.height, w: cw, h: ch };
+    // 10 Dec: the pile's soft shadow is painted once here, on its own, instead of blurred live every
+    // frame (a live canvas shadow is slow in Safari). The card is drawn far off to the left and only its
+    // shadow is thrown back into the picture.
+    const s = document.createElement("canvas"), pw = cw + SHADE_PAD * 2, ph = ch + SHADE_PAD * 2;
+    s.width = Math.ceil(pw * dpr); s.height = Math.ceil(ph * dpr);
+    const sg = s.getContext("2d");
+    sg.scale(dpr, dpr);
+    sg.shadowColor = "rgba(0,0,0,0.6)"; sg.shadowBlur = 16; sg.shadowOffsetX = 4000 * dpr; sg.shadowOffsetY = 5;
+    sg.fillStyle = "#000"; sg.beginPath(); sg.roundRect(SHADE_PAD - 4000, SHADE_PAD, cw, ch, 10 * k); sg.fill();
+    return { img: c, shade: s, sx: 0, sy: 0, sw: c.width, sh: c.height, w: cw, h: ch, pw, ph };
   }
   // The flood's cards are painted once onto one shared sheet (cards with the same words share a
   // picture), with a dot beside each one (white; the hub's lime). With WebGL the sheet becomes a
@@ -985,7 +1010,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function glDraw() {
     if (!gl) return;
     if (gl.isContextLost()) { glN = 0; return; }
-    if (glN === 0) { if (glShown) { gl.clear(gl.COLOR_BUFFER_BIT); glShown = false; } return; }
+    // 10 Dec: an empty flood layer leaves the screen, so it isn't put together with the brain every frame
+    if (glN === 0) { if (glShown) { gl.clear(gl.COLOR_BUFFER_BIT); glShown = false; glCanvas.style.visibility = "hidden"; } return; }
+    if (!glShown) glCanvas.style.visibility = "visible";
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, glData.subarray(0, glN * 36));
     gl.drawArrays(gl.TRIANGLES, 0, glN * 6);
@@ -1033,6 +1060,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         landAt: 0.35 + out.length * 0.26, // they land one by one, bottom first
       };
       c.level = c.parent ? c.parent.level + 1 : 0;
+      toBitmap(c, "img", "imgB"); toBitmap(c, "shade", "shadeB");
       // a resize must not replay the landings (or the whole pile shudders at once)
       c.landed = now - T0 - c.landAt > 0.24;
       out.push(c);
@@ -1093,7 +1121,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // Every name is drawn once into one sheet: its page-black bed and its ink, side by side. Each
   // frame just stamps them with an alpha (two image draws), instead of laying out and outlining
   // 38 strings of type every frame. Same look: bed at 0.78 of the name's alpha, ink on top.
-  let labelSheet = null;
+  let labelSheet = null, labelSrc = null;
   function measureLabels() {
     const fit = [];
     for (const n of nodes) {
@@ -1123,7 +1151,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       g.setTransform(dpr, 0, 0, dpr, n.sx + dw + gap, n.sy);
       g.fillStyle = n.live ? "#ffb3ab" : n.tier >= 2 ? "#c7ccd4" : "#f3f4f6"; g.fillText(n.label, n.sw / 2, 3);
     }
-    labelSheet = c;
+    labelSheet = c; labelSrc = c;
+    if (window.createImageBitmap) createImageBitmap(c).then((b) => { if (labelSheet === c) labelSrc = b; }).catch(() => {});
     placeAt = -1e9; // re-place with the new sizes
   }
 
@@ -1165,11 +1194,10 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     lineBottom = lr.bottom - stage.getBoundingClientRect().top;
   }
 
-  // Scroll → story. Mess to brain (story 0.46–0.80: the gathering, the light, the forming) gets
-  // about 3.9× the scroll per unit of story that the line, the flood and the box get. 9 Dec: the
-  // full light (0.735–0.755), where the one-liner sits, gets 2 more screens (2.6 in all); every other
-  // stretch keeps exactly the scroll it had (the film grew from 1700vh to 1900vh to pay for it).
-  const WARP = [[0, 0], [0.22471, 0.46], [0.68029, 0.735], [0.82833, 0.755], [0.90287, 0.8], [1, 1]];
+  // Scroll → story, 10 Dec: RUN screens take the story from the pile (0) to the brain formed (PRE):
+  // just over half of them for the pile and the flood, the rest for the mess pulled into the brain.
+  // Everything after PRE plays on a clock (see the finale).
+  const WARP = [[0, 0], [0.52, 0.46], [1, PRE]];
   function warp(q) {
     for (let i = 1; i < WARP.length; i++) {
       const [q0, p0] = WARP[i - 1], [q1, p1] = WARP[i];
@@ -1182,10 +1210,65 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     if (frozenP !== null) return frozenP;
     if (typeof window.__filmP === "number") return window.__filmP; // debug: freeze a story frame
     if (typeof window.__filmQ === "number") return warp(window.__filmQ); // debug: a raw scroll position
-    const top = film.getBoundingClientRect().top;
-    const span = film.offsetHeight - innerHeight - innerHeight * HOLD;
-    return span > 0 ? warp(clamp(-top / span, 0, 1)) : 1;
+    if (fin) return finP(performance.now());
+    if (done || idleFinish) return 1;
+    return warp(clamp(-film.getBoundingClientRect().top / (innerHeight * RUN), 0, 1));
   }
+
+  // ---------------- the finale, on a clock (10 Dec) ----------------
+  // From wherever the story stands when the scroll reaches the end of the run: the light pours and the
+  // one-liner comes up (to 0.737), the page waits READ seconds while it's read (to 0.755), the light lifts
+  // (0.8), then the names and the box come in (1). The scroll is held from the start until the lift, and
+  // the film folds to its last frame the moment it starts (the light is about to cover everything).
+  let fin = null, done = false, held = false;
+  function finP(now) {
+    const t = (now - fin.t0) / 1000, a = fin.a;
+    if (t < a) return fin.p0 + (0.737 - fin.p0) * (t / a);
+    if (t < a + READ) return 0.737 + 0.018 * ((t - a) / READ);
+    if (t < a + READ + 0.8) return 0.755 + 0.045 * ((t - a - READ) / 0.8);
+    return Math.min(1, 0.8 + 0.2 * ((t - a - READ - 0.8) / 1.4));
+  }
+  // the page can't be scrolled while the one-liner is read (touch, wheel and keys all wait)
+  const block = (e) => { if (held) e.preventDefault(); };
+  function hold(on) {
+    if (on === held) return;
+    held = on;
+    root.classList.toggle("held", on);
+    const m = on ? addEventListener : removeEventListener;
+    m("touchmove", block, { passive: false }); m("wheel", block, { passive: false });
+  }
+  // The film folds to its last frame: LEAD + 1 + HOLD screens, the stage where it was. `y` is where the
+  // page should then sit (by default the same view as before: everything below moves up by what went).
+  let remeasure = () => {};
+  function fold(y) {
+    if (film.dataset.folded) return;
+    const before = scrollY, oldH = film.offsetHeight;
+    film.style.height = (1 + LEAD + HOLD) * 100 + "vh";
+    film.dataset.folded = "1";
+    scrollTo(0, y === undefined ? Math.max(0, before - (oldH - film.offsetHeight)) : y);
+    lastY = scrollY; shownP = null;
+    remeasure();
+  }
+  function startFinale(p0) {
+    fin = { t0: performance.now(), p0, a: 0.45 + (0.737 - p0) * 7 };
+    done = true;
+    hold(true);
+    fold(innerHeight * LEAD);
+    // the light grows on the graphics chip (a CSS transition), not from a style written every frame
+    const hx = byId.co.x || W / 2, hy = byId.co.y || H / 2;
+    const far = Math.hypot(Math.max(hx, W - hx), Math.max(hy, H - hy)) * 1.25;
+    const span = 0.737 - p0, wait = (Math.max(0, PRE - p0) / span) * fin.a, grow = ((0.735 - PRE) / span) * fin.a;
+    const at = (k) => `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${k})`;
+    washDisc.style.transition = "none";
+    washDisc.style.transform = at(0);
+    void washDisc.offsetWidth;
+    washDisc.style.transition = `transform ${grow.toFixed(3)}s cubic-bezier(0.65, 0, 0.35, 1) ${wait.toFixed(3)}s`;
+    washDisc.style.transform = at((far / 100).toFixed(4));
+    // a safety net: the page is never left held, even if frames stop (a tab in the background)
+    setTimeout(() => hold(false), (fin.a + READ) * 1000 + 1500);
+  }
+  // seen without the finale (a jump past the film, or back from a department page): the last frame
+  function finishNow(y) { done = true; fin = null; hold(false); fold(y); }
 
   // ---------------- brain motion ----------------
   // drift, plus a spring that pulls a dragged node back home (the product's constants)
@@ -1402,9 +1485,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           const dx = Math.round((lx - n.sw / 2) * dpr) / dpr, dy = Math.round((ly - 3) * dpr) / dpr;
           const sw = Math.ceil(n.sw * dpr), sh = Math.ceil(n.sh * dpr);
           ctx.globalAlpha = base * 0.78 * la;
-          ctx.drawImage(labelSheet, n.sx, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+          ctx.drawImage(labelSrc, n.sx, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
           ctx.globalAlpha = base * la;
-          ctx.drawImage(labelSheet, n.sx + sw + 2, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+          ctx.drawImage(labelSrc, n.sx + sw + 2, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
         }
         ctx.globalAlpha = base;
       }
@@ -1452,11 +1535,14 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         ctx.globalAlpha = cardA;
         // the pile has weight: each card throws a soft shadow on the one below, until the flood
         // has buried it (a shadowed draw is costly, and by then it can't be seen)
+        // (10 Dec: the shadow is a picture painted once, see makeSprite)
         const shade = c.floor && go < 0.3 ? 1 - smooth(0.14, 0.24, p) : 0;
-        const shadow = shade > 0.01;
-        if (shadow) { ctx.shadowColor = shade > 0.99 ? "rgba(0,0,0,0.6)" : rgba("#000000", 0.6 * shade); ctx.shadowBlur = 16; ctx.shadowOffsetY = 5; }
-        ctx.drawImage(c.img, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
-        if (shadow) ctx.shadowColor = "rgba(0,0,0,0)";
+        if (shade > 0.01 && c.shade) {
+          ctx.globalAlpha = cardA * shade;
+          ctx.drawImage(c.shadeB || c.shade, -c.w / 2 - SHADE_PAD, -c.h / 2 - SHADE_PAD, c.pw, c.ph);
+          ctx.globalAlpha = cardA;
+        }
+        ctx.drawImage(c.imgB || c.img, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
         if (buried > 0.02) {
           // sinking into the dark: page-black over the card (square corners only ever land on
           // the black page or another sunk card, where they can't be seen)
@@ -1495,17 +1581,19 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function txt(node, v) { if (node.__txt !== v) { node.__txt = v; node.textContent = v; } }
   const formEl = askEl.querySelector("form");
   let askKey = "", onState = null, barLit = false;
+  // 10 Dec: a layer that has faded out is taken off the screen, so it isn't put together every frame
+  function fade(node, a) { css(node, "opacity", op(a)); css(node, "visibility", a > 0 ? "visible" : "hidden"); }
   function setLayers(p) {
     if (reduce) return;
-    css(lineEl, "opacity", op(1 - smooth(0.3, 0.42, p)));
-    css(limeEl, "opacity", op(1 - smooth(0.08, 0.24, p)));
-    css(cueEl, "opacity", op(1 - smooth(0.0, 0.04, p)));
+    fade(lineEl, 1 - smooth(0.3, 0.42, p));
+    fade(limeEl, 1 - smooth(0.08, 0.24, p));
+    fade(cueEl, 1 - smooth(0.0, 0.04, p));
     if (pileTop < H && lineBottom) { css(cueEl, "top", Math.round((lineBottom + pileTop) / 2 - 9) + "px"); css(cueEl, "bottom", "auto"); }
     // the tally: counts every card that has landed
     let open = 0, over = 0;
     for (const c of chips) if (p >= c.born) { open++; if (c.overdue) over++; }
-    css(tallyEl, "opacity", op(smooth(0.13, 0.17, p) * (1 - smooth(0.47, 0.52, p))));
-    css(vigEl, "opacity", op(smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p))));
+    fade(tallyEl, smooth(0.13, 0.17, p) * (1 - smooth(0.47, 0.52, p)));
+    fade(vigEl, smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p)));
     txt(openN, open); txt(overN, over);
     // the light: a circle of lime grows out of the hub until it covers the page, holds, then lifts
     const grow = smooth(0.685, 0.735, p), lift = smooth(0.755, 0.8, p);
@@ -1514,7 +1602,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       const far = Math.hypot(Math.max(hx, W - hx), Math.max(hy, H - hy)) * 1.25;
       const r = far * ease(grow);
       // the disc is 200px across with its solid part ending at 72%, as the old mask did
-      css(washDisc, "transform", `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${(r / 100).toFixed(4)})`);
+      if (!fin) css(washDisc, "transform", `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${(r / 100).toFixed(4)})`);
       css(washEl, "opacity", op(1 - lift));
       css(washEl, "visibility", "visible");
       // the one-liner comes up once the lime has covered the page, and leaves with it as it lifts
@@ -1525,13 +1613,15 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const lit = grow > 0.9 && lift < 0.5;
     if (barEl && lit !== barLit) { barLit = lit; barEl.classList.toggle("lit", lit); }
     boxIn = smooth(0.88, 0.96, p);
-    // never quite 0: a layer at 0 isn't painted, and painting it on arrival cost a dropped frame
-    css(wellEl, "opacity", op(Math.max(0.002, boxIn)));
+    // never quite 0 once the brain is near: a layer at 0 isn't painted, and painting it on arrival cost
+    // a dropped frame (before that, it's off the screen altogether)
+    const warm = p > 0.6 ? 0.002 : 0;
+    fade(wellEl, Math.max(warm, boxIn));
     // under the hub's name, not on top of it
     const off = W < 700 ? Math.round(H - 104 - H / 2) : Math.round(byId.co.hy + 92 - H / 2);
     const lift2 = Math.round((1 - boxIn) * 14 * 10) / 10;
     css(wellEl, "transform", `translateY(${off}px)`);
-    css(askEl, "opacity", op(Math.max(0.002, boxIn)));
+    fade(askEl, Math.max(warm, boxIn));
     css(askEl, "transform", `translateY(${off + lift2}px)`);
     if (boxIn > 0.3) {
       // measured only when the box has actually moved (or the window changed)
@@ -1551,9 +1641,30 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // (Debug frames and reduced motion are shown exactly, never eased.)
   let shownP = null, lastPaint = 0;
   const exact = () => reduce || frozenP !== null || typeof window.__filmP === "number" || typeof window.__filmQ === "number";
+  // a jump past the film shows its last frame at once, and folds it when the scrolling stops (moving the
+  // page under a finger, or mid-glide, would fight it)
+  let idleFinish = false, idleT = 0, touching = false;
+  addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  addEventListener("touchend", () => { touching = false; }, { passive: true });
+  addEventListener("touchcancel", () => { touching = false; }, { passive: true });
+  addEventListener("scroll", () => {
+    clearTimeout(idleT);
+    idleT = setTimeout(function settle() {
+      if (!idleFinish || done) return;
+      if (touching) { idleT = setTimeout(settle, 200); return; }
+      if (-film.getBoundingClientRect().top > film.offsetHeight - innerHeight) finishNow();
+      idleFinish = false;
+    }, 220);
+  }, { passive: true });
   function storyP(dt) {
+    if (!done && !exact()) {
+      const top = -film.getBoundingClientRect().top;
+      if (top > film.offsetHeight - innerHeight) idleFinish = true; // jumped past the film (a link, End)
+      else if (top >= innerHeight * RUN) startFinale(shownP === null ? PRE : Math.min(PRE, shownP));
+    }
+    if (fin && held && performance.now() - fin.t0 > (fin.a + READ) * 1000) hold(false); // read: let go
     const target = progress();
-    if (shownP === null || exact()) return (shownP = target);
+    if (shownP === null || exact() || fin) return (shownP = target); // the finale keeps its own clock
     shownP += (target - shownP) * (1 - Math.exp(-dt * 4.5));
     if (Math.abs(target - shownP) < 0.0002) shownP = target;
     return shownP;
@@ -1581,6 +1692,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     };
     addEventListener("scroll", checkFloor, { passive: true });
     addEventListener("resize", measureFloor);
+    remeasure = measureFloor; // the film folding moves pane 2
     addEventListener("load", measureFloor);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureFloor);
     measureFloor();
@@ -1623,7 +1735,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   const jumpTo = /^#(brain|hand)$/.test(location.hash) ? location.hash : null;
   function jumpToEnd() {
     if (!jumpTo) return;
-    scrollTo(0, film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD);
+    if (!done) finishNow(innerHeight * LEAD); else scrollTo(0, innerHeight * LEAD);
     shownP = null;
   }
   jumpToEnd();
@@ -1762,9 +1874,11 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // "Hand Allya your first task" in the bar (and the phone sheet): inside the film it goes to the
   // film's own box, as "Skip intro" used to; once you're past the film, to the box at the end.
   document.addEventListener("click", (e) => {
+    if (held && e.target.closest && e.target.closest("a")) hold(false); // a link while the line is read
     const a = e.target.closest && e.target.closest('a[href="#hand"]');
     if (!a) return;
     e.preventDefault();
+    if (!done) { finishNow(innerHeight * LEAD); setTimeout(() => el("task").focus({ preventScroll: true }), 50); return; }
     const end = film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD;
     const start = el("start");
     if (start && scrollY > end + innerHeight) {
@@ -1783,7 +1897,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   });
 
   // Debug handle for checking frames: __film.paint(0.5), __film.live()
-  window.__film = { nodes: () => nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, ox: n.ox })), paint: (p) => { window.__filmP = p; placeAt = -1e9; paintNow(); }, live: () => { delete window.__filmP; delete window.__filmQ; paintNow(); }, chips: () => chips.length, named: () => named.slice(), labs: () => nodes.filter((n) => n.lab).map((n) => ({ id: n.id, x: Math.round(n.x + n.lab.dx), y: Math.round(n.y + n.lab.dy), w: Math.round(n.lw), fs: n.fs })), pile: () => ({ T0, jolt, cards: pile.map((c) => [c.top, +c.ang.toFixed(3), c.land, Math.round(c.cx), Math.round(c.cy)]) }), replay: () => { T0 = performance.now() / 1000; for (const c of pile) c.landed = false; jolt = 0; } };
+  window.__film = { nodes: () => nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, ox: n.ox })), paint: (p) => { window.__filmP = p; placeAt = -1e9; paintNow(); }, live: () => { delete window.__filmP; delete window.__filmQ; paintNow(); }, chips: () => chips.length, named: () => named.slice(), labs: () => nodes.filter((n) => n.lab).map((n) => ({ id: n.id, x: Math.round(n.x + n.lab.dx), y: Math.round(n.y + n.lab.dy), w: Math.round(n.lw), fs: n.fs })), pile: () => ({ T0, jolt, cards: pile.map((c) => [c.top, +c.ang.toFixed(3), c.land, Math.round(c.cx), Math.round(c.cy)]) }), replay: () => { T0 = performance.now() / 1000; for (const c of pile) c.landed = false; jolt = 0; }, state: () => ({ p: shownP, fin: !!fin, done, held, folded: !!film.dataset.folded, y: Math.round(scrollY), filmH: film.offsetHeight }) };
 })();
 </script>
 <script src="bar.js"></script>
