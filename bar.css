@@ -137,8 +137,11 @@ html.sheet-on { overflow: hidden; }
 }
 @media (max-width: 939px) {
   .bar { height: 64px; }
-  .bar-nav, .bar-cta, .bar-login { display: none; }
+  .bar-nav, .bar-login, .bar.in-app .bar-cta { display: none; }
   .bar-menu-btn { display: inline-flex; align-items: center; }
+  /* phones: sign-up stays one tap away, beside Menu (DUE 31) */
+  .bar:not(.in-app) .bar-cta { margin-left: auto; height: 40px; padding: 0 16px; font-size: 14px; }
+  .bar:not(.in-app) .bar-cta + .bar-menu-btn { margin-left: 8px; }
   .bar-logo img { height: 30px; }
   .bar.in-app { height: 52px; padding: 0 12px; gap: 10px; }
   .bar.in-app .bar-logo img { height: 20px; }

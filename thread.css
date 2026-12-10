@@ -27,6 +27,13 @@
 .thread .t-more { display: inline-flex; gap: 6px; margin-top: 32px; font-size: 16px; color: var(--fg); border-bottom: 1px solid var(--hair2); padding-bottom: 2px; transition: border-color 160ms var(--ease); }
 .thread .t-more:hover { border-color: var(--lime); }
 .thread .t-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+/* the one ask, repeated down the page in the same words (DUE 31); never beside the price */
+.thread .t-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 40px; }
+.thread .t-acts .t-more { margin-top: 0; }
+.thread .t-go { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--lime); color: #0a0a0a; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 160ms var(--ease), transform 120ms var(--ease); }
+.thread .t-go:hover { background: #a3df76; }
+.thread .t-go:active { transform: scale(0.97); }
+.thread .t-go:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 /* .t-split: statement beside the thing itself */
 .t-split { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }

@@ -223,6 +223,9 @@
   .flying .ask, .flying .nav, .flying .toast { opacity: 0 !important; transition: opacity 180ms ease-out; }
   .rm .line { inset: 0 0 auto 0; height: 38%; align-items: end; padding-bottom: 28px; }
   .rm .line p { font-size: clamp(24px, 3.2vw, 40px); }
+  /* reduced motion shows the line over the finished brain: give it calm ground so no label runs through it (DUE 29/34) */
+  .rm .line { z-index: 6; pointer-events: none; }
+  .rm .line p { padding: 20px 32px; border-radius: 40px; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.94) 60%, rgba(10, 10, 10, 0)); }
   .rm .well, .rm .ask { opacity: 1; }
   .rm .cue, .rm .tally, .rm .wash { display: none; }
 </style>
@@ -376,6 +379,7 @@
               <div class="go"><small data-after-text>Example post · written from your launch notes · checked by our operator</small><button type="button" class="approve" data-approve>Approve</button></div>
             </div>
           </div>
+          <div class="t-acts rv"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
@@ -394,7 +398,7 @@
             <div class="t-day"><dt>Friday<small>18:00</small></dt><dd class="what">The weekly update: what shipped, what’s stuck, who replied. It’s already in your brain, so Monday starts from here.</dd><dd class="you">Nothing. Read it.</dd></div>
           </dl>
           <p class="t-week-note">Example week. Yours is built from your own company.</p>
-          <a class="t-more" href="how-it-works.html">See how a person checks each of these <span aria-hidden="true">→</span></a>
+          <div class="t-acts"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a><a class="t-more" href="how-it-works.html">See how a person checks each of these <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
@@ -414,6 +418,7 @@
             <div><h3>Results</h3><p>What happened after each job: who replied, what got read, what you dropped.</p></div>
           </div>
           <p class="t-point rv" style="--d:2">Other tools remember. <span>In Allya, the thing that remembers is the thing that does the work, so the tenth job starts as informed as the first.</span></p>
+          <div class="t-acts rv" style="--d:2"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
@@ -1794,7 +1799,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const a = e.target.closest && e.target.closest('a[href="#hand"]');
     if (!a) return;
     e.preventDefault();
-    if (!done) { finishNow(innerHeight * LEAD); setTimeout(() => el("task").focus({ preventScroll: true }), 50); return; }
+    // reduced motion has no film to finish: go by where you are, like after the film
+    if (!done && !reduce) { finishNow(innerHeight * LEAD); setTimeout(() => el("task").focus({ preventScroll: true }), 50); return; }
     const end = film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD;
     const start = el("start");
     if (start && scrollY > end + innerHeight) {
