@@ -204,6 +204,18 @@
 .t-post.posted .t-feed-foot { display: flex; justify-content: space-around; margin: 4px 12px 0; padding: 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); animation: t-feed-in 420ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .t-feed-foot span { display: inline-flex; align-items: center; gap: 6px; padding: 10px 8px; font-size: 14px; font-weight: 600; color: #9ca3af; }
 .t-post.posted .t-feed-note { padding: 4px 20px 16px; }
+/* 11 Dec, the founder: the reactions add up once it's out (an example, labelled as one) */
+.t-feed-stats { display: none; }
+.t-post.posted .t-feed-stats { display: flex; align-items: center; justify-content: space-between; margin: 0 20px; padding: 6px 0 8px; font-size: 13px; color: #9ca3af; animation: t-feed-in 420ms 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.t-feed-stats b { font-weight: 400; font-variant-numeric: tabular-nums; }
+.t-rx { display: inline-flex; align-items: center; gap: 6px; }
+.t-rx-ic { display: inline-flex; }
+.t-rx i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid #1b1f23; }
+.t-rx i + i { margin-left: -5px; }
+.t-rx .l { background: #378fe9; } .t-rx .h { background: #df704d; } .t-rx .c { background: #6dae4f; }
+.t-rx i.pop { animation: t-rx-pop 380ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes t-rx-pop { 0% { transform: scale(0.4); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .t-post.posted .t-feed-stats, .t-rx i.pop { animation: none; } }
 @keyframes t-feed-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .t-post .t-feed-bar i, .t-post.posted .t-feed-head, .t-post.posted .t-post-body, .t-post.posted .t-feed-foot { animation: none; } }
 .t-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 72px; }
