@@ -1636,7 +1636,13 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function frame(now) {
     requestAnimationFrame(frame);
     if (!filmOn) {
-      if (!parked) { parked = true; shownP = progress(); setLayers(shownP); draw(shownP, now / 1000); }
+      if (!parked) {
+        parked = true;
+        // 11 Dec fix: scrolled away mid-finale, the light (a fixed layer) was frozen over the page.
+        // Once the finale has started, it parks on the finished frame.
+        if (fin) { fin = null; hold(false); }
+        shownP = done ? 1 : progress(); setLayers(shownP); draw(shownP, now / 1000);
+      }
       last = now; return;
     }
     const dt = Math.min(0.08, (now - last) / 1000); last = now; lastPaint = performance.now();
@@ -1673,6 +1679,50 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     shownP = null;
   }
   jumpToEnd();
+
+  // Laptops (11 Dec, the founder: "still requires a lot of scrolls"): a mouse wheel moves ~100px a
+  // notch, so the film took dozens. Until the light, each wheel gesture (a burst of wheel events, a
+  // trackpad swipe with its glide) moves one step; STEPS steps reach the light. Touch keeps its swipes.
+  const STEPS = 4;
+  let wheelAt = 0, gliding = false;
+  function glide(y, after) {
+    const y0 = scrollY, t0 = performance.now(), ms = 620;
+    gliding = true;
+    const go = (now) => {
+      if (done && !after) { gliding = false; return; } // the light has started and moved the page: never scroll over it
+      const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo({ top: y0 + (y - y0) * e, behavior: "instant" });
+      if (k < 1 && (after || !done)) requestAnimationFrame(go); else gliding = false;
+    };
+    requestAnimationFrame(go);
+  }
+  addEventListener("wheel", (e) => {
+    if (reduce || e.ctrlKey || typeof window.__filmQ === "number" || typeof window.__filmP === "number") return;
+    if (done) {
+      // after the light: the first flick down goes to "What we do", the way one swipe does on a phone
+      if (held || e.deltaY <= 0) return;
+      const what = el("what");
+      if (!what) return;
+      const to = Math.round(what.getBoundingClientRect().top + scrollY - innerHeight * 0.25);
+      if (scrollY >= to - 4) return;
+      e.preventDefault();
+      const now = performance.now(), fresh = now - wheelAt > 220;
+      wheelAt = now;
+      if (fresh && !gliding) glide(to, true);
+      return;
+    }
+    const span = innerHeight * RUN, top = -film.getBoundingClientRect().top;
+    if (top < -2 || top >= span - 1) return;
+    e.preventDefault();
+    const now = performance.now(), fresh = now - wheelAt > 220;
+    wheelAt = now;
+    if (!fresh || gliding || Math.abs(e.deltaY) < 2) return;
+    const step = span / STEPS;
+    const k = e.deltaY > 0 ? Math.floor(top / step + 0.05) + 1 : Math.ceil(top / step - 0.05) - 1;
+    if (k < 0) return;
+    glide(film.offsetTop + Math.min(STEPS, k) * step + (k >= STEPS ? 2 : 0));
+  }, { passive: false });
+
   addEventListener("load", () => { jumpToEnd(); if (jumpTo === "#hand") el("task").focus({ preventScroll: true }); });
   addEventListener("pageshow", (e) => { if (e.persisted) { document.body.classList.remove("flying"); canvas.style.transform = ""; } });
   resize();
