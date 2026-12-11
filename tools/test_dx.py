@@ -4,10 +4,14 @@ sideways overflow, the chat still answers, the phone's Talk/Work switch leaves t
 scrolls away and comes back, every section reveals, the start box opens sign-up, no errors.
 Screenshots of each section go to preview/dx/<engine>/<dept>-<size>-*.png
 usage: python -X utf8 tools/test_dx.py [dept ...]"""
-import pathlib, json, sys
+import pathlib, re, json, sys
 from playwright.sync_api import sync_playwright
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("_serve", pathlib.Path(__file__).resolve().parent / "_serve.py")
+_sv = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sv)
+ORIGIN = _sv.serve(pathlib.Path(__file__).resolve().parent.parent)
 
-base = pathlib.Path(r"C:\Zeroto10.ai\site-film")
+base = pathlib.Path(__file__).resolve().parent.parent  # this checkout, not main
 out = base / "preview" / "dx"
 DEPTS = sys.argv[1:] or ["marketing", "sales", "hiring", "pr", "ops"]
 SIZES = [("desk", dict(viewport={"width": 1440, "height": 900})),
@@ -26,7 +30,7 @@ with sync_playwright() as pw:
                 ctx = br.new_context(**opts); pg = ctx.new_page()
                 pg.on("pageerror", lambda e, k=key: errors.append(f"{k}: {e}"))
                 pg.on("console", lambda m, k=key: m.type == "error" and errors.append(f"{k}: {m.text}"))
-                pg.goto((base / f"{d}.html").as_uri())
+                pg.goto((ORIGIN + "/" + f"{d}.html"))
                 pg.wait_for_function("!document.documentElement.classList.contains('wait')"); pg.wait_for_timeout(700)
                 r = rep.setdefault(key, {})
                 g = pg.evaluate("""() => { const b = document.getElementById('bar').getBoundingClientRect(), a = document.getElementById('app').getBoundingClientRect(),

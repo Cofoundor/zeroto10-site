@@ -1,7 +1,11 @@
 """A drag must end when the release is missed: blur, and a buttonless mouse move."""
-import pathlib, json
+import pathlib, re, json
 from playwright.sync_api import sync_playwright
-url = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("_serve", pathlib.Path(__file__).resolve().parent / "_serve.py")
+_sv = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sv)
+ORIGIN = _sv.serve(pathlib.Path(__file__).resolve().parent.parent)
+url = (ORIGIN + "/index.html")
 errs = []
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={"width": 1440, "height": 900})

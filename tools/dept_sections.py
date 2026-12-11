@@ -449,7 +449,7 @@ def footer(key):
     return f"""    <footer class="foot">
       <div class="in">
         <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" loading="lazy" /><p>The brain for your startup. Agents that run the work.</p></div>
-        <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="{SIGNUP}" data-link="signup">Sign up</a></li><li><a href="{LOGIN}" data-link="login">Log in</a></li></ul></div>
+        <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="{SIGNUP}" data-link="signup">Sign up</a></li><li><a href="{LOGIN}" data-link="login">Log in</a></li></ul></div>
         <div><h3>Services</h3><ul>{svc}</ul></div>
         <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>

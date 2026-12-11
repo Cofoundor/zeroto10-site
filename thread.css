@@ -42,8 +42,15 @@
 /* .t-vs: a chat tool's advice (dim, small) against the finished post (large, Allya's voice) */
 .t-vs { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; margin-top: 72px; align-items: start; }
 .t-chat { background: #0f0f0f; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 24px; color: var(--soft); font-size: 15px; line-height: 1.55; }
-.t-chat h3 { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--faint); }
-.t-chat .q { margin: 0 0 16px auto; width: max-content; max-width: 100%; background: var(--s3); color: var(--fg); padding: 8px 14px; border-radius: 12px; }
+.t-chat h3 { display: flex; align-items: center; gap: 8px; margin: -24px -24px 20px; padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; font-weight: 500; color: var(--faint); }
+/* 11 Dec: the founder asked for it to look like a chatbot: header, bubbles, an assistant mark, a message box */
+.t-chat .c-dot { width: 8px; height: 8px; border-radius: 50%; background: #3a3d44; }
+.t-chat .c-new { margin-left: auto; font-size: 12px; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; }
+.t-chat .q { margin: 0 0 20px auto; width: max-content; max-width: 85%; background: var(--s3); color: var(--fg); padding: 10px 16px; border-radius: 18px 18px 4px 18px; }
+.t-chat .c-a { display: flex; gap: 12px; align-items: flex-start; }
+.t-chat .c-av { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #23252a; color: #9ca3af; margin-top: 1px; }
+.t-chat .c-box { display: flex; align-items: center; margin-top: 24px; height: 44px; padding: 0 6px 0 16px; border-radius: 999px; background: #17181b; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--faint); font-size: 14px; }
+.t-chat .c-box i { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #2a2c31; color: #9ca3af; }
 .t-chat ol { padding-left: 20px; margin: 12px 0; }
 .t-chat p { margin: 0; }
 .t-post { background: var(--s1); border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8); }
@@ -178,6 +185,27 @@
 .t-lime .bar85 i:last-child { background: rgba(10, 10, 10, 0.25); }
 .t-lime .split .legend, .t-lime .split .legend span:first-child, .t-lime .split .legend span:last-child { color: var(--lime-on); }
 /* example posts: Allya's own voice at reading size */
+/* 11 Dec, the founder: approving the post shows it going out, in a LinkedIn-style feed card */
+.t-feed-head, .t-feed-foot, .t-feed-bar { display: none; }
+.t-feed-note { margin: 0; padding: 0 20px; font-size: 13px; color: var(--faint); }
+.t-post.posting .t-feed-bar { display: block; height: 3px; margin: 0 20px 18px; border-radius: 2px; background: var(--s3); overflow: hidden; }
+.t-post.posting .t-feed-bar i { display: block; height: 100%; width: 100%; background: var(--lime); transform-origin: left; animation: t-feed-fill 1.3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes t-feed-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.t-post.posted { background: #1b1f23; border-color: rgba(255, 255, 255, 0.1); }
+.t-post.posted .t-post-bar, .t-post.posted .go, .t-post.posted .t-feed-bar { display: none; }
+.t-post.posted .t-feed-head { display: flex; gap: 10px; align-items: flex-start; padding: 16px 20px 4px; animation: t-feed-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.t-feed-av { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #38434f; color: #aab4bf; overflow: hidden; }
+.t-feed-av svg { width: 34px; height: 34px; margin-top: 10px; }
+.t-feed-head b { display: block; font-size: 15px; font-weight: 600; color: #f3f4f6; }
+.t-feed-head small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #9ca3af; line-height: 1.45; }
+.t-feed-live { margin-left: auto; font-size: 12px; font-weight: 600; color: #0a0a0a; background: var(--lime); padding: 4px 10px; border-radius: 999px; }
+.t-post.posted .t-post-body { font-family: inherit; font-size: 15px; line-height: 1.5; color: #e5e7eb; padding: 4px 20px 8px; animation: t-feed-in 420ms 60ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.t-post.posted .t-post-body p { margin: 10px 0; }
+.t-post.posted .t-feed-foot { display: flex; justify-content: space-around; margin: 4px 12px 0; padding: 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); animation: t-feed-in 420ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.t-feed-foot span { display: inline-flex; align-items: center; gap: 6px; padding: 10px 8px; font-size: 14px; font-weight: 600; color: #9ca3af; }
+.t-post.posted .t-feed-note { padding: 4px 20px 16px; }
+@keyframes t-feed-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .t-post .t-feed-bar i, .t-post.posted .t-feed-head, .t-post.posted .t-post-body, .t-post.posted .t-feed-foot { animation: none; } }
 .t-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 72px; }
 .t-posts .t-post-bar small { color: var(--faint); font-size: 13px; }
 .t-posts .go small { color: var(--faint); }

@@ -11,9 +11,11 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
+<meta property="og:locale" content="en_IN" />
 <meta property="og:title" content="Allya · The brain for your early-stage startup" />
 <meta property="og:description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
 <meta property="og:image" content="https://www.zeroto10.in/og.png" />
+<meta property="og:image:alt" content="Allya · The brain for your early-stage startup" />
 <meta property="og:url" content="https://www.zeroto10.in/" />
 <link rel="canonical" href="https://www.zeroto10.in/" />
 <meta property="og:image:width" content="1200" />
@@ -23,9 +25,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- the same font address as the department pages, so it's one download for the whole site;
      Fraunces is Allya's voice in the sections under the film -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <!-- 8 Dec: the serif phrase in each headline (Fraunces italic) and the typewriter labels and figures -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <link rel="stylesheet" href="sections.css" />
 <link rel="stylesheet" href="thread.css" />
@@ -288,6 +289,7 @@
     "@id": "https://www.zeroto10.in/#org"
    },
    "offers": {
+    "@id": "https://www.zeroto10.in/#offer",
     "@type": "Offer",
     "url": "https://www.zeroto10.in/pricing.html",
     "price": "1000",
@@ -387,7 +389,7 @@
     </section>
 
     <section class="pane2">
-      <h1 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup.<span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h1>
+      <h1 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup. <span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h1>
     </section>
 
     <!-- ===== Under the film (7 Dec 2026, direction B: the product is the page). Order approved 7 Dec:
@@ -447,13 +449,22 @@
           </div>
           <div class="t-vs">
             <div class="t-chat rv" style="--d:1">
-              <h3>A chat tool</h3>
-              <p class="q">Help me with my launch post</p>
-              <p>Here’s a plan for your launch post:</p>
-              <ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol>
-              <p>Then you write it, post it, and remember how it went.</p>
+              <h3><i class="c-dot" aria-hidden="true"></i>A chat tool<span class="c-new" aria-hidden="true">New chat</span></h3>
+              <div class="c-log">
+                <p class="q">Help me with my launch post</p>
+                <div class="c-a">
+                  <i class="c-av" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1.5 7.2 4.8 10.5 6 7.2 7.2 6 10.5 4.8 7.2 1.5 6 4.8 4.8Z" fill="currentColor"/></svg></i>
+                  <div>
+                    <p>Here’s a plan for your launch post:</p>
+                    <ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol>
+                    <p>Then you write it, post it, and remember how it went.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="c-box" aria-hidden="true"><span>Ask anything</span><i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
             </div>
-            <div class="t-post rv" style="--d:2" data-after="Approved · goes out Tuesday at 9:00 · how it does is saved to your brain">
+            <div class="t-post rv" style="--d:2" data-feed data-after="Approved · goes out Tuesday at 9:00 · how it does is saved to your brain">
+              <div class="t-feed-head" aria-hidden="true"><i class="t-feed-av"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="currentColor"/></svg></i><div><b>You</b><small>Founder at your company</small><small>Tue 9:00 · <svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 6h9.2M6 1.2c1.6 1.4 1.6 8.2 0 9.6M6 1.2c-1.6 1.4-1.6 8.2 0 9.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></small></div><span class="t-feed-live">Posted</span></div>
               <div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>Allya</b><span class="muted" style="font-family:inherit;margin:0;color:var(--faint)">· Marketing · LinkedIn post</span><span>Tue 9:00</span></div>
               <div class="t-post-body">
                 <p>Last week we shipped the thing our first customers kept asking for. It took us three tries.</p>
@@ -461,6 +472,9 @@
                 <p>If you’re building something, the fastest research you can do is to read your own call notes again.</p>
               </div>
               <div class="go"><small data-after-text>Example post · written from your launch notes · checked by our operator</small><button type="button" class="approve" data-approve>Approve</button></div>
+              <div class="t-feed-bar" aria-hidden="true"><i></i></div>
+              <div class="t-feed-foot" aria-hidden="true"><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 7v6H2.5V7zM5 7l3-4.5c.9 0 1.5.7 1.3 1.6L9 6.5h3.6c.8 0 1.4.8 1.2 1.6l-1.1 4c-.2.6-.7.9-1.3.9H5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Like</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7H7l-3 2.5v-2.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Comment</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 6.5V5h8.5M10.5 3l2 2-2 2M12 9.5V11H3.5M5.5 13l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repost</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 2 2 7l5 2 2 5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Send</span></div>
+              <p class="t-feed-note" aria-live="polite"></p>
             </div>
           </div>
           <div class="t-acts rv"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a></div>
@@ -531,7 +545,7 @@
       <section id="pricing" aria-labelledby="prfH">
         <div class="t-in">
           <h2 class="sr" id="prfH">Early work, shipped</h2>
-          <p class="t-proof rv">Month one for a marketing client: <b>13 campaigns</b> launched. Thirty days for an ops client: <b>28 tasks</b> completed. On every job, <b>85% agents and 15% a person</b>, shown, not hidden.</p>
+          <p class="t-proof rv">Month one for a marketing client: <b>13 campaigns</b> launched. Thirty days for an ops client: <b>28 tasks</b> completed. Our founder’s own LinkedIn: <b>500 to 9,000 impressions</b> in 20 days. On every job, <b>85% agents and 15% a person</b>, shown, not hidden.</p>
           <div class="t-price rv" style="--d:1">
             <div>
               <h3 class="k" style="font-weight:400">Pricing, for initial customers</h3>
@@ -586,7 +600,7 @@
       <footer class="foot">
         <div class="in">
           <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
-          <div><h3>Allya</h3><ul><li><a href="#top">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Allya</h3><ul><li><a href="#top">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
           <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
           <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
           <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
@@ -1759,7 +1773,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   const BUILT = new Set(["marketing", "hiring", "pr", "sales", "ops"]);
   // Once the brain has formed, the built pages and their type are fetched in the background, so a
   // tap opens them at once (the same font address as marketing.html, so it's the same download).
-  const PAGE_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap";
+  const PAGE_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap";
   let warmed = false;
   function warmPages() {
     if (warmed || reduce) return;

@@ -21,10 +21,16 @@
         "addressCountry": "IN"
       },
       "founder": [
-        { "@id": "https://www.zeroto10.in/about.html#sanshat" },
-        { "@id": "https://www.zeroto10.in/about.html#ayush" }
+        {
+          "@id": "https://www.zeroto10.in/about.html#sanshat"
+        },
+        {
+          "@id": "https://www.zeroto10.in/about.html#ayush"
+        }
       ],
-      "brand": { "@id": "https://www.zeroto10.in/#allya" }
+      "brand": {
+        "@id": "https://www.zeroto10.in/#allya"
+      }
     },
     {
       "@type": "WebSite",
@@ -32,7 +38,9 @@
       "url": "https://www.zeroto10.in/",
       "name": "Allya",
       "inLanguage": "en-IN",
-      "publisher": { "@id": "https://www.zeroto10.in/#org" }
+      "publisher": {
+        "@id": "https://www.zeroto10.in/#org"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -43,8 +51,11 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
       "inLanguage": "en",
-      "publisher": { "@id": "https://www.zeroto10.in/#org" },
+      "publisher": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
       "offers": {
+        "@id": "https://www.zeroto10.in/#offer",
         "@type": "Offer",
         "url": "https://www.zeroto10.in/pricing.html",
         "price": "1000",
@@ -55,9 +66,16 @@
           "price": "1000",
           "priceCurrency": "INR",
           "unitCode": "MON",
-          "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" }
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          }
         },
-        "eligibleRegion": { "@type": "Country", "name": "India" }
+        "eligibleRegion": {
+          "@type": "Country",
+          "name": "India"
+        }
       }
     }
   ]

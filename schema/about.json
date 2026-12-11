@@ -5,11 +5,17 @@
       "@type": "AboutPage",
       "@id": "https://www.zeroto10.in/about.html#page",
       "url": "https://www.zeroto10.in/about.html",
-      "name": "About us · Allya",
+      "name": "About Allya · Made by ZeroTo10 in Faridabad, India",
       "inLanguage": "en-IN",
-      "isPartOf": { "@id": "https://www.zeroto10.in/#website" },
-      "about": { "@id": "https://www.zeroto10.in/#org" },
-      "mainEntity": { "@id": "https://www.zeroto10.in/#org" }
+      "isPartOf": {
+        "@id": "https://www.zeroto10.in/#website"
+      },
+      "about": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
+      "mainEntity": {
+        "@id": "https://www.zeroto10.in/#org"
+      }
     },
     {
       "@type": "Organization",
@@ -25,8 +31,12 @@
         "addressCountry": "IN"
       },
       "founder": [
-        { "@id": "https://www.zeroto10.in/about.html#sanshat" },
-        { "@id": "https://www.zeroto10.in/about.html#ayush" }
+        {
+          "@id": "https://www.zeroto10.in/about.html#sanshat"
+        },
+        {
+          "@id": "https://www.zeroto10.in/about.html#ayush"
+        }
       ]
     },
     {
@@ -34,21 +44,38 @@
       "@id": "https://www.zeroto10.in/about.html#sanshat",
       "name": "Sanshat Bhatia",
       "jobTitle": "CEO & Founder",
-      "worksFor": { "@id": "https://www.zeroto10.in/#org" }
+      "worksFor": {
+        "@id": "https://www.zeroto10.in/#org"
+      }
     },
     {
       "@type": "Person",
       "@id": "https://www.zeroto10.in/about.html#ayush",
       "name": "Ayush Soni",
       "jobTitle": "CTO & Co-founder",
-      "worksFor": { "@id": "https://www.zeroto10.in/#org" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "IIT Bhubaneswar" }
+      "worksFor": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "IIT Bhubaneswar"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.zeroto10.in/" },
-        { "@type": "ListItem", "position": 2, "name": "About us", "item": "https://www.zeroto10.in/about.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.zeroto10.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About us",
+          "item": "https://www.zeroto10.in/about.html"
+        }
       ]
     }
   ]

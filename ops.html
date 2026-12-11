@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
+<meta property="og:locale" content="en_IN" />
 <meta property="og:title" content="Startup ops: updates, invoices and decisions · Allya" />
 <meta property="og:description" content="Allya keeps your company running: decisions in one place, weekly and investor updates, invoices, playbooks and your tools. Nothing goes out without your yes." />
 <meta property="og:image" content="https://www.zeroto10.xyz/og.png" />
@@ -20,8 +21,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <style>
   /* arriving from the film (and going back) crossfades instead of cutting, where the browser can */
@@ -52,7 +52,8 @@
     background: radial-gradient(90% 70% at 28% 0%, rgba(111, 159, 216, 0.13), transparent 62%) top / 100% 100svh no-repeat, #0c0a09;
     transition: opacity 240ms ease-out;
   }
-  .wait body { opacity: 0; }
+  /* T1 (11 Dec): only the brain canvas waits for the type; the page itself paints at once (display=swap) */
+  .wait #brain { opacity: 0; }
   button { font: inherit; color: inherit; }
   a { color: inherit; }
 
@@ -147,7 +148,7 @@
   /* ---------- work ---------- */
   .work { min-height: 0; border-left: 1px solid var(--hair); background: rgba(0, 0, 0, 0.22); overflow-y: auto; padding: 22px 20px 30px; }
   .work-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .work-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .work-head .wh { margin: 0; font-size: 15px; font-weight: 600; }
   .work-head span { font-size: 12px; color: var(--fg-faint); }
   .sec { margin-top: 20px; }
   /* sentence-case group labels with a quiet count, the same as the homepage's work window */
@@ -475,10 +476,10 @@
 </head>
 <body>
 <header class="bar in-app" id="bar">
-  <a class="bar-logo" href="index.html#brain" aria-label="ZeroTo10 home, back to the whole brain"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" /></a>
+  <a class="bar-logo" href="./#brain" aria-label="ZeroTo10 home, back to the whole brain"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
   <nav class="bar-nav" aria-label="Main">
-    <a href="index.html#brain" id="back">Home</a>
-    <a href="index.html#what">What we do</a>
+    <a href="./#brain" id="back">Home</a>
+    <a href="./#what">What we do</a>
     <div class="bar-svc"><button type="button" class="bar-svc-btn here" aria-expanded="false">Services<span class="bar-sep" aria-hidden="true">/</span><i class="bar-dot" aria-hidden="true"></i><b>Ops</b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <a href="linkedin.html">LinkedIn</a>
     <a href="pricing.html">Pricing</a>
@@ -520,7 +521,7 @@
   </section>
 
   <aside class="work" aria-label="Work">
-    <div class="work-head"><h2>Work</h2><span>Example work</span></div>
+    <div class="work-head"><p class="wh">Work</p><span>Example work</span></div>
     <div class="sec needs"><h3>Needs you <span class="n" id="nNeeds">0</span></h3><div id="needs"></div></div>
     <div class="sec"><h3>Running <span class="n" id="nRunning">0</span></h3><div id="running"></div></div>
     <div class="sec"><h3>Shipped <span class="n" id="nShipped">0</span></h3><div id="shipped"></div></div>
@@ -690,7 +691,7 @@
     <footer class="foot">
       <div class="in">
         <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" loading="lazy" /><p>The brain for your startup. Agents that run the work.</p></div>
-        <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+        <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
         <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html" aria-current="page">Ops</a></li></ul></div>
         <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>

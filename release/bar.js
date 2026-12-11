@@ -42,7 +42,7 @@
     ["ops", "Ops", "#6f9fd8", "111,159,216", "Decisions, updates, money, your tools"],
   ];
   const onHome = !!document.getElementById("film");
-  const home = onHome ? "" : "index.html";
+  const home = onHome ? "" : "./";
   const here = location.pathname.split("/").pop() || "index.html";
   const mk = (tag, attrs, html) => { const e = document.createElement(tag); Object.assign(e, attrs || {}); if (html != null) e.innerHTML = html; return e; };
   const deptLink = ([id, name, c, rgb, what], cls) => {

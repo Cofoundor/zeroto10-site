@@ -125,8 +125,21 @@
       card.classList.add("ok");
       const small = card.querySelector("[data-after-text]") || card.querySelector("small");
       if (small) small.textContent = card.dataset.after;
+      if (card.hasAttribute("data-feed")) postIt(card);
     }
   });
+  // The homepage's example post: once approved it goes out, and shows as it looks in the feed.
+  function postIt(card) {
+    const note = card.querySelector(".t-feed-note");
+    const show = () => {
+      card.classList.remove("posting"); card.classList.add("posted");
+      for (const n of card.querySelectorAll(".t-feed-head, .t-feed-foot")) n.removeAttribute("aria-hidden");
+      if (note) note.textContent = "Example. How it does is saved to your brain.";
+    };
+    if (reduce) { show(); return; }
+    setTimeout(() => { card.classList.add("posting"); if (note) note.textContent = "Posting to LinkedIn…"; }, 500);
+    setTimeout(show, 1900);
+  }
 
   // ---------------- each section's entrance, once ----------------
   // Nothing waits on this script to be seen: the hidden start (.rv-js) is switched on here, and where

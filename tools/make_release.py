@@ -1,7 +1,7 @@
 """Build the shippable copy of the site into site-film/release/.
 
-    python -I -X utf8 tools/make_release.py                       # for https://www.zeroto10.xyz
-    python -I -X utf8 tools/make_release.py --base https://www.zeroto10.in
+    python -I -X utf8 tools/make_release.py                       # for https://www.zeroto10.in (the default since 11 Dec)
+    python -I -X utf8 tools/make_release.py --base https://example.test
 
 Copies only what a visitor loads (no tools/, preview/, notes), points the share image and each
 page's own address at the domain it will live on, and adds robots.txt, sitemap.xml and the Azure
@@ -16,9 +16,12 @@ PAGES = ["index.html", "about.html", "linkedin.html", "pricing.html",
 FILES = PAGES + ["bar.css", "bar.js", "sections.css", "sections.js", "thread.css",
                  "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "og.png",
                  "assets/zeroto10-logo.png"]
+# T4 (11 Dec): a page with its own share card (og/<slug>.png) uses it; the rest use og.png
+OG = sorted(p.name for p in (SITE / "og").glob("*.png")) if (SITE / "og").is_dir() else []
+FILES += [f"og/{n}" for n in OG]
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--base", default="https://www.zeroto10.xyz", help="where the site will live, no trailing slash")
+ap.add_argument("--base", default="https://www.zeroto10.in", help="where the site will live, no trailing slash")
 ap.add_argument("--out", default=str(SITE / "release"))
 ap.add_argument("--llms", action="store_true", help="also copy llms.txt (optional; not a ranking or citation factor)")
 a = ap.parse_args()
@@ -73,8 +76,12 @@ for page in PAGES:
     s = p.read_text(encoding="utf-8")
     url = base + "/" if page == "index.html" else f"{base}/{page}"
     s = re.sub(r'<meta name="claude:search" content="[^"]*" />\n', "", s)  # only for the claude.ai phone link
+    card = f"og/{page[:-5]}.png" if f"{page[:-5]}.png" in OG else "og.png"
+    title = re.search(r'<meta property="og:title" content="([^"]*)"', s)
+    alt = title.group(1) if title else "Allya"
     s, n = re.subn(r'<meta property="og:image" content="[^"]*" />',
-                   f'<meta property="og:image" content="{base}/og.png" />\n'
+                   f'<meta property="og:image" content="{base}/{card}" />\n'
+                   f'<meta property="og:image:alt" content="{alt}" />\n'
                    f'<meta property="og:url" content="{url}" />\n'
                    f'<link rel="canonical" href="{url}" />', s, count=1)
     if n != 1:

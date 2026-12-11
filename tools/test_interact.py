@@ -1,7 +1,11 @@
-import pathlib, json
+import pathlib, re, json
 from playwright.sync_api import sync_playwright
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("_serve", pathlib.Path(__file__).resolve().parent / "_serve.py")
+_sv = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sv)
+ORIGIN = _sv.serve(pathlib.Path(__file__).resolve().parent.parent)
 HERE = pathlib.Path(__file__).resolve().parent.parent  # the site folder this copy of the tools lives in
-url = (HERE / "index.html").as_uri()
+url = (ORIGIN + "/" + "index.html")
 out = HERE / "preview"; out.mkdir(exist_ok=True)
 errs = []
 with sync_playwright() as pw:
