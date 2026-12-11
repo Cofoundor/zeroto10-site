@@ -1766,48 +1766,39 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   }
   jumpToEnd();
 
-  // Laptops (11 Dec, the founder: "still requires a lot of scrolls"): a mouse wheel moves ~100px a
-  // notch, so the film took dozens. Until the light, each wheel gesture (a burst of wheel events, a
-  // trackpad swipe with its glide) moves one step; STEPS steps reach the light. Touch keeps its swipes.
-  const STEPS = 4;
-  let wheelAt = 0, gliding = false;
-  function glide(y, after) {
-    const y0 = scrollY, t0 = performance.now(), ms = 620;
-    gliding = true;
-    const go = (now) => {
-      if (done && !after) { gliding = false; return; } // the light has started and moved the page: never scroll over it
-      const k = Math.min(1, (now - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      scrollTo({ top: y0 + (y - y0) * e, behavior: "instant" });
-      if (k < 1 && (after || !done)) requestAnimationFrame(go); else gliding = false;
-    };
-    requestAnimationFrame(go);
+  // Laptops (11 Dec, the founder: "still requires a lot of scrolls", then "I scrolled 5 times and it
+  // didn't do anything"): a wheel notch moves ~100px, so the film took dozens. Counting gestures
+  // dropped notches and felt dead, so instead every notch counts, times GAIN, eased toward its target
+  // each frame: from the top of the film to the light, then from the light to "What we do".
+  // Touch keeps its own swipes; the hold while the line is read still blocks everything.
+  const GAIN = 3;
+  let wTo = null, wRun = false, wDone = false;
+  function wheelStep() {
+    // the light starts by moving the page (the fold): drop the target so nothing scrolls over it
+    if (wTo === null || done !== wDone || held) { wTo = null; wRun = false; return; }
+    const d = wTo - scrollY;
+    if (Math.abs(d) < 1.5) { scrollTo({ top: wTo, behavior: "instant" }); wTo = null; wRun = false; return; }
+    scrollTo({ top: scrollY + d * 0.22, behavior: "instant" });
+    requestAnimationFrame(wheelStep);
   }
   addEventListener("wheel", (e) => {
-    if (reduce || e.ctrlKey || typeof window.__filmQ === "number" || typeof window.__filmP === "number") return;
-    if (done) {
-      // after the light: the first flick down goes to "What we do", the way one swipe does on a phone
-      if (held || e.deltaY <= 0) return;
+    if (reduce || e.ctrlKey || held || typeof window.__filmQ === "number" || typeof window.__filmP === "number") return;
+    const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    let lo, hi;
+    if (!done) {
+      lo = film.offsetTop; hi = film.offsetTop + innerHeight * RUN + 2;      // up to the light
+    } else {
       const what = el("what");
       if (!what) return;
-      const to = Math.round(what.getBoundingClientRect().top + scrollY - innerHeight * 0.25);
-      if (scrollY >= to - 4) return;
-      e.preventDefault();
-      const now = performance.now(), fresh = now - wheelAt > 220;
-      wheelAt = now;
-      if (fresh && !gliding) glide(to, true);
-      return;
+      lo = innerHeight * LEAD; hi = Math.round(what.getBoundingClientRect().top + scrollY - innerHeight * 0.25); // the light to "What we do"
     }
-    const span = innerHeight * RUN, top = -film.getBoundingClientRect().top;
-    if (top < -2 || top >= span - 1) return;
+    const from = wTo === null ? scrollY : wTo;
+    if (from < lo - 2 || from > hi + 2 || (from >= hi - 2 && px > 0) || (from <= lo + 2 && px < 0)) { wTo = null; return; }
     e.preventDefault();
-    const now = performance.now(), fresh = now - wheelAt > 220;
-    wheelAt = now;
-    if (!fresh || gliding || Math.abs(e.deltaY) < 2) return;
-    const step = span / STEPS;
-    const k = e.deltaY > 0 ? Math.floor(top / step + 0.05) + 1 : Math.ceil(top / step - 0.05) - 1;
-    if (k < 0) return;
-    glide(film.offsetTop + Math.min(STEPS, k) * step + (k >= STEPS ? 2 : 0));
+    wTo = Math.max(lo, Math.min(hi, from + px * GAIN)); wDone = done;
+    if (!wRun) { wRun = true; requestAnimationFrame(wheelStep); }
   }, { passive: false });
+
 
   addEventListener("load", () => { jumpToEnd(); if (jumpTo === "#hand") el("task").focus({ preventScroll: true }); });
   addEventListener("pageshow", (e) => { if (e.persisted) { document.body.classList.remove("flying"); canvas.style.transform = ""; } });
