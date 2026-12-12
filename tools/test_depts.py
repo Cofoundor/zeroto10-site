@@ -3,11 +3,15 @@ no sideways overflow, no brain-card names overlapping or spilling, chips answer,
 answer finishes, typed questions hit the right answer, Approve moves the item, the phone's Work
 tab; then the flight in from the home brain and Back. Screenshots go to preview/<department>/.
 usage: python tools/test_depts.py [dept ...]"""
-import pathlib, json, sys
+import pathlib, re, json, sys
 from playwright.sync_api import sync_playwright
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("_serve", pathlib.Path(__file__).resolve().parent / "_serve.py")
+_sv = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sv)
+ORIGIN = _sv.serve(pathlib.Path(__file__).resolve().parent.parent)
 
 base = pathlib.Path(__file__).resolve().parent.parent
-film = (base / "index.html").as_uri()
+film = (ORIGIN + "/" + "index.html")
 ARGS = ["--enable-gpu", "--ignore-gpu-blocklist"]
 TYPED = {  # a question a visitor might type → the answer id it must land on
     "hiring": [("how much does this cost", "cost"), ("can you post on naukri", "notyet"), ("who reads the resumes", "screen"), ("write a job description", "role")],
@@ -36,7 +40,7 @@ depts = sys.argv[1:] or ["hiring", "pr", "sales", "ops"]
 with sync_playwright() as pw:
     br = pw.chromium.launch(channel="chromium", args=ARGS)
     for d in depts:
-        url = (base / f"{d}.html").as_uri(); out = base / "preview" / d; out.mkdir(parents=True, exist_ok=True)
+        url = (ORIGIN + "/" + f"{d}.html"); out = base / "preview" / d; out.mkdir(parents=True, exist_ok=True)
         A = None
         for tag, opts in [("desk", dict(viewport={"width": 1440, "height": 900})),
                           ("phone", dict(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True))]:
@@ -97,7 +101,7 @@ with sync_playwright() as pw:
         ctx = br.new_context(**opts); pg = ctx.new_page(); watch(pg, f"home/{tag}")
         pg.goto(film); pg.wait_for_function("document.fonts.status === 'loaded' && !!window.__film"); pg.wait_for_timeout(400)
         pg.evaluate("window.scrollTo(0, document.getElementById('film').offsetTop + document.getElementById('film').offsetHeight - innerHeight)")
-        pg.wait_for_timeout(2500)
+        pg.wait_for_function('() => { const s = window.__film && __film.state(); return s && s.p === 1 && !s.held; }', timeout=15000)  # 10 Dec: the end of the film plays on a clock
         # where Back lands: the formed brain with nothing over its lower half (at the very end of the
         # film, pane 2 has risen over Sales and Ops)
         pg.goto("about:blank"); pg.goto(film + "#brain"); pg.wait_for_function("!!window.__film"); pg.wait_for_timeout(2500)
@@ -115,7 +119,7 @@ with sync_playwright() as pw:
                 pg.screenshot(path=str(base / "preview" / d / f"{tag}-0-flown-in.png"))
                 # on phones Home folds into the Menu; the logo goes back to the brain too
                 pg.click("#back" if pg.locator("#back").is_visible() else ".bar-logo")
-                pg.wait_for_url("**/index.html#brain", timeout=6000); pg.wait_for_timeout(2500)
+                pg.wait_for_url(re.compile(r".*/(index\.html)?#brain$"), timeout=6000); pg.wait_for_timeout(2500)
                 rep[f"home/{tag}"][f"fly_{d}"] = "ok"
             except Exception as e:
                 rep[f"home/{tag}"][f"fly_{d}"] = f"FAIL {str(e)[:80]}"

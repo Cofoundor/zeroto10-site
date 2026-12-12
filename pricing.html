@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Pricing · Allya</title>
+<title>Allya pricing · ₹1,000 a month plus pay per job</title>
 <meta name="description" content="₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price and waits for your yes. Billed once, at the end of the month." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="Pricing · Allya" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Allya pricing · ₹1,000 a month plus pay per job" />
 <meta property="og:description" content="₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price and waits for your yes. Billed once, at the end of the month." />
 <meta property="og:image" content="https://www.zeroto10.xyz/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -19,10 +20,10 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <link rel="stylesheet" href="sections.css" />
+<link rel="stylesheet" href="thread.css" />
 <style>
   /* Pricing (8 Dec 2026), asked by the founder. Canon only (pricing pushed 5 Dec): ₹1,000 a month for
      initial customers + the jobs you approve, each priced before it runs, a monthly limit, billed at
@@ -125,10 +126,10 @@
 </head>
 <body>
   <header class="bar solid" id="bar">
-    <a class="bar-logo" href="index.html" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <a class="bar-logo" href="./" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
     <nav class="bar-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#what">What we do</a>
+      <a href="./">Home</a>
+      <a href="./#what">What we do</a>
       <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <a href="linkedin.html">LinkedIn</a>
       <a href="pricing.html" aria-current="page">Pricing</a>
@@ -138,13 +139,12 @@
     <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
   </header>
 
-  <main class="sx">
+  <main class="sx thread">
     <!-- 1 · the price -->
     <section aria-labelledby="heroH">
       <div class="in hero">
         <div class="rv">
-          <p class="label">01 · Pricing</p>
-          <h1 id="heroH">₹1,000 a month for initial customers, plus the <em>jobs you approve</em>.</h1>
+          <h1 id="heroH">₹1,000 a month for initial customers, plus the jobs you approve.</h1>
           <p class="says">Every job shows its price in rupees and waits for your yes. You set a monthly limit, and you’re billed once, at the end of the month.</p>
         </div>
         <div class="card rv" style="--d:2">
@@ -167,8 +167,7 @@
     <section aria-labelledby="jobH">
       <div class="in jobgrid">
         <div class="rv">
-          <p class="label">02 · How a job is billed</p>
-          <h2 class="h" id="jobH">Every job waits for <em>your yes</em>.</h2>
+          <h2 class="h" id="jobH">Every job waits for your yes.</h2>
           <div class="drows">
             <div class="drow you"><span>Before it runs</span><span>You see what the job is and what it costs, in rupees.</span></div>
             <div class="drow does"><span>Your yes</span><span>It runs only once you approve it. Say no, and it costs nothing.</span></div>
@@ -197,7 +196,7 @@
     <section aria-labelledby="whatH">
       <div class="in">
         <div class="shead rv">
-          <div><p class="label">03 · What a job is</p><h2 class="h" id="whatH">One piece of <em>finished work</em>.</h2></div>
+          <div><h2 class="h" id="whatH">One piece of finished work.</h2></div>
           <p class="sub">A few examples from each department. Every one shows its price before it runs.</p>
         </div>
         <ul class="jobs" style="list-style:none;margin:0;padding:0">
@@ -213,12 +212,35 @@
       </div>
     </section>
 
+
+    <!-- a month with Allya (site-v1, seo/07 copy/pricing.md): an example bill, no per-job prices -->
+    <section aria-labelledby="monthH">
+      <div class="t-in t-split">
+        <div class="rv">
+          <h2 class="t-h" id="monthH">What your bill is made of.</h2>
+          <p class="t-lede">One example month for a company that sells to clinics. Every line is a job the founder approved. Nothing else is on it.</p>
+        </div>
+        <div class="win rv" style="--d:1">
+          <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>This month</b><span class="muted">· Example</span></div>
+          <div class="drows" style="padding:4px 20px 8px;border-top:0">
+            <div class="drow does"><span>₹1,000</span><span>The month</span></div>
+            <div class="drow"><span>12 posts</span><span>LinkedIn, each approved before it went out</span></div>
+            <div class="drow"><span>1 launch</span><span>The post, the email and two Meta ads, approved piece by piece</span></div>
+            <div class="drow"><span>3 batches</span><span>Outreach emails, each batch approved before it was sent</span></div>
+            <div class="drow"><span>1 role</span><span>The job description and its hiring post</span></div>
+            <div class="drow"><span>4 updates</span><span>The weekly update, every Friday</span></div>
+            <div class="drow you"><span>Total</span><span><b style="font-weight:500;color:var(--fg)">₹1,000 + 21 jobs you approved</b>, billed at the end of the month</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="t-in t-week-note rv" style="margin-top:24px">Example month. Each job showed its price before it ran. The jobs you said no to cost nothing and aren’t on the bill.</p>
+    </section>
+
     <!-- 4 · the first week -->
     <section class="strip-s" aria-labelledby="weekH">
       <div class="in strip rv">
         <div>
-          <p class="label">04 · First week</p>
-          <h2 id="weekH">Your first week is <em>free</em>.</h2>
+          <h2 id="weekH">Your first week is free.</h2>
         </div>
         <div class="facts">
           <div class="fact free"><span>Free</span><b>The ₹1,000, for your first week</b></div>
@@ -232,8 +254,8 @@
     <section aria-labelledby="cmpH">
       <div class="in">
         <div class="shead rv">
-          <div><p class="label">05 · Compared</p><h2 class="h" id="cmpH">What the same work <em>costs elsewhere</em>.</h2></div>
-          <p class="sub">Agencies charge ₹3–36 lakh a year. Doing it with people costs ₹15,000–80,000 a month.</p>
+          <div><h2 class="h" id="cmpH">What the same work costs elsewhere.</h2></div>
+          <p class="sub">Agencies charge ₹3–36 lakh a year. Doing it with people costs ₹15,000–80,000 a month. The detail, with sources: <a href="allya-vs-marketing-agency.html" style="color:var(--fg);border-bottom:1px solid var(--hair2)">Allya or a marketing agency</a> · <a href="linkedin-ghostwriter-cost-india.html" style="color:var(--fg);border-bottom:1px solid var(--hair2)">what a LinkedIn ghostwriter costs in India</a>.</p>
         </div>
         <div class="stats rv" style="--d:1">
           <div class="stat"><span class="k">An agency</span><b>₹3–36L</b><span>a year</span></div>
@@ -247,8 +269,7 @@
     <section aria-labelledby="faqH">
       <div class="in faqgrid">
         <div class="rv">
-          <p class="label">06 · Questions</p>
-          <h2 class="h" id="faqH">What people <em>ask first</em>.</h2>
+          <h2 class="h" id="faqH">What people ask first.</h2>
         </div>
         <div class="faq rv" style="--d:1">
           <details><summary>Do I buy credits?<i aria-hidden="true"></i></summary><p>No. There are no credits, packs or deposits. You pay ₹1,000 a month, plus the jobs you approve, in rupees.</p></details>
@@ -258,6 +279,8 @@
           <details><summary>What if a payment fails?<i aria-hidden="true"></i></summary><p>Jobs pause until the payment goes through.</p></details>
           <details><summary>What does the free week cover?<i aria-hidden="true"></i></summary><p>The ₹1,000 for your first week. Jobs are paid from day one, because each one is finished work, checked by a person.</p></details>
           <details><summary>Does a person’s check cost extra?<i aria-hidden="true"></i></summary><p>No. Every customer gets the operator check.</p></details>
+          <details><summary>What counts as a job?<i aria-hidden="true"></i></summary><p>One piece of finished work: a LinkedIn post, an email campaign, a set of ads, a batch of outreach emails, a job description, a pitch to a reporter, an update. You see what it is and what it costs before it runs.</p></details>
+          <details><summary>Who checks the work I’m paying for?<i aria-hidden="true"></i></summary><p>One of our own people checks the part that has to be right, before it reaches you: our operator, your PR expert or your hiring expert. That check is part of every job, at no extra cost. Here is <a href="how-it-works.html" style="color:var(--fg);border-bottom:1px solid var(--hair2)">how every job is checked</a>.</p></details>
         </div>
       </div>
     </section>
@@ -265,8 +288,7 @@
     <!-- 7 · the close: the same as the homepage's -->
     <section id="start" aria-labelledby="startH">
       <div class="close rv">
-        <p class="label">07 · Start</p>
-        <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+        <h2 class="h" id="startH">Hand Allya your first task.</h2>
         <p class="sub">Discuss it. Approve it. Allya does it.</p>
         <div class="box">
           <form id="startForm" autocomplete="off">
@@ -283,8 +305,9 @@
     <footer class="foot">
         <div class="in">
           <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
-          <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
           <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
           <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
         </div>
         <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>

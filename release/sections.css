@@ -242,7 +242,7 @@
 
 /* ---------- footer ---------- */
 .foot { position: relative; padding: 64px var(--gut) 40px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--soft); }
-.foot .in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.6fr)); gap: 40px; }
+.foot .in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 0.6fr)); gap: 40px; }
 .foot .brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .foot .brand img { height: 28px; width: auto; display: block; }
 .foot .brand p { margin: 0; max-width: 300px; line-height: 1.55; }

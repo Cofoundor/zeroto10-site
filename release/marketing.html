@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="wait">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>document.documentElement.classList.add("wait"); setTimeout(function () { document.documentElement.classList.remove("wait"); }, 1500);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Marketing · Allya</title>
+<title>Marketing for early-stage startups, run by Allya</title>
 <meta name="description" content="Allya runs your marketing: LinkedIn, email, ads, launches and search, planned, written and published once you say yes." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,9 +12,11 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="Marketing · Allya" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Marketing for early-stage startups, run by Allya" />
 <meta property="og:description" content="Allya runs your marketing: LinkedIn, email, ads, launches and search, planned, written and published once you say yes." />
 <meta property="og:image" content="https://www.zeroto10.in/og.png" />
+<meta property="og:image:alt" content="Marketing for early-stage startups, run by Allya" />
 <meta property="og:url" content="https://www.zeroto10.in/marketing.html" />
 <link rel="canonical" href="https://www.zeroto10.in/marketing.html" />
 <meta property="og:image:width" content="1200" />
@@ -21,8 +24,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <style>
   /* arriving from the film (and going back) crossfades instead of cutting, where the browser can */
@@ -53,7 +55,8 @@
     background: radial-gradient(90% 70% at 28% 0%, rgba(185, 106, 74, 0.13), transparent 62%) top / 100% 100svh no-repeat, #0c0a09;
     transition: opacity 240ms ease-out;
   }
-  .wait body { opacity: 0; }
+  /* T1 (11 Dec): only the brain canvas waits for the type; the page itself paints at once (display=swap) */
+  .wait #brain { opacity: 0; }
   button { font: inherit; color: inherit; }
   a { color: inherit; }
 
@@ -148,7 +151,7 @@
   /* ---------- work ---------- */
   .work { min-height: 0; border-left: 1px solid var(--hair); background: rgba(0, 0, 0, 0.22); overflow-y: auto; padding: 22px 20px 30px; }
   .work-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .work-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .work-head .wh { margin: 0; font-size: 15px; font-weight: 600; }
   .work-head span { font-size: 12px; color: var(--fg-faint); }
   .sec { margin-top: 20px; }
   /* sentence-case group labels with a quiet count, the same as the homepage's work window */
@@ -473,13 +476,62 @@
     .dx .bar85 i { transform: none; transition: none; }
   }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://www.zeroto10.in/marketing.html#service",
+   "name": "Marketing with Allya",
+   "serviceType": "Marketing",
+   "url": "https://www.zeroto10.in/marketing.html",
+   "description": "Allya runs your marketing: LinkedIn, email, ads, launches and search, planned, written and published once you say yes.",
+   "provider": {
+    "@id": "https://www.zeroto10.in/#org"
+   },
+   "isRelatedTo": {
+    "@id": "https://www.zeroto10.in/#allya"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.zeroto10.in/pricing.html",
+    "price": "1000",
+    "priceCurrency": "INR",
+    "description": "₹1,000 a month for initial customers, plus the jobs you approve."
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.zeroto10.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Marketing",
+     "item": "https://www.zeroto10.in/marketing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="bar in-app" id="bar">
-  <a class="bar-logo" href="index.html#brain" aria-label="ZeroTo10 home, back to the whole brain"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" /></a>
+  <a class="bar-logo" href="./#brain" aria-label="ZeroTo10 home, back to the whole brain"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
   <nav class="bar-nav" aria-label="Main">
-    <a href="index.html#brain" id="back">Home</a>
-    <a href="index.html#what">What we do</a>
+    <a href="./#brain" id="back">Home</a>
+    <a href="./#what">What we do</a>
     <div class="bar-svc"><button type="button" class="bar-svc-btn here" aria-expanded="false">Services<span class="bar-sep" aria-hidden="true">/</span><i class="bar-dot" aria-hidden="true"></i><b>Marketing</b><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <a href="linkedin.html">LinkedIn</a>
     <a href="pricing.html">Pricing</a>
@@ -521,7 +573,7 @@
   </section>
 
   <aside class="work" aria-label="Work">
-    <div class="work-head"><h2>Work</h2><span>Example work</span></div>
+    <div class="work-head"><p class="wh">Work</p><span>Example work</span></div>
     <div class="sec needs"><h3>Needs you <span class="n" id="nNeeds">0</span></h3><div id="needs"></div></div>
     <div class="sec"><h3>Running <span class="n" id="nRunning">0</span></h3><div id="running"></div></div>
     <div class="sec"><h3>Shipped <span class="n" id="nShipped">0</span></h3><div id="shipped"></div></div>
@@ -537,9 +589,10 @@
   <section id="jobs" aria-labelledby="jobsH">
     <div class="in">
       <div class="shead rv">
-        <div><p class="label">01 · What Allya runs</p><h2 class="h" id="jobsH">Your marketing, <em>planned, written and published</em>.</h2></div>
+        <div><p class="label">01 · What Allya runs</p><h1 class="h" id="jobsH">Your marketing, <em>planned, written and published</em>.</h1></div>
         <p class="sub">Eight jobs, all run from the same brain, so every post, email and ad says the same thing about you.</p>
       </div>
+      <p class="sub rv" style="max-width:68ch;margin:-24px 0 56px"><b style="color:var(--fg);font-weight:500">What does Allya do for marketing?</b> It plans the week from what’s happening at your company, writes the LinkedIn posts, emails and ads from one brain so they all say the same thing, has our operator check what has to be right, and publishes only what you approve. For one marketing client, that meant 13 campaigns launched in month one.</p>
       <ul class="jobs">
         <li class="job rv" style="--d:0"><div class="job-top"><i class="jdot" aria-hidden="true"></i><b>LinkedIn posts</b></div><p>Planned each week from what’s happening at your company, written in your voice, published on the day you approve.</p><dl><div><dt>You get</dt><dd>A week of posts, each with its day and time.</dd></div><div class="yours"><dt>You approve</dt><dd>Every post, before it goes out.</dd></div></dl></li>
         <li class="job rv" style="--d:1"><div class="job-top"><i class="jdot" aria-hidden="true"></i><b>Email</b></div><p>Newsletters, launch notes and follow-ups, written from what actually happened, sent to the people who should get them.</p><dl><div><dt>You get</dt><dd>Emails from your own domain, warmed up so they reach the inbox.</dd></div><div class="yours"><dt>You approve</dt><dd>Each email, before it’s sent.</dd></div></dl></li>
@@ -617,6 +670,7 @@
         <h2 class="h" id="chkH">A <em>person</em> checks what matters.</h2>
         <p class="sub">About 85% of the work is done by agents. The precision-critical 15% is checked by our operator, one of our own people, before it reaches you.</p>
         <div class="split" aria-hidden="true"><div class="bar85"><i></i><i></i></div><div class="split-k"><span>85% agents</span><span>15% our operator</span></div></div>
+        <a class="floor-link" href="how-it-works.html" style="margin-top:24px">How a person checks every job <span aria-hidden="true">→</span></a>
       </div>
       <div class="drows rv" style="--d:2">
             <div class="drow does"><span>Agents</span><span>Plan the week, write every draft, schedule it, and publish what you approve.</span></div>
@@ -655,6 +709,7 @@
           <details><summary>What if I don’t like a draft?<i aria-hidden="true"></i></summary><p>Say what to change, and Allya rewrites it. Or drop it. Nothing goes out until you approve it.</p></details>
           <details><summary>Which channels does it cover?<i aria-hidden="true"></i></summary><p>LinkedIn, email, Meta and Google ads, your website and search, and the communities your buyers are in, all planned from one brain.</p></details>
           <details><summary>Is this just ChatGPT?<i aria-hidden="true"></i></summary><p>ChatGPT hands you a draft, and you still have to post it, send it and keep track of it. Allya finishes the job: it writes from your company’s brain, a person on our team checks what matters, you approve, and it’s done. You never explain your company twice.</p></details>
+          <details><summary>Should I hire an agency instead?<i aria-hidden="true"></i></summary><p>Sometimes, yes: an agency brings a team of specialists and ad budgets at scale. If you need finished marketing every week without a retainer, Allya is built for that. The full comparison is on the Allya or a marketing agency page, linked at the foot of this page.</p></details>
       </div>
     </div>
   </section>
@@ -692,8 +747,9 @@
     <footer class="foot">
       <div class="in">
         <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" loading="lazy" /><p>The brain for your startup. Agents that run the work.</p></div>
-        <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+        <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
         <div><h3>Services</h3><ul><li><a href="marketing.html" aria-current="page">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+        <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
       </div>
       <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>

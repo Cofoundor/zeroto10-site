@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Allya · The brain for your startup</title>
+<title>Allya · The brain for your early-stage startup</title>
 <meta name="description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,9 +11,11 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="Allya · The brain for your startup" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Allya · The brain for your early-stage startup" />
 <meta property="og:description" content="Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops." />
 <meta property="og:image" content="https://www.zeroto10.in/og.png" />
+<meta property="og:image:alt" content="Allya · The brain for your early-stage startup" />
 <meta property="og:url" content="https://www.zeroto10.in/" />
 <link rel="canonical" href="https://www.zeroto10.in/" />
 <meta property="og:image:width" content="1200" />
@@ -23,11 +25,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- the same font address as the department pages, so it's one download for the whole site;
      Fraunces is Allya's voice in the sections under the film -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <!-- 8 Dec: the serif phrase in each headline (Fraunces italic) and the typewriter labels and figures -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <link rel="stylesheet" href="sections.css" />
+<link rel="stylesheet" href="thread.css" />
 <style>
   /* going to a department page and back crossfades instead of cutting (where the browser can) */
   @view-transition { navigation: auto; }
@@ -50,8 +52,15 @@
   /* the top bar is bar.css (the same on every page); .nav is kept so the fly-in still fades it */
 
   /* ---------- the film: one sticky stage, scrubbed by scroll ---------- */
-  #film { position: relative; height: 1900vh; } /* scroll is warped in JS: the brain's forming gets the most,
-     and (9 Dec) the one-liner on the lime gets two extra screens so it's read before the brain shows */
+  /* 10 Dec, the founder: "4-5 scrolls" to what we do, the one-liner held 2-3 s, and never the film in
+     reverse once it's been seen. So scroll runs the film only from the pile to the brain forming (4.5
+     screens, + a little give before the stage lets go); the light, the one-liner (held while the page
+     waits), the lift, the names and the box then play on a clock. As the light covers the screen the
+     film folds to its last frame (JS sets its height), so scrolling up later finds the brain, not a rewind. */
+  #film { position: relative; height: 590vh; }
+  html { overflow-anchor: none; scrollbar-gutter: stable; } /* the fold moves the page by hand: no browser help */
+  html.held { overflow: hidden; } /* while the one-liner is read (the root only: a body that clips would
+     become the stage's sticky container and drop it out of place) */
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
   /* frame 1's lime: a breath of colour behind the line, gone once the tasks arrive */
@@ -152,18 +161,18 @@
     padding: calc(55vh + 40px) clamp(20px, 6vw, 80px) 120px;
     background: linear-gradient(to bottom, rgba(10,10,10,0) 0, rgba(10,10,10,0.9) 38vh, var(--bg) 55vh);
   }
-  .pane2 h2 {
+  .pane2 h1 {
     margin: 0; max-width: 24ch;
     font-size: clamp(30px, 4.4vw, 60px); font-weight: 500;
     line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance;
   }
-  .pane2 h2 .muted { display: block; color: var(--ink-muted); margin-top: 0.3em; }
+  .pane2 h1 .muted { display: block; color: var(--ink-muted); margin-top: 0.3em; }
   /* "What we do" lands with the one-liner in the upper third, not at the bottom of the screen */
-  .pane2 h2 { scroll-margin-top: 24vh; }
+  .pane2 h1 { scroll-margin-top: 24vh; }
   /* 9 Dec: the pane's top is see-through as it rises over the brain, so it lets taps through to what
      you can still see there (Sales, Ops and the task box on a phone); only its words catch the pointer */
   .pane2 { pointer-events: none; }
-  .pane2 h2 { pointer-events: auto; }
+  .pane2 h1 { pointer-events: auto; }
   .pane2 .acc-lime { color: var(--lime); }
   .pane2 .acc-red { color: #ff6a5e; }
 
@@ -189,12 +198,12 @@
     position: absolute; inset: 0; display: grid; place-items: center;
     padding: 0 clamp(20px, 6vw, 80px); opacity: 0; will-change: opacity, transform;
   }
-  .wline h2 {
+  .wline .wl-text {
     margin: 0; max-width: 24ch; color: #0b0f07;
     font-size: clamp(28px, 4vw, 56px); font-weight: 500;
     line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance;
   }
-  .wline h2 span { display: block; margin-top: 0.34em; }
+  .wline .wl-text span { display: block; margin-top: 0.34em; }
   .wline .wl-bridge { color: rgba(11, 15, 7, 0.8); }
   .wline .wl-hands { color: rgba(11, 15, 7, 0.58); }
   /* the brand red, deepened so it reads on lime (3.6:1 at this size) */
@@ -216,9 +225,96 @@
   .flying .ask, .flying .nav, .flying .toast { opacity: 0 !important; transition: opacity 180ms ease-out; }
   .rm .line { inset: 0 0 auto 0; height: 38%; align-items: end; padding-bottom: 28px; }
   .rm .line p { font-size: clamp(24px, 3.2vw, 40px); }
+  /* reduced motion shows the line over the finished brain: give it calm ground so no label runs through it (DUE 29/34) */
+  .rm .line { z-index: 6; pointer-events: none; }
+  .rm .line p { padding: 20px 32px; border-radius: 40px; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.94) 60%, rgba(10, 10, 10, 0)); }
   .rm .well, .rm .ask { opacity: 1; }
   .rm .cue, .rm .tally, .rm .wash { display: none; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.zeroto10.in/#org",
+   "name": "ZeroTo10",
+   "url": "https://www.zeroto10.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.zeroto10.in/assets/zeroto10-logo.png",
+    "width": 440,
+    "height": 130
+   },
+   "email": "sanshat@zeroto10.in",
+   "description": "ZeroTo10 makes Allya, the brain for your early-stage startup. A registered partnership firm in Faridabad, Haryana, India.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Faridabad",
+    "addressRegion": "Haryana",
+    "addressCountry": "IN"
+   },
+   "founder": [
+    {
+     "@id": "https://www.zeroto10.in/about.html#sanshat"
+    },
+    {
+     "@id": "https://www.zeroto10.in/about.html#ayush"
+    }
+   ],
+   "brand": {
+    "@id": "https://www.zeroto10.in/#allya"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.zeroto10.in/#website",
+   "url": "https://www.zeroto10.in/",
+   "name": "Allya",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://www.zeroto10.in/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://www.zeroto10.in/#allya",
+   "name": "Allya",
+   "url": "https://www.zeroto10.in/",
+   "description": "Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops. A person checks the work, and nothing goes out without your yes.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.zeroto10.in/#org"
+   },
+   "offers": {
+    "@id": "https://www.zeroto10.in/#offer",
+    "@type": "Offer",
+    "url": "https://www.zeroto10.in/pricing.html",
+    "price": "1000",
+    "priceCurrency": "INR",
+    "description": "₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price before it runs.",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "1000",
+     "priceCurrency": "INR",
+     "unitCode": "MON",
+     "referenceQuantity": {
+      "@type": "QuantitativeValue",
+      "value": 1,
+      "unitCode": "MON"
+     }
+    },
+    "eligibleRegion": {
+     "@type": "Country",
+     "name": "India"
+    }
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
   <header class="nav bar" id="bar">
@@ -235,7 +331,7 @@
     <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
   </header>
   <div class="wash" id="wash" aria-hidden="true"><i></i>
-    <div class="wline" id="wline"><h2><b class="wl-name" style="font-weight:inherit">Allya</b> is the brain for your early-stage startup.<span class="wl-bridge" id="wlBridge">Your goals, customers, people and decisions live in it, all connected.</span><span class="wl-hands">Agents are the hands that run your marketing, sales, hiring, PR and ops.</span></h2></div>
+    <div class="wline" id="wline"><p class="wl-text"><b class="wl-name" style="font-weight:inherit">Allya</b> is the brain for your early-stage startup.<span class="wl-bridge" id="wlBridge">Your goals, customers, people and decisions live in it, all connected.</span><span class="wl-hands">Agents are the hands that run your marketing, sales, hiring, PR and ops.</span></p></div>
   </div>
 
   <main id="top">
@@ -271,7 +367,7 @@
           })();
         </script>
         <canvas id="c" aria-hidden="true"></canvas>
-        <canvas id="cards" aria-hidden="true"></canvas>
+        <canvas id="cards" aria-hidden="true" style="visibility:hidden"></canvas>
         <div class="vig" id="vig" aria-hidden="true"></div>
         <div class="tally" id="tally" aria-hidden="true"><span><b id="openN">0</b> open</span><span class="over"><b id="overN">0</b> overdue</span></div>
         <div class="well" id="well"></div>
@@ -293,12 +389,12 @@
     </section>
 
     <section class="pane2">
-      <h2 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup.<span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h2>
+      <h1 id="what">Allya is the <span class="acc-lime">brain</span> for your early-stage startup. <span class="muted">Agents are the <span class="acc-red">hands</span> that run your marketing, sales, hiring, PR and ops.</span></h1>
     </section>
 
     <!-- ===== Under the film (7 Dec 2026, direction B: the product is the page). Order approved 7 Dec:
          five departments → why not just a chat tool → how it works → a person checks → proof → price → footer ===== -->
-    <div class="sx" id="sections">
+    <div class="sx thread" id="sections">
 
       <!-- 1 · Services: pick a department and everything in the section changes, inside the window and out -->
       <section class="svc" id="services" aria-labelledby="svcH">
@@ -340,62 +436,100 @@
         </div>
       </section>
 
-      <!-- 2 · why not just a chat tool -->
+      <!-- ===== Below the Services tabs: Direction A "The thread" (site-v1, 9 Dec 2026; seo/06 + copy from seo/07).
+           Order: why not a chat tool → a week with Allya → what goes into the brain → the check (the page's one lime
+           flood) → proof + price → questions → the close, with the brain back. ===== -->
+
+      <!-- why not just a chat tool: the size difference is the argument -->
       <section aria-labelledby="vsH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">02 · Why Allya</p><h2 class="h" id="vsH">AI tells you what to do. Allya <em>does it</em>.</h2></div>
-            <p class="sub">Ask a chat tool for a launch post and you get advice. Ask Allya and you get the post, checked and ready to go out.</p>
+        <div class="t-in">
+          <div class="rv">
+            <h2 class="t-h" id="vsH">AI tells you what to do. Allya <span class="t-lime-t">does it.</span></h2>
+            <p class="t-lede">Ask a chat tool for a launch post and you get advice. Ask Allya and you get the post, checked and ready to go out.</p>
           </div>
-          <div class="vs">
-            <div class="win rv" style="--d:1">
-              <div class="win-head"><i class="wdot" style="background:#4b5058"></i><b>A chat tool</b></div>
-              <div class="win-body">
-                <div class="bubble">Help me with my launch post</div>
-                <div class="reply">Here’s a plan for your launch post:<ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol></div>
-              </div>
-              <div class="win-foot">Then you write it, post it, and remember how it went.</div>
-            </div>
-            <div class="win rv" style="--d:2">
-              <div class="win-head"><i class="wdot" style="background:var(--lime)"></i><b>Allya</b><span class="muted">· Marketing</span></div>
-              <div class="win-body">
-                <div class="task" data-after="Goes out Tuesday at 9:00 · how it does is saved to your brain">
-                  <div class="meta"><span>Launch post · LinkedIn</span><span class="chip checked">Checked by our operator</span></div>
-                  <p>The post, written in your voice from your brain, checked, and ready to go out on Tuesday at 9.</p>
-                  <div class="go"><span data-after-text>Goes out from Allya when you say yes</span><button type="button" class="approve" data-approve>Approve</button></div>
+          <div class="t-vs">
+            <div class="t-chat rv" style="--d:1">
+              <h3><i class="c-dot" aria-hidden="true"></i>A chat tool<span class="c-new" aria-hidden="true">New chat</span></h3>
+              <div class="c-log">
+                <p class="q">Help me with my launch post</p>
+                <div class="c-a">
+                  <i class="c-av" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1.5 7.2 4.8 10.5 6 7.2 7.2 6 10.5 4.8 7.2 1.5 6 4.8 4.8Z" fill="currentColor"/></svg></i>
+                  <div>
+                    <p>Here’s a plan for your launch post:</p>
+                    <ol><li>Pick your audience.</li><li>Lead with the problem.</li><li>Add a call to action.</li><li>Post on Tuesday morning.</li></ol>
+                    <p>Then you write it, post it, and remember how it went.</p>
+                  </div>
                 </div>
               </div>
-              <div class="win-foot">How it went is written back, so the next post starts smarter.</div>
+              <div class="c-box" aria-hidden="true"><span>Ask anything</span><i><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
+            </div>
+            <div class="t-post rv" style="--d:2" data-feed data-after="Approved · goes out Tuesday at 9:00 · how it does is saved to your brain">
+              <div class="t-feed-head" aria-hidden="true"><i class="t-feed-av"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="currentColor"/></svg></i><div><b>You</b><small>Founder at your company</small><small>Tue 9:00 · <svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M1.4 6h9.2M6 1.2c1.6 1.4 1.6 8.2 0 9.6M6 1.2c-1.6 1.4-1.6 8.2 0 9.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></small></div><span class="t-feed-live">Posted</span></div>
+              <div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>Allya</b><span class="muted" style="font-family:inherit;margin:0;color:var(--faint)">· Marketing · LinkedIn post</span><span>Tue 9:00</span></div>
+              <div class="t-post-body">
+                <p>Last week we shipped the thing our first customers kept asking for. It took us three tries.</p>
+                <p>The first two solved the problem we thought they had. The third solved the one they described, in their own words, on calls we almost didn’t take.</p>
+                <p>If you’re building something, the fastest research you can do is to read your own call notes again.</p>
+              </div>
+              <div class="go"><small data-after-text>Example post · written from your launch notes · checked by our operator</small><button type="button" class="approve" data-approve>Approve</button></div>
+              <div class="t-feed-bar" aria-hidden="true"><i></i></div>
+              <div class="t-feed-stats" aria-hidden="true"><span class="t-rx"><span class="t-rx-ic"><i class="l"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M5 7v6H2.5V7zM5 7l3-4.5c.9 0 1.5.7 1.3 1.6L9 6.5h3.6c.8 0 1.4.8 1.2 1.6l-1.1 4c-.2.6-.7.9-1.3.9H5" fill="currentColor"/></svg></i><i class="h"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M8 14S2 10.2 2 6.2A3.2 3.2 0 0 1 8 4.6a3.2 3.2 0 0 1 6 1.6C14 10.2 8 14 8 14z" fill="currentColor"/></svg></i><i class="c"><svg width="10" height="10" viewBox="0 0 16 16"><path d="M8 2.5 9.6 6l3.9.4-2.9 2.6.8 3.8L8 10.9l-3.4 1.9.8-3.8L2.5 6.4 6.4 6z" fill="currentColor"/></svg></i></span><b data-to="48">0</b></span><span class="t-cm"><b data-to="12">0</b> comments · <b data-to="3">0</b> reposts</span></div>
+              <div class="t-feed-foot" aria-hidden="true"><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 7v6H2.5V7zM5 7l3-4.5c.9 0 1.5.7 1.3 1.6L9 6.5h3.6c.8 0 1.4.8 1.2 1.6l-1.1 4c-.2.6-.7.9-1.3.9H5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Like</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7H7l-3 2.5v-2.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Comment</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 6.5V5h8.5M10.5 3l2 2-2 2M12 9.5V11H3.5M5.5 13l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Repost</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M14 2 2 7l5 2 2 5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Send</span></div>
+              <p class="t-feed-note" aria-live="polite"></p>
             </div>
           </div>
+          <div class="t-acts rv"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
-      <!-- 3 · how it works: one job, five product pieces -->
-      <section aria-labelledby="howH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">03 · How it works</p><h2 class="h" id="howH">Discuss it. <em>Approve it</em>. Allya does it.</h2></div>
-            <p class="sub">One job, from the first chat to the result coming back into your brain.</p>
-          </div>
-          <ol class="steps" style="list-style:none;margin:0;padding:0">
-            <li class="step rv" style="--d:1"><div class="step-top"><span class="snum">1</span><b>Brief it once</b></div><div class="sviz"><div class="bubble">We help Indian clinics fill empty appointment slots.</div></div><p class="note">A 3–5 minute chat. Talk, type, or drop in your deck.</p></li>
-            <li class="step rv" style="--d:2"><div class="step-top"><span class="snum">2</span><b>One brain</b></div><div class="sviz"><div class="chips"><span class="chip">Goals</span><span class="chip">Customers</span><span class="chip">Positioning</span><span class="chip">Decisions</span></div></div><p class="note">Everything connected, so nothing asks you twice.</p></li>
-            <li class="step rv" style="--d:3"><div class="step-top"><span class="snum">3</span><b>Specialists do it</b></div><div class="sviz"><i class="wdot" style="background:var(--lime)" aria-hidden="true"></i><span class="doing" id="doing"><b>Marketing</b> is writing Tuesday’s LinkedIn post</span></div><p class="note">Each department works from the same brain.</p></li>
-            <li class="step rv" style="--d:4"><div class="step-top"><span class="snum">4</span><b>A person checks</b></div><div class="sviz"><span class="chip checked">Checked by our operator</span></div><p class="note">Then it waits for your yes.</p></li>
-            <li class="step rv" style="--d:5"><div class="step-top"><span class="snum">5</span><b>It ships</b></div><div class="sviz"><span class="chip yes">Published · saved to your brain</span></div><p class="note">So the next job starts smarter.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 4 · a person checks -->
-      <section aria-labelledby="chkH">
-        <div class="in checkgrid" data-on>
+      <!-- a week with Allya (Direction C's pattern, used once; an example scene, never a stat) -->
+      <section aria-labelledby="weekH">
+        <div class="t-in">
           <div class="rv">
-            <p class="label">04 · The check</p>
-            <h2 class="h" id="chkH">A <em>person</em> checks the work. You approve it.</h2>
-            <p class="sub">Most of it is agent work. The part that has to be right is checked by one of our own people before it reaches you.</p>
-            <div class="split"><div class="bar85" aria-hidden="true"><i></i><i></i></div><div class="legend"><span>85% agents</span><span>15% a person</span></div></div>
+            <h2 class="t-h" id="weekH">One week, and what arrives on your desk.</h2>
+            <p class="t-lede">An example week for a company that sells to clinics. Every day, the work comes to you finished, and waits for your yes.</p>
+          </div>
+          <dl class="t-week rv" style="--d:1">
+            <div class="t-day"><dt>Monday<small>9:00</small></dt><dd class="what">Your week, planned from your brain: what’s worth saying, who’s worth writing to, what’s overdue.</dd><dd class="you">Read it over chai. Drop what you don’t want.</dd></div>
+            <div class="t-day yes"><dt>Tuesday<small>9:00</small></dt><dd class="what">The launch post, written in your voice from last week’s call notes. Our operator has already taken out a claim you couldn’t stand behind.</dd><dd class="you">Approve. It goes out at 9.</dd></div>
+            <div class="t-day"><dt>Wednesday<small>12:30</small></dt><dd class="what">Twenty outreach emails, one per person, each saying why you’re writing to them.</dd><dd class="you">Approve the batch, or cut five.</dd></div>
+            <div class="t-day"><dt>Thursday<small>16:00</small></dt><dd class="what">The job description for your first sales hire, and the post that goes with it. Your hiring expert has read both.</dd><dd class="you">Change one line by saying so. Approve.</dd></div>
+            <div class="t-day"><dt>Friday<small>18:00</small></dt><dd class="what">The weekly update: what shipped, what’s stuck, who replied. It’s already in your brain, so Monday starts from here.</dd><dd class="you">Nothing. Read it.</dd></div>
+          </dl>
+          <p class="t-week-note">Example week. Yours is built from your own company.</p>
+          <div class="t-acts"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a><a class="t-more" href="how-it-works.html">See how a person checks each of these <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <!-- what goes into the brain -->
+      <section aria-labelledby="brainH">
+        <div class="t-in">
+          <div class="rv">
+            <h2 class="t-h wide" id="brainH">Everything your company knows, in one place every agent reads.</h2>
+            <p class="t-lede">Tell Allya about your company once. Talk, type, paste a link or drop in your deck. The onboarding takes 3–5 minutes, and the brain grows with every job after it.</p>
+          </div>
+          <div class="t-tiles rv" style="--d:1">
+            <div><h3>Goals</h3><p>What you’re trying to get done this quarter, so the work points at it.</p></div>
+            <div><h3>Customers</h3><p>Who buys, why, and the words they use, so posts and emails sound like you know them.</p></div>
+            <div><h3>Positioning</h3><p>What you are and what you’re not, so marketing, sales and PR say the same thing.</p></div>
+            <div><h3>People</h3><p>Who’s on the team and who you’re hiring, so hiring and ops know who to ask.</p></div>
+            <div><h3>Decisions</h3><p>What you decided, when and why, so nobody asks you twice.</p></div>
+            <div><h3>Results</h3><p>What happened after each job: who replied, what got read, what you dropped.</p></div>
+          </div>
+          <p class="t-point rv" style="--d:2">Other tools remember. <span>In Allya, the thing that remembers is the thing that does the work, so the tenth job starts as informed as the first.</span></p>
+          <div class="t-acts rv" style="--d:2"><a class="t-go" href="#hand">Hand Allya your first task <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <!-- the check: the page's one lime flood, at the moment of your yes -->
+      <section class="t-lime" aria-labelledby="chkH">
+        <div class="t-in t-split" data-on>
+          <div class="rv">
+            <h2 class="t-h" id="chkH">A person checks the work. You approve it.</h2>
+            <p class="t-lede">Most of it is agent work. The part that has to be right is checked by one of our own people before it reaches you.</p>
+            <div class="t-85" aria-hidden="true"><b style="flex:85"></b><b style="flex:15"></b></div>
+            <div class="t-85-legend"><span>85% agents</span><span>15% a person</span></div>
+            <a class="t-more" href="how-it-works.html">How a job is checked <span aria-hidden="true">→</span></a>
           </div>
           <div class="review rv" style="--d:2" data-after="Approved · goes out Thursday at 8:30">
             <div class="rhead">Checked by your PR expert<span>2 changes</span></div>
@@ -408,50 +542,49 @@
         </div>
       </section>
 
-      <!-- 5 · proof: only the proof bank -->
-      <section aria-labelledby="prfH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">05 · Proof</p><h2 class="h" id="prfH">Early work, <em>shipped</em>.</h2></div>
-            <p class="sub">What Allya and our people delivered for the first clients.</p>
-          </div>
-          <div class="stats rv" style="--d:1">
-            <div class="stat"><span class="k">Marketing client</span><b>13</b><span>campaigns launched in month one</span></div>
-            <div class="stat"><span class="k">Ops client</span><b>28</b><span>tasks completed in 30 days</span></div>
-            <div class="stat"><span class="k">On every job</span><b>85/15</b><span>agents to people, and the split is shown, not hidden</span></div>
+      <!-- proof (only the proof bank), then the price at full size; no CTA beside it -->
+      <section id="pricing" aria-labelledby="prfH">
+        <div class="t-in">
+          <h2 class="sr" id="prfH">Early work, shipped</h2>
+          <p class="t-proof rv">Month one for a marketing client: <b>13 campaigns</b> launched. Thirty days for an ops client: <b>28 tasks</b> completed. Our founder’s own LinkedIn, run with Allya: <b>500 to 9,000 impressions</b> in 20 days. On every job, <b>85% agents and 15% a person</b>, shown, not hidden.</p>
+          <div class="t-price rv" style="--d:1">
+            <div>
+              <h3 class="k" style="font-weight:400">Pricing, for initial customers</h3>
+              <p class="big">₹1,000</p>
+              <p class="per">a month + pay per job</p>
+              <a class="t-more" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
+            </div>
+            <dl>
+              <dt class="t-lime-t">First week</dt><dd>The ₹1,000 is free for your first week. Jobs are paid from day one.</dd>
+              <dt class="t-red-t">Each job</dt><dd>Priced on its own, shown before it runs, and run only once you approve it.</dd>
+              <dt>Checks</dt><dd>Every customer gets the operator check.</dd>
+              <dt>Billing</dt><dd>In rupees, at the end of the month.</dd>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- 6 · price -->
-      <section id="pricing" aria-labelledby="priceH">
-        <div class="in">
-          <div class="shead rv">
-            <div><p class="label">06 · Pricing</p><h2 class="h" id="priceH">₹1,000 a month + <em>pay per job</em>.</h2></div>
-            <p class="sub">For initial customers. Every job shows its price and waits for your yes before it runs.</p>
-          </div>
-          <div class="plan rv" style="--d:1">
-            <div class="fig">
-              <span class="k">For initial customers</span>
-              <div class="amt"><b>₹1,000</b><span class="per">a month</span></div>
-              <span class="plus">+ pay per job</span>
-              <a class="floor-link" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="drows">
-              <div class="drow does"><span>First week</span><span>The ₹1,000 is free for your first week. Jobs are paid from day one.</span></div>
-              <div class="drow you"><span>Each job</span><span>Priced on its own, shown before it runs, and run only once you approve it.</span></div>
-              <div class="drow check"><span>Checks</span><span>Every customer gets the operator check.</span></div>
-              <div class="drow"><span>Billing</span><span>In rupees, at the end of the month.</span></div>
-            </div>
+      <!-- questions (price questions live on /pricing) -->
+      <section aria-labelledby="faqH">
+        <div class="t-in">
+          <h2 class="t-h wide rv" id="faqH">What founders ask before their first task.</h2>
+          <div class="t-faq rv" style="--d:1">
+            <details><summary>What is Allya?</summary><p class="a">Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops. It’s made by ZeroTo10, a partnership firm in Faridabad, India.</p></details>
+            <details><summary>Who is it for?</summary><p class="a">Founders of early-stage startups who are doing marketing, sales, hiring, PR and ops on top of building the company. If the work is waiting on you, it’s for you.</p></details>
+            <details><summary>What do I do, and what does Allya do?</summary><p class="a">You make the calls: what the company stands for, who you sell to, who you hire, and a yes on every piece of work. Allya does the rest: plans it, writes it, sends it, follows up and remembers how it went.</p></details>
+            <details><summary>Isn’t this just ChatGPT?</summary><p class="a">ChatGPT is good at answers. Ask it for a launch post and you get advice, or a draft you still have to fix, post and track. Allya starts from everything it knows about your company, writes the post, has a person check it, publishes it once you approve, and saves how it did. AI tells you what to do. Allya does it.</p></details>
+            <details><summary>Who checks the work?</summary><p class="a">One of our own people: our operator, your PR expert or your hiring expert, depending on the job. Agents do about 85% of the work; the 15% that has to be right is checked before it reaches you. Here is <a href="how-it-works.html">how a job is checked</a>.</p></details>
+            <details><summary>Will anything go out without me?</summary><p class="a">No. Nothing reaches a customer, a candidate or a reporter without your yes.</p></details>
+            <details><summary>How do I start?</summary><p class="a">Hand Allya your first task in the box below. Onboarding takes 3–5 minutes. Email sending and ad accounts are set up with our team on one onboarding call.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- 7 · the close -->
+      <!-- the close: the brain comes back, with the one thing waiting on you -->
       <section id="start" aria-labelledby="startH">
         <div class="close rv">
-          <p class="label">07 · Start</p>
-          <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+          <svg class="t-brain" viewBox="0 0 420 200" role="img" aria-label="Your company's brain: five finished jobs and one waiting on you, the investor update"><g stroke="#91d45f" stroke-opacity=".35" stroke-width="1"><line x1="210" y1="156" x2="81" y2="118"/><line x1="210" y1="156" x2="114" y2="46"/><line x1="210" y1="156" x2="210" y2="46"/><line x1="210" y1="156" x2="306" y2="46"/><line x1="210" y1="156" x2="339" y2="118"/></g><g font-family="Inter Tight, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="#9ca3af"><circle cx="81" cy="118" r="4.5" fill="#91d45f"/><text x="81" y="106">Post ideas</text><circle cx="114" cy="46" r="4.5" fill="#91d45f"/><text x="114" y="34">Launch email</text><circle cx="210" cy="46" r="6" fill="#ff6a5e"/><text x="210" y="34" fill="#ff6a5e">Investor update</text><circle cx="306" cy="46" r="4.5" fill="#91d45f"/><text x="306" y="34">Hiring post</text><circle cx="339" cy="118" r="4.5" fill="#91d45f"/><text x="339" y="106">Media list</text><circle cx="210" cy="156" r="11" fill="#91d45f"/><circle cx="210" cy="156" r="18" fill="none" stroke="#91d45f" stroke-opacity=".4"/><text x="210" y="192" font-size="13" font-weight="500">Your company</text></g></svg>
+          <h2 class="h" id="startH">Hand Allya your first task.</h2>
           <p class="sub">Discuss it. Approve it. Allya does it.</p>
           <div class="box">
             <form id="startForm" autocomplete="off">
@@ -468,8 +601,9 @@
       <footer class="foot">
         <div class="in">
           <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
-          <div><h3>Allya</h3><ul><li><a href="#top">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Allya</h3><ul><li><a href="#top">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
           <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
           <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
         </div>
         <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
@@ -577,6 +711,10 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   }
   const LIME = "#91d45f", RED = "#ff6a5e";
   const HOLD = 0.6; // viewport-heights of stillness at the end, while pane 2 rises over it
+  // 10 Dec: scroll runs the story from 0 to PRE (the brain has formed) over RUN screens; from there the
+  // finale plays on a clock and the page waits READ seconds on the one-liner. Once the light covers the
+  // screen the film folds to LEAD + 1 + HOLD screens (its last frame), so it never plays backwards.
+  const RUN = 4.5, PRE = 0.685, LEAD = 0.3, READ = 2.6;
   const FACE = (w, px) => `${w} ${px}px "Inter Tight", system-ui, sans-serif`;
 
   const root = document.documentElement;
@@ -708,6 +846,11 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     g.font = FACE(500, fs); g.fillStyle = "#e8eaed"; g.fillText(text, padX + dot + 8 * k, by + 0.5);
     if (meta) { g.font = FACE(500, ms); g.fillStyle = meta[1]; g.fillText(meta[0], padX + dot + 8 * k, 37 * k); }
   }
+  // Safari draws a picture from an ImageBitmap faster than from another canvas: swap one in when ready
+  const toBitmap = (o, from, to) => {
+    if (window.createImageBitmap) createImageBitmap(o[from]).then((b) => { o[to] = b; }).catch(() => {});
+  };
+  const SHADE_PAD = 16;
   function makeSprite(text, meta, k) {
     const [cw, ch] = cardSize(text, meta, k);
     const c = document.createElement("canvas");
@@ -715,7 +858,16 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const g = c.getContext("2d");
     g.scale(dpr, dpr);
     paintCardAt(g, text, meta, k, cw, ch);
-    return { img: c, sx: 0, sy: 0, sw: c.width, sh: c.height, w: cw, h: ch };
+    // 10 Dec: the pile's soft shadow is painted once here, on its own, instead of blurred live every
+    // frame (a live canvas shadow is slow in Safari). The card is drawn far off to the left and only its
+    // shadow is thrown back into the picture.
+    const s = document.createElement("canvas"), pw = cw + SHADE_PAD * 2, ph = ch + SHADE_PAD * 2;
+    s.width = Math.ceil(pw * dpr); s.height = Math.ceil(ph * dpr);
+    const sg = s.getContext("2d");
+    sg.scale(dpr, dpr);
+    sg.shadowColor = "rgba(0,0,0,0.6)"; sg.shadowBlur = 16; sg.shadowOffsetX = 4000 * dpr; sg.shadowOffsetY = 5;
+    sg.fillStyle = "#000"; sg.beginPath(); sg.roundRect(SHADE_PAD - 4000, SHADE_PAD, cw, ch, 10 * k); sg.fill();
+    return { img: c, shade: s, sx: 0, sy: 0, sw: c.width, sh: c.height, w: cw, h: ch, pw, ph };
   }
   // The flood's cards are painted once onto one shared sheet (cards with the same words share a
   // picture), with a dot beside each one (white; the hub's lime). With WebGL the sheet becomes a
@@ -878,7 +1030,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function glDraw() {
     if (!gl) return;
     if (gl.isContextLost()) { glN = 0; return; }
-    if (glN === 0) { if (glShown) { gl.clear(gl.COLOR_BUFFER_BIT); glShown = false; } return; }
+    // 10 Dec: an empty flood layer leaves the screen, so it isn't put together with the brain every frame
+    if (glN === 0) { if (glShown) { gl.clear(gl.COLOR_BUFFER_BIT); glShown = false; glCanvas.style.visibility = "hidden"; } return; }
+    if (!glShown) glCanvas.style.visibility = "visible";
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, glData.subarray(0, glN * 36));
     gl.drawArrays(gl.TRIANGLES, 0, glN * 6);
@@ -926,6 +1080,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         landAt: 0.35 + out.length * 0.26, // they land one by one, bottom first
       };
       c.level = c.parent ? c.parent.level + 1 : 0;
+      toBitmap(c, "img", "imgB"); toBitmap(c, "shade", "shadeB");
       // a resize must not replay the landings (or the whole pile shudders at once)
       c.landed = now - T0 - c.landAt > 0.24;
       out.push(c);
@@ -986,7 +1141,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // Every name is drawn once into one sheet: its page-black bed and its ink, side by side. Each
   // frame just stamps them with an alpha (two image draws), instead of laying out and outlining
   // 38 strings of type every frame. Same look: bed at 0.78 of the name's alpha, ink on top.
-  let labelSheet = null;
+  let labelSheet = null, labelSrc = null;
   function measureLabels() {
     const fit = [];
     for (const n of nodes) {
@@ -1016,7 +1171,8 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       g.setTransform(dpr, 0, 0, dpr, n.sx + dw + gap, n.sy);
       g.fillStyle = n.live ? "#ffb3ab" : n.tier >= 2 ? "#c7ccd4" : "#f3f4f6"; g.fillText(n.label, n.sw / 2, 3);
     }
-    labelSheet = c;
+    labelSheet = c; labelSrc = c;
+    if (window.createImageBitmap) createImageBitmap(c).then((b) => { if (labelSheet === c) labelSrc = b; }).catch(() => {});
     placeAt = -1e9; // re-place with the new sizes
   }
 
@@ -1058,11 +1214,10 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     lineBottom = lr.bottom - stage.getBoundingClientRect().top;
   }
 
-  // Scroll → story. Mess to brain (story 0.46–0.80: the gathering, the light, the forming) gets
-  // about 3.9× the scroll per unit of story that the line, the flood and the box get. 9 Dec: the
-  // full light (0.735–0.755), where the one-liner sits, gets 2 more screens (2.6 in all); every other
-  // stretch keeps exactly the scroll it had (the film grew from 1700vh to 1900vh to pay for it).
-  const WARP = [[0, 0], [0.22471, 0.46], [0.68029, 0.735], [0.82833, 0.755], [0.90287, 0.8], [1, 1]];
+  // Scroll → story, 10 Dec: RUN screens take the story from the pile (0) to the brain formed (PRE):
+  // just over half of them for the pile and the flood, the rest for the mess pulled into the brain.
+  // Everything after PRE plays on a clock (see the finale).
+  const WARP = [[0, 0], [0.52, 0.46], [1, PRE]];
   function warp(q) {
     for (let i = 1; i < WARP.length; i++) {
       const [q0, p0] = WARP[i - 1], [q1, p1] = WARP[i];
@@ -1075,10 +1230,65 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     if (frozenP !== null) return frozenP;
     if (typeof window.__filmP === "number") return window.__filmP; // debug: freeze a story frame
     if (typeof window.__filmQ === "number") return warp(window.__filmQ); // debug: a raw scroll position
-    const top = film.getBoundingClientRect().top;
-    const span = film.offsetHeight - innerHeight - innerHeight * HOLD;
-    return span > 0 ? warp(clamp(-top / span, 0, 1)) : 1;
+    if (fin) return finP(performance.now());
+    if (done || idleFinish) return 1;
+    return warp(clamp(-film.getBoundingClientRect().top / (innerHeight * RUN), 0, 1));
   }
+
+  // ---------------- the finale, on a clock (10 Dec) ----------------
+  // From wherever the story stands when the scroll reaches the end of the run: the light pours and the
+  // one-liner comes up (to 0.737), the page waits READ seconds while it's read (to 0.755), the light lifts
+  // (0.8), then the names and the box come in (1). The scroll is held from the start until the lift, and
+  // the film folds to its last frame the moment it starts (the light is about to cover everything).
+  let fin = null, done = false, held = false;
+  function finP(now) {
+    const t = (now - fin.t0) / 1000, a = fin.a;
+    if (t < a) return fin.p0 + (0.737 - fin.p0) * (t / a);
+    if (t < a + READ) return 0.737 + 0.018 * ((t - a) / READ);
+    if (t < a + READ + 0.8) return 0.755 + 0.045 * ((t - a - READ) / 0.8);
+    return Math.min(1, 0.8 + 0.2 * ((t - a - READ - 0.8) / 1.4));
+  }
+  // the page can't be scrolled while the one-liner is read (touch, wheel and keys all wait)
+  const block = (e) => { if (held) e.preventDefault(); };
+  function hold(on) {
+    if (on === held) return;
+    held = on;
+    root.classList.toggle("held", on);
+    const m = on ? addEventListener : removeEventListener;
+    m("touchmove", block, { passive: false }); m("wheel", block, { passive: false });
+  }
+  // The film folds to its last frame: LEAD + 1 + HOLD screens, the stage where it was. `y` is where the
+  // page should then sit (by default the same view as before: everything below moves up by what went).
+  let remeasure = () => {};
+  function fold(y) {
+    if (film.dataset.folded) return;
+    const before = scrollY, oldH = film.offsetHeight;
+    film.style.height = (1 + LEAD + HOLD) * 100 + "vh";
+    film.dataset.folded = "1";
+    scrollTo(0, y === undefined ? Math.max(0, before - (oldH - film.offsetHeight)) : y);
+    lastY = scrollY; shownP = null;
+    remeasure();
+  }
+  function startFinale(p0) {
+    fin = { t0: performance.now(), p0, a: 0.45 + (0.737 - p0) * 7 };
+    done = true;
+    hold(true);
+    fold(innerHeight * LEAD);
+    // the light grows on the graphics chip (a CSS transition), not from a style written every frame
+    const hx = byId.co.x || W / 2, hy = byId.co.y || H / 2;
+    const far = Math.hypot(Math.max(hx, W - hx), Math.max(hy, H - hy)) * 1.25;
+    const span = 0.737 - p0, wait = (Math.max(0, PRE - p0) / span) * fin.a, grow = ((0.735 - PRE) / span) * fin.a;
+    const at = (k) => `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${k})`;
+    washDisc.style.transition = "none";
+    washDisc.style.transform = at(0);
+    void washDisc.offsetWidth;
+    washDisc.style.transition = `transform ${grow.toFixed(3)}s cubic-bezier(0.65, 0, 0.35, 1) ${wait.toFixed(3)}s`;
+    washDisc.style.transform = at((far / 100).toFixed(4));
+    // a safety net: the page is never left held, even if frames stop (a tab in the background)
+    setTimeout(() => hold(false), (fin.a + READ) * 1000 + 1500);
+  }
+  // seen without the finale (a jump past the film, or back from a department page): the last frame
+  function finishNow(y) { done = true; fin = null; hold(false); fold(y); }
 
   // ---------------- brain motion ----------------
   // drift, plus a spring that pulls a dragged node back home (the product's constants)
@@ -1295,9 +1505,9 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
           const dx = Math.round((lx - n.sw / 2) * dpr) / dpr, dy = Math.round((ly - 3) * dpr) / dpr;
           const sw = Math.ceil(n.sw * dpr), sh = Math.ceil(n.sh * dpr);
           ctx.globalAlpha = base * 0.78 * la;
-          ctx.drawImage(labelSheet, n.sx, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+          ctx.drawImage(labelSrc, n.sx, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
           ctx.globalAlpha = base * la;
-          ctx.drawImage(labelSheet, n.sx + sw + 2, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
+          ctx.drawImage(labelSrc, n.sx + sw + 2, n.sy, sw, sh, dx, dy, sw / dpr, sh / dpr);
         }
         ctx.globalAlpha = base;
       }
@@ -1345,11 +1555,14 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
         ctx.globalAlpha = cardA;
         // the pile has weight: each card throws a soft shadow on the one below, until the flood
         // has buried it (a shadowed draw is costly, and by then it can't be seen)
+        // (10 Dec: the shadow is a picture painted once, see makeSprite)
         const shade = c.floor && go < 0.3 ? 1 - smooth(0.14, 0.24, p) : 0;
-        const shadow = shade > 0.01;
-        if (shadow) { ctx.shadowColor = shade > 0.99 ? "rgba(0,0,0,0.6)" : rgba("#000000", 0.6 * shade); ctx.shadowBlur = 16; ctx.shadowOffsetY = 5; }
-        ctx.drawImage(c.img, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
-        if (shadow) ctx.shadowColor = "rgba(0,0,0,0)";
+        if (shade > 0.01 && c.shade) {
+          ctx.globalAlpha = cardA * shade;
+          ctx.drawImage(c.shadeB || c.shade, -c.w / 2 - SHADE_PAD, -c.h / 2 - SHADE_PAD, c.pw, c.ph);
+          ctx.globalAlpha = cardA;
+        }
+        ctx.drawImage(c.imgB || c.img, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
         if (buried > 0.02) {
           // sinking into the dark: page-black over the card (square corners only ever land on
           // the black page or another sunk card, where they can't be seen)
@@ -1388,17 +1601,19 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function txt(node, v) { if (node.__txt !== v) { node.__txt = v; node.textContent = v; } }
   const formEl = askEl.querySelector("form");
   let askKey = "", onState = null, barLit = false;
+  // 10 Dec: a layer that has faded out is taken off the screen, so it isn't put together every frame
+  function fade(node, a) { css(node, "opacity", op(a)); css(node, "visibility", a > 0 ? "visible" : "hidden"); }
   function setLayers(p) {
     if (reduce) return;
-    css(lineEl, "opacity", op(1 - smooth(0.3, 0.42, p)));
-    css(limeEl, "opacity", op(1 - smooth(0.08, 0.24, p)));
-    css(cueEl, "opacity", op(1 - smooth(0.0, 0.04, p)));
+    fade(lineEl, 1 - smooth(0.3, 0.42, p));
+    fade(limeEl, 1 - smooth(0.08, 0.24, p));
+    fade(cueEl, 1 - smooth(0.0, 0.04, p));
     if (pileTop < H && lineBottom) { css(cueEl, "top", Math.round((lineBottom + pileTop) / 2 - 9) + "px"); css(cueEl, "bottom", "auto"); }
     // the tally: counts every card that has landed
     let open = 0, over = 0;
     for (const c of chips) if (p >= c.born) { open++; if (c.overdue) over++; }
-    css(tallyEl, "opacity", op(smooth(0.13, 0.17, p) * (1 - smooth(0.47, 0.52, p))));
-    css(vigEl, "opacity", op(smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p))));
+    fade(tallyEl, smooth(0.13, 0.17, p) * (1 - smooth(0.47, 0.52, p)));
+    fade(vigEl, smooth(0.26, 0.44, p) * (1 - smooth(0.48, 0.6, p)));
     txt(openN, open); txt(overN, over);
     // the light: a circle of lime grows out of the hub until it covers the page, holds, then lifts
     const grow = smooth(0.685, 0.735, p), lift = smooth(0.755, 0.8, p);
@@ -1407,7 +1622,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
       const far = Math.hypot(Math.max(hx, W - hx), Math.max(hy, H - hy)) * 1.25;
       const r = far * ease(grow);
       // the disc is 200px across with its solid part ending at 72%, as the old mask did
-      css(washDisc, "transform", `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${(r / 100).toFixed(4)})`);
+      if (!fin) css(washDisc, "transform", `translate(${hx.toFixed(1)}px, ${hy.toFixed(1)}px) scale(${(r / 100).toFixed(4)})`);
       css(washEl, "opacity", op(1 - lift));
       css(washEl, "visibility", "visible");
       // the one-liner comes up once the lime has covered the page, and leaves with it as it lifts
@@ -1418,13 +1633,15 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     const lit = grow > 0.9 && lift < 0.5;
     if (barEl && lit !== barLit) { barLit = lit; barEl.classList.toggle("lit", lit); }
     boxIn = smooth(0.88, 0.96, p);
-    // never quite 0: a layer at 0 isn't painted, and painting it on arrival cost a dropped frame
-    css(wellEl, "opacity", op(Math.max(0.002, boxIn)));
+    // never quite 0 once the brain is near: a layer at 0 isn't painted, and painting it on arrival cost
+    // a dropped frame (before that, it's off the screen altogether)
+    const warm = p > 0.6 ? 0.002 : 0;
+    fade(wellEl, Math.max(warm, boxIn));
     // under the hub's name, not on top of it
     const off = W < 700 ? Math.round(H - 104 - H / 2) : Math.round(byId.co.hy + 92 - H / 2);
     const lift2 = Math.round((1 - boxIn) * 14 * 10) / 10;
     css(wellEl, "transform", `translateY(${off}px)`);
-    css(askEl, "opacity", op(Math.max(0.002, boxIn)));
+    fade(askEl, Math.max(warm, boxIn));
     css(askEl, "transform", `translateY(${off + lift2}px)`);
     if (boxIn > 0.3) {
       // measured only when the box has actually moved (or the window changed)
@@ -1444,9 +1661,30 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // (Debug frames and reduced motion are shown exactly, never eased.)
   let shownP = null, lastPaint = 0;
   const exact = () => reduce || frozenP !== null || typeof window.__filmP === "number" || typeof window.__filmQ === "number";
+  // a jump past the film shows its last frame at once, and folds it when the scrolling stops (moving the
+  // page under a finger, or mid-glide, would fight it)
+  let idleFinish = false, idleT = 0, touching = false;
+  addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  addEventListener("touchend", () => { touching = false; }, { passive: true });
+  addEventListener("touchcancel", () => { touching = false; }, { passive: true });
+  addEventListener("scroll", () => {
+    clearTimeout(idleT);
+    idleT = setTimeout(function settle() {
+      if (!idleFinish || done) return;
+      if (touching) { idleT = setTimeout(settle, 200); return; }
+      if (-film.getBoundingClientRect().top > film.offsetHeight - innerHeight) finishNow();
+      idleFinish = false;
+    }, 220);
+  }, { passive: true });
   function storyP(dt) {
+    if (!done && !exact()) {
+      const top = -film.getBoundingClientRect().top;
+      if (top > film.offsetHeight - innerHeight) idleFinish = true; // jumped past the film (a link, End)
+      else if (top >= innerHeight * RUN) startFinale(shownP === null ? PRE : Math.min(PRE, shownP));
+    }
+    if (fin && held && performance.now() - fin.t0 > (fin.a + READ) * 1000) hold(false); // read: let go
     const target = progress();
-    if (shownP === null || exact()) return (shownP = target);
+    if (shownP === null || exact() || fin) return (shownP = target); // the finale keeps its own clock
     shownP += (target - shownP) * (1 - Math.exp(-dt * 4.5));
     if (Math.abs(target - shownP) < 0.0002) shownP = target;
     return shownP;
@@ -1474,6 +1712,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
     };
     addEventListener("scroll", checkFloor, { passive: true });
     addEventListener("resize", measureFloor);
+    remeasure = measureFloor; // the film folding moves pane 2
     addEventListener("load", measureFloor);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureFloor);
     measureFloor();
@@ -1483,7 +1722,13 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   function frame(now) {
     requestAnimationFrame(frame);
     if (!filmOn) {
-      if (!parked) { parked = true; shownP = progress(); setLayers(shownP); draw(shownP, now / 1000); }
+      if (!parked) {
+        parked = true;
+        // 11 Dec fix: scrolled away mid-finale, the light (a fixed layer) was frozen over the page.
+        // Once the finale has started, it parks on the finished frame.
+        if (fin) { fin = null; hold(false); }
+        shownP = done ? 1 : progress(); setLayers(shownP); draw(shownP, now / 1000);
+      }
       last = now; return;
     }
     const dt = Math.min(0.08, (now - last) / 1000); last = now; lastPaint = performance.now();
@@ -1516,10 +1761,45 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   const jumpTo = /^#(brain|hand)$/.test(location.hash) ? location.hash : null;
   function jumpToEnd() {
     if (!jumpTo) return;
-    scrollTo(0, film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD);
+    if (!done) finishNow(innerHeight * LEAD); else scrollTo(0, innerHeight * LEAD);
     shownP = null;
   }
   jumpToEnd();
+
+  // Laptops (11 Dec, the founder: "still requires a lot of scrolls", then "I scrolled 5 times and it
+  // didn't do anything"): a wheel notch moves ~100px, so the film took dozens. Counting gestures
+  // dropped notches and felt dead, so instead every notch counts, times GAIN, eased toward its target
+  // each frame: from the top of the film to the light, then from the light to "What we do".
+  // Touch keeps its own swipes; the hold while the line is read still blocks everything.
+  const GAIN = 3;
+  let wTo = null, wRun = false, wDone = false;
+  function wheelStep() {
+    // the light starts by moving the page (the fold): drop the target so nothing scrolls over it
+    if (wTo === null || done !== wDone || held) { wTo = null; wRun = false; return; }
+    const d = wTo - scrollY;
+    if (Math.abs(d) < 1.5) { scrollTo({ top: wTo, behavior: "instant" }); wTo = null; wRun = false; return; }
+    scrollTo({ top: scrollY + d * 0.22, behavior: "instant" });
+    requestAnimationFrame(wheelStep);
+  }
+  addEventListener("wheel", (e) => {
+    if (reduce || e.ctrlKey || held || typeof window.__filmQ === "number" || typeof window.__filmP === "number") return;
+    const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    let lo, hi;
+    if (!done) {
+      lo = film.offsetTop; hi = film.offsetTop + innerHeight * RUN + 2;      // up to the light
+    } else {
+      const what = el("what");
+      if (!what) return;
+      lo = innerHeight * LEAD; hi = Math.round(what.getBoundingClientRect().top + scrollY - innerHeight * 0.25); // the light to "What we do"
+    }
+    const from = wTo === null ? scrollY : wTo;
+    if (from < lo - 2 || from > hi + 2 || (from >= hi - 2 && px > 0) || (from <= lo + 2 && px < 0)) { wTo = null; return; }
+    e.preventDefault();
+    wTo = Math.max(lo, Math.min(hi, from + px * GAIN)); wDone = done;
+    if (!wRun) { wRun = true; requestAnimationFrame(wheelStep); }
+  }, { passive: false });
+
+
   addEventListener("load", () => { jumpToEnd(); if (jumpTo === "#hand") el("task").focus({ preventScroll: true }); });
   addEventListener("pageshow", (e) => { if (e.persisted) { document.body.classList.remove("flying"); canvas.style.transform = ""; } });
   resize();
@@ -1535,7 +1815,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   const BUILT = new Set(["marketing", "hiring", "pr", "sales", "ops"]);
   // Once the brain has formed, the built pages and their type are fetched in the background, so a
   // tap opens them at once (the same font address as marketing.html, so it's the same download).
-  const PAGE_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap";
+  const PAGE_FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap";
   let warmed = false;
   function warmPages() {
     if (warmed || reduce) return;
@@ -1655,9 +1935,12 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   // "Hand Allya your first task" in the bar (and the phone sheet): inside the film it goes to the
   // film's own box, as "Skip intro" used to; once you're past the film, to the box at the end.
   document.addEventListener("click", (e) => {
+    if (held && e.target.closest && e.target.closest("a")) hold(false); // a link while the line is read
     const a = e.target.closest && e.target.closest('a[href="#hand"]');
     if (!a) return;
     e.preventDefault();
+    // reduced motion has no film to finish: go by where you are, like after the film
+    if (!done && !reduce) { finishNow(innerHeight * LEAD); setTimeout(() => el("task").focus({ preventScroll: true }), 50); return; }
     const end = film.offsetTop + film.offsetHeight - innerHeight - innerHeight * HOLD;
     const start = el("start");
     if (start && scrollY > end + innerHeight) {
@@ -1676,7 +1959,7 @@ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.round
   });
 
   // Debug handle for checking frames: __film.paint(0.5), __film.live()
-  window.__film = { nodes: () => nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, ox: n.ox })), paint: (p) => { window.__filmP = p; placeAt = -1e9; paintNow(); }, live: () => { delete window.__filmP; delete window.__filmQ; paintNow(); }, chips: () => chips.length, named: () => named.slice(), labs: () => nodes.filter((n) => n.lab).map((n) => ({ id: n.id, x: Math.round(n.x + n.lab.dx), y: Math.round(n.y + n.lab.dy), w: Math.round(n.lw), fs: n.fs })), pile: () => ({ T0, jolt, cards: pile.map((c) => [c.top, +c.ang.toFixed(3), c.land, Math.round(c.cx), Math.round(c.cy)]) }), replay: () => { T0 = performance.now() / 1000; for (const c of pile) c.landed = false; jolt = 0; } };
+  window.__film = { nodes: () => nodes.map((n) => ({ id: n.id, x: n.x, y: n.y, ox: n.ox })), paint: (p) => { window.__filmP = p; placeAt = -1e9; paintNow(); }, live: () => { delete window.__filmP; delete window.__filmQ; paintNow(); }, chips: () => chips.length, named: () => named.slice(), labs: () => nodes.filter((n) => n.lab).map((n) => ({ id: n.id, x: Math.round(n.x + n.lab.dx), y: Math.round(n.y + n.lab.dy), w: Math.round(n.lw), fs: n.fs })), pile: () => ({ T0, jolt, cards: pile.map((c) => [c.top, +c.ang.toFixed(3), c.land, Math.round(c.cx), Math.round(c.cy)]) }), replay: () => { T0 = performance.now() / 1000; for (const c of pile) c.landed = false; jolt = 0; }, state: () => ({ p: shownP, fin: !!fin, done, held, folded: !!film.dataset.folded, y: Math.round(scrollY), filmH: film.offsetHeight }) };
 })();
 </script>
 <script src="bar.js"></script>

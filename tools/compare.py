@@ -2,7 +2,7 @@
 Reports the median jank% (frames over 25 ms) per scenario."""
 import pathlib, json, statistics as st
 from playwright.sync_api import sync_playwright
-FILM = pathlib.Path(r"C:\Zeroto10.ai\site-film\index.html").as_uri()
+FILM = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()  # this checkout, not main
 PROD = "https://delightful-bush-07e5e5c00.7.azurestaticapps.net/marketing"
 INIT = """window.__ft = []; let __last = 0;
 (function tick(t){ if (__last) window.__ft.push(t - __last); __last = t; requestAnimationFrame(tick); })(0);"""

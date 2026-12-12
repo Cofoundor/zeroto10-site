@@ -1,9 +1,13 @@
 """Marketing page v3: interrupting answers, a still scroll while typing, dots, typed questions,
 approve, phone overflow + tabs; then the film's flight in and back, and the home brain's new branch."""
-import pathlib, json
+import pathlib, re, json
 from playwright.sync_api import sync_playwright
-base = pathlib.Path(r"C:\Zeroto10.ai\site-film")
-mk = (base / "marketing.html").as_uri(); film = (base / "index.html").as_uri()
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("_serve", pathlib.Path(__file__).resolve().parent / "_serve.py")
+_sv = _iu.module_from_spec(_sp); _sp.loader.exec_module(_sv)
+ORIGIN = _sv.serve(pathlib.Path(__file__).resolve().parent.parent)
+base = pathlib.Path(__file__).resolve().parent.parent  # this checkout, not main
+mk = (ORIGIN + "/" + "marketing.html"); film = (ORIGIN + "/" + "index.html")
 out = base / "preview" / "marketing"
 errors, rep = [], {}
 def watch(pg):
@@ -73,7 +77,7 @@ with sync_playwright() as pw:
     pg.mouse.click(m["x"], m["y"])
     pg.wait_for_url("**/marketing.html", timeout=5000); rep["flew_to"] = pg.url.rsplit("/", 1)[-1]
     ready(pg)
-    pg.click("#back" if pg.locator("#back").is_visible() else ".bar-logo"); pg.wait_for_url("**/index.html#brain", timeout=5000); pg.wait_for_timeout(1500)
+    pg.click("#back" if pg.locator("#back").is_visible() else ".bar-logo"); pg.wait_for_url(re.compile(r".*/(index\.html)?#brain$"), timeout=5000); pg.wait_for_timeout(1500)
     rep["back_box"] = pg.evaluate("document.getElementById('ask').className")
     b.close()
 print(json.dumps({"errors": errors, "rep": rep}, indent=1, ensure_ascii=False))

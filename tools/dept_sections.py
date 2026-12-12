@@ -33,6 +33,8 @@ CONTENT = {
 "marketing": dict(
     noun="marketing",
     jobs_h=("Your marketing, ", "planned, written and published", "."),
+    intro_q='What does Allya do for marketing?',
+    intro_a='It plans the week from what’s happening at your company, writes the LinkedIn posts, emails and ads from one brain so they all say the same thing, has our operator check what has to be right, and publishes only what you approve. For one marketing client, that meant 13 campaigns launched in month one.',
     jobs_sub="Eight jobs, all run from the same brain, so every post, email and ad says the same thing about you.",
     jobs=[
         ["LinkedIn posts", "Planned each week from what’s happening at your company, written in your voice, published on the day you approve.",
@@ -98,6 +100,7 @@ CONTENT = {
         ["What if I don’t like a draft?", "Say what to change, and Allya rewrites it. Or drop it. Nothing goes out until you approve it."],
         ["Which channels does it cover?", "LinkedIn, email, Meta and Google ads, your website and search, and the communities your buyers are in, all planned from one brain."],
         ["Is this just ChatGPT?", ALLYA_CHATGPT.format(rest="post it, send it and keep track of it")],
+        ["Should I hire an agency instead?", "Sometimes, yes: an agency brings a team of specialists and ad budgets at scale. If you need finished marketing every week without a retainer, Allya is built for that. The full comparison is on the Allya or a marketing agency page, linked at the foot of this page."],
     ],
     price="Every post, email or ad set is a job: it shows its price and waits for your yes before it runs.",
 ),
@@ -105,6 +108,8 @@ CONTENT = {
 "sales": dict(
     noun="sales",
     jobs_h=("Your sales, ", "from list to signed", "."),
+    intro_q='What does Allya do for sales?',
+    intro_a='It finds people who match your buyers and says why each fits, writes one email per person from your company’s brain, sends from your own domain once you approve the batch, follows up, and logs every reply. Our operator checks the list before anyone is contacted. The calls and the close stay yours.',
     jobs_sub="Eight jobs that keep your pipeline moving, all from the same brain, so every email sounds like you know the person.",
     jobs=[
         ["Who you sell to", "Your buyers in one place: who they are, what hurts, and the words they use for it.",
@@ -175,6 +180,8 @@ CONTENT = {
 "hiring": dict(
     noun="hiring",
     jobs_h=("Your hiring, ", "from the first post to the first week", "."),
+    intro_q='What does Allya do for hiring?',
+    intro_a='It writes the job description from what the role really needs, posts it in your name once you approve, reads every application against it, and gives you a shortlist with the reason for each name. Your hiring expert checks the shortlist and the offer letter before you see them. Who you hire is always your call.',
     jobs_sub="Eight jobs, all from the same brain, so the people you want hear the same story your customers do.",
     jobs=[
         ["Hiring post", "Written from your brain, what you’re building and who you need, and published on LinkedIn when you say yes.",
@@ -246,7 +253,9 @@ CONTENT = {
 # ===================================================================== PR (violet)
 "pr": dict(
     noun="PR",
-    jobs_h=("Your company, ", "talked about", "."),
+    jobs_h=("Your PR, ", "from story to reporter", "."),
+    intro_q='Can an early-stage startup do PR without an agency?',
+    intro_a='Yes, if someone does the work: finds the story in what you actually shipped, picks the reporters who cover it, writes a pitch for each, and follows up. Allya does that from your company’s brain, your PR expert checks every pitch, and it goes out in your name once you approve. It never pays for placement, and nobody can honestly guarantee coverage.',
     jobs_sub="Eight jobs that earn you attention, all from the same brain, so reporters hear the same story your customers do.",
     jobs=[
         ["Founder posts", "Posts in your name about what you’ve learned: a decision, a mistake, a number you’re proud of.",
@@ -317,7 +326,9 @@ CONTENT = {
 # ===================================================================== OPS (blue)
 "ops": dict(
     noun="ops",
-    jobs_h=("Your company, ", "kept running", "."),
+    jobs_h=("Your ops, ", "kept running", "."),
+    intro_q='What does Allya do for ops?',
+    intro_a='It keeps every decision in one place with when and why, writes the weekly and investor updates from real numbers, tracks what’s owed and drafts the reminders, and keeps your playbooks current. Our operator checks every number before an update reaches you, and not a rupee moves without your OK. For one ops client, that was 28 tasks completed in 30 days.',
     jobs_sub="Eight jobs that stop things from slipping, all from one brain, so nothing has to be explained twice.",
     jobs=[
         ["Decisions", "Say a decision once. It’s saved with when and why, and every agent works from it.",
@@ -407,9 +418,9 @@ def h(parts):
     return f"{_e(a)}<em>{_e(em)}</em>{_e(b)}"
 
 
-def shead(n, label, hid, title, sub):
+def shead(n, label, hid, title, sub, tag="h2"):
     return (f'      <div class="shead rv">\n'
-            f'        <div><p class="label">{n} · {label}</p><h2 class="h" id="{hid}">{h(title)}</h2></div>\n'
+            f'        <div><p class="label">{n} · {label}</p><{tag} class="h" id="{hid}">{h(title)}</{tag}></div>\n'
             f'        <p class="sub">{_e(sub)}</p>\n'
             f'      </div>\n')
 
@@ -438,8 +449,9 @@ def footer(key):
     return f"""    <footer class="foot">
       <div class="in">
         <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" loading="lazy" /><p>The brain for your startup. Agents that run the work.</p></div>
-        <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="{SIGNUP}" data-link="signup">Sign up</a></li><li><a href="{LOGIN}" data-link="login">Log in</a></li></ul></div>
+        <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="{SIGNUP}" data-link="signup">Sign up</a></li><li><a href="{LOGIN}" data-link="login">Log in</a></li></ul></div>
         <div><h3>Services</h3><ul>{svc}</ul></div>
+        <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
         <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
       </div>
       <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>
@@ -476,7 +488,8 @@ def render(key):
   <!-- 01 · the jobs Allya runs here -->
   <section id="jobs" aria-labelledby="jobsH">
     <div class="in">
-{shead("01", "What Allya runs", "jobsH", c["jobs_h"], c["jobs_sub"])}      <ul class="jobs">
+{shead("01", "What Allya runs", "jobsH", c["jobs_h"], c["jobs_sub"], tag="h1")}      <p class="sub rv" style="max-width:68ch;margin:-24px 0 56px"><b style="color:var(--fg);font-weight:500">{_e(c["intro_q"])}</b> {_e(c["intro_a"])}</p>
+      <ul class="jobs">
 {jobs}
       </ul>
     </div>
@@ -508,6 +521,7 @@ def render(key):
         <h2 class="h" id="chkH">A <em>person</em> checks what matters.</h2>
         <p class="sub">{_e(c["check_sub"])}</p>
         <div class="split" aria-hidden="true"><div class="bar85"><i></i><i></i></div><div class="split-k"><span>85% agents</span><span>15% {_e(expert)}</span></div></div>
+        <a class="floor-link" href="how-it-works.html" style="margin-top:24px">How a person checks every job <span aria-hidden="true">→</span></a>
       </div>
       <div class="drows rv" style="--d:2">
 {check}

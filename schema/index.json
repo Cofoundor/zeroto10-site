@@ -1,0 +1,82 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.zeroto10.in/#org",
+      "name": "ZeroTo10",
+      "url": "https://www.zeroto10.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.zeroto10.in/assets/zeroto10-logo.png",
+        "width": 440,
+        "height": 130
+      },
+      "email": "sanshat@zeroto10.in",
+      "description": "ZeroTo10 makes Allya, the brain for your early-stage startup. A registered partnership firm in Faridabad, Haryana, India.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Faridabad",
+        "addressRegion": "Haryana",
+        "addressCountry": "IN"
+      },
+      "founder": [
+        {
+          "@id": "https://www.zeroto10.in/about.html#sanshat"
+        },
+        {
+          "@id": "https://www.zeroto10.in/about.html#ayush"
+        }
+      ],
+      "brand": {
+        "@id": "https://www.zeroto10.in/#allya"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.zeroto10.in/#website",
+      "url": "https://www.zeroto10.in/",
+      "name": "Allya",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://www.zeroto10.in/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.zeroto10.in/#allya",
+      "name": "Allya",
+      "url": "https://www.zeroto10.in/",
+      "description": "Allya is the brain for your early-stage startup. Agents are the hands that run your marketing, sales, hiring, PR and ops. A person checks the work, and nothing goes out without your yes.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
+      "offers": {
+        "@id": "https://www.zeroto10.in/#offer",
+        "@type": "Offer",
+        "url": "https://www.zeroto10.in/pricing.html",
+        "price": "1000",
+        "priceCurrency": "INR",
+        "description": "₹1,000 a month for initial customers, plus the jobs you approve. Every job shows its price before it runs.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "1000",
+          "priceCurrency": "INR",
+          "unitCode": "MON",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1,
+            "unitCode": "MON"
+          }
+        },
+        "eligibleRegion": {
+          "@type": "Country",
+          "name": "India"
+        }
+      }
+    }
+  ]
+}

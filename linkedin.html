@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>LinkedIn · Allya</title>
+<title>LinkedIn content for founders in India · Allya</title>
 <meta name="description" content="Allya writes your LinkedIn in your voice: it plans the month, writes every post from your company’s brain, a person reads it, and it publishes once you say yes." />
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -11,7 +11,8 @@
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Allya" />
-<meta property="og:title" content="LinkedIn · Allya" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="LinkedIn content for founders in India · Allya" />
 <meta property="og:description" content="Allya writes your LinkedIn in your voice: it plans the month, writes every post from your company’s brain, a person reads it, and it publishes once you say yes." />
 <meta property="og:image" content="https://www.zeroto10.xyz/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -19,10 +20,10 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,460;1,9..144,400&family=Geist+Mono:wght@400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="bar.css" />
 <link rel="stylesheet" href="sections.css" />
+<link rel="stylesheet" href="thread.css" />
 <style>
   /* LinkedIn (8 Dec 2026): a page of its own for the feature, asked by the founder. Same system as
      the sections under the film (sections.css): product greys, hairlines, one numbered label per
@@ -115,10 +116,10 @@
 </head>
 <body>
   <header class="bar solid" id="bar">
-    <a class="bar-logo" href="index.html" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
+    <a class="bar-logo" href="./" aria-label="ZeroTo10 home"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /></a>
     <nav class="bar-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="index.html#what">What we do</a>
+      <a href="./">Home</a>
+      <a href="./#what">What we do</a>
       <div class="bar-svc"><button type="button" class="bar-svc-btn" aria-expanded="false">Services<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <a href="linkedin.html" aria-current="page">LinkedIn</a>
       <a href="pricing.html">Pricing</a>
@@ -128,13 +129,12 @@
     <button type="button" class="bar-menu-btn" aria-expanded="false">Menu</button>
   </header>
 
-  <main class="sx">
+  <main class="sx thread">
     <!-- 1 · the promise, and one post waiting for your yes -->
     <section aria-labelledby="heroH">
       <div class="in hero">
         <div class="rv">
-          <p class="label">01 · LinkedIn</p>
-          <h1 id="heroH">Your LinkedIn, written in <em>your voice</em>.</h1>
+          <h1 id="heroH">Your LinkedIn, written in your voice.</h1>
           <p class="says">Allya plans the month, writes every post from your company’s brain, and publishes it once you say yes. <em>Nothing posts without your yes.</em></p>
         </div>
         <div class="win post rv" style="--d:2" data-after="Approved · goes out Tuesday at 9:00">
@@ -153,7 +153,7 @@
     <section aria-labelledby="howH">
       <div class="in">
         <div class="shead rv">
-          <div><p class="label">02 · How it works</p><h2 class="h" id="howH">From your company to <em>your feed</em>.</h2></div>
+          <div><h2 class="h" id="howH">From your company to your feed.</h2></div>
           <p class="sub">You tell it about your company once. After that, the posts come to you ready, and you decide.</p>
         </div>
         <ol class="steps four" style="list-style:none;margin:0;padding:0">
@@ -169,8 +169,7 @@
     <section aria-labelledby="weekH">
       <div class="in weekgrid">
         <div class="rv">
-          <p class="label">03 · Your week</p>
-          <h2 class="h" id="weekH">A week of posts, <em>ready for your yes</em>.</h2>
+          <h2 class="h" id="weekH">A week of posts, ready for your yes.</h2>
           <p class="sub">Every post is written and given a day and time. Approve them here the way you would in Allya: edit or drop any of them, and nothing goes out without you.</p>
         </div>
         <div class="win week rv" style="--d:2">
@@ -187,12 +186,28 @@
       </div>
     </section>
 
+
+    <!-- example posts (site-v1, seo/07 copy/linkedin.md): examples, labelled, no real customer -->
+    <section aria-labelledby="postsH">
+      <div class="t-in">
+        <div class="rv">
+          <h2 class="t-h wide" id="postsH">Written from what happened at your company.</h2>
+          <p class="t-lede">Four kinds of post Allya writes in a normal month. These are examples, written the way Allya writes yours; yours start from your own brain.</p>
+        </div>
+        <div class="t-posts rv" style="--d:1">
+          <div class="t-post"><div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>The lesson</b><small>· from your call notes</small><span>Example</span></div><div class="t-post-body"><p>We almost didn’t take the call.</p><p>A clinic owner wanted a feature we’d already decided not to build. Twenty minutes in, it was clear we’d decided wrong: the thing she needed was smaller than the thing we’d planned.</p><p>We shipped it in a week. The big version is still on the whiteboard.</p><p>If a customer is describing a problem in detail, they’re doing your research for you.</p></div><div class="go"><small>Read by our operator · waiting for your yes</small></div></div>
+          <div class="t-post"><div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>The hire</b><small>· from your hiring plan</small><span>Example</span></div><div class="t-post-body"><p>We’re hiring someone to own onboarding.</p><p>Not a support role. The first two weeks of every customer are yours: the call, the setup, the moment they decide whether to stay.</p><p>If that sounds like work you’d want, the full job post is on our site.</p></div><div class="go"><small>Read by your hiring expert · waiting for your yes</small></div></div>
+          <div class="t-post"><div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>The decision</b><small>· from a decision you saved</small><span>Example</span></div><div class="t-post-body"><p>We stopped offering a free plan this month.</p><p>It brought sign-ups and almost no one who stayed. The people who paid from day one used the product differently: they came with a job to get done.</p><p>Here’s what we’re watching to know if we got it wrong.</p></div><div class="go"><small>Read by our operator · published Monday · how it did is saved to your brain</small></div></div>
+          <div class="t-post"><div class="t-post-bar"><i class="wdot" aria-hidden="true"></i><b>The customer’s words</b><small>· from a customer email you forwarded</small><span>Example</span></div><div class="t-post-body"><p>“I don’t need another dashboard. I need the slots filled.”</p><p>A customer wrote that to us last week, and it’s now the first line of our homepage.</p><p>The best positioning work we’ve done this year was copying a sentence.</p></div><div class="go"><small>Read by our operator, who checked you’re OK to quote the customer · waiting for your yes</small></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4 · a person reads every post -->
-    <section aria-labelledby="chkH">
+    <section class="t-lime" aria-labelledby="chkH">
       <div class="in checkgrid" data-on>
         <div class="rv">
-          <p class="label">04 · The check</p>
-          <h2 class="h" id="chkH">A <em>person</em> reads every post.</h2>
+          <h2 class="h" id="chkH">A person reads every post.</h2>
           <p class="sub">Agents write it. Our operator reads every post before it reaches you and fixes what’s off: a claim you can’t stand behind, a line that doesn’t sound like you.</p>
           <div class="split"><div class="bar85" aria-hidden="true"><i></i><i></i></div><div class="legend"><span>85% agents</span><span>15% a person</span></div></div>
         </div>
@@ -211,8 +226,7 @@
     <section aria-labelledby="ctlH">
       <div class="in ctl">
         <div class="rv">
-          <p class="label">05 · Your control</p>
-          <h2 class="h" id="ctlH">You stay <em>in charge</em>.</h2>
+          <h2 class="h" id="ctlH">You stay in charge.</h2>
           <div class="drows">
             <div class="drow you"><span>Your yes</span><span>Nothing posts without it. Approve, edit or drop every post.</span></div>
             <div class="drow does"><span>Edit by talking</span><span>Tell Allya what to change in plain words, and it rewrites the post. No forms to fill in.</span></div>
@@ -232,12 +246,26 @@
       </div>
     </section>
 
+    <!-- questions (site-v1, seo/07 copy/linkedin.md; the unconfirmed ones are left out) -->
+    <section aria-labelledby="lfaqH">
+      <div class="t-in">
+        <h2 class="t-h wide rv" id="lfaqH">What founders ask about LinkedIn.</h2>
+        <div class="t-faq rv" style="--d:1">
+          <details><summary>Will it sound like me?</summary><p class="a">It writes from your company’s brain, which starts with a 3–5 minute onboarding and grows with every post you approve or change. Tell Allya what’s off (“shorter”, “less formal”, “never say ‘thrilled’”) and every post after that follows it.</p></details>
+          <details><summary>Where do the ideas come from?</summary><p class="a">From what’s happening at your company: a launch, a customer call, a hire, a decision, a lesson. Each week Allya picks what’s worth saying and gives every post a day and time. You can drop any of them, or tell it what you want to talk about.</p></details>
+          <details><summary>Does a person read every post?</summary><p class="a">Yes. Agents write it, and our operator reads every post before it reaches you: claims you couldn’t stand behind, numbers, anything that names a customer, and lines that don’t sound like you. Here is <a href="how-it-works.html">how a person reads every post before it goes out</a>.</p></details>
+          <details><summary>Will it post without asking me?</summary><p class="a">No. Nothing posts without your yes. Approve, edit or drop every post.</p></details>
+          <details><summary>What does it cost?</summary><p class="a">Each post is a job: it shows its price and waits for your yes before it runs, on top of ₹1,000 a month for initial customers. See <a href="pricing.html">how billing works</a>.</p></details>
+          <details><summary>How is this different from hiring a ghostwriter?</summary><p class="a">A good ghostwriter interviews you and writes well. You still brief them, chase drafts, and post. Allya starts from everything it already knows about your company, a person reads every post, and it publishes on your yes. Compare <a href="linkedin-ghostwriter-cost-india.html">what a LinkedIn ghostwriter costs in India</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
     <!-- 6 · the price, in one line -->
     <section class="strip-s" aria-labelledby="priceH">
       <div class="in strip rv">
         <div>
-          <p class="label">06 · Price</p>
-          <h2 id="priceH">₹1,000 a month + <em>pay per job</em>.</h2>
+          <h2 id="priceH">₹1,000 a month + pay per job.</h2>
           <p>For initial customers. Each post is a job: it shows its price and waits for your yes before it runs. Billed once, at the end of the month.</p>
         </div>
         <a class="floor-link" href="pricing.html">How pricing works <span aria-hidden="true">→</span></a>
@@ -247,8 +275,7 @@
     <!-- 7 · the close: the same as the homepage's -->
     <section id="start" aria-labelledby="startH">
       <div class="close rv">
-        <p class="label">07 · Start</p>
-        <h2 class="h" id="startH">Hand Allya your <em>first task</em>.</h2>
+        <h2 class="h" id="startH">Hand Allya your first task.</h2>
         <p class="sub">Discuss it. Approve it. Allya does it.</p>
         <div class="box">
           <form id="startForm" autocomplete="off">
@@ -265,8 +292,9 @@
     <footer class="foot">
         <div class="in">
           <div class="brand"><img src="assets/zeroto10-logo.png" alt="ZeroTo10" width="149" height="44" /><p>The brain for your startup. Agents that run the work.</p></div>
-          <div><h3>Allya</h3><ul><li><a href="index.html">Home</a></li><li><a href="index.html#what">What we do</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
+          <div><h3>Allya</h3><ul><li><a href="./">Home</a></li><li><a href="./#what">What we do</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="linkedin.html">LinkedIn</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About us</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/signup" data-link="signup">Sign up</a></li><li><a href="https://victorious-bay-07bad2f00.7.azurestaticapps.net/login" data-link="login">Log in</a></li></ul></div>
           <div><h3>Services</h3><ul><li><a href="marketing.html">Marketing</a></li><li><a href="sales.html">Sales</a></li><li><a href="hiring.html">Hiring</a></li><li><a href="pr.html">PR</a></li><li><a href="ops.html">Ops</a></li></ul></div>
+          <div><h3>Compare</h3><ul><li><a href="allya-vs-marketing-agency.html">Allya or an agency</a></li><li><a href="linkedin-ghostwriter-cost-india.html">LinkedIn ghostwriter cost</a></li></ul></div>
           <div><h3>Contact</h3><ul><li><a href="mailto:sanshat@zeroto10.in">sanshat@zeroto10.in</a></li><li><a href="#start">Hand Allya your first task</a></li></ul></div>
         </div>
         <div class="legal"><span>Allya is made by ZeroTo10, a registered partnership firm in Faridabad, Haryana, India.</span><span class="legal-links"><a href="https://www.zeroto10.xyz/privacy/" data-link="privacy">Privacy</a><a href="https://www.zeroto10.xyz/terms/" data-link="terms">Terms</a><span>© 2026 ZeroTo10</span></span></div>

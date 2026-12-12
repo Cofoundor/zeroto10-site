@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.zeroto10.in/linkedin-ghostwriter-cost-india.html#article",
+      "headline": "What a LinkedIn ghostwriter costs in India, and what you get for it",
+      "description": "Indian LinkedIn ghostwriters charge per post or by the month. Rates from public listings, what's included, what's extra, and the alternatives, in rupees.",
+      "url": "https://www.zeroto10.in/linkedin-ghostwriter-cost-india.html",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
+      "publisher": {
+        "@id": "https://www.zeroto10.in/#org"
+      },
+      "about": {
+        "@id": "https://www.zeroto10.in/linkedin.html#page"
+      },
+      "isPartOf": {
+        "@id": "https://www.zeroto10.in/#website"
+      },
+      "image": "https://www.zeroto10.in/og/linkedin-ghostwriter-cost-india.png",
+      "mainEntityOfPage": "https://www.zeroto10.in/linkedin-ghostwriter-cost-india.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.zeroto10.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LinkedIn ghostwriter cost in India",
+          "item": "https://www.zeroto10.in/linkedin-ghostwriter-cost-india.html"
+        }
+      ]
+    }
+  ]
+}

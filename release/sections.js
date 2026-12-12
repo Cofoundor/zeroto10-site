@@ -125,8 +125,35 @@
       card.classList.add("ok");
       const small = card.querySelector("[data-after-text]") || card.querySelector("small");
       if (small) small.textContent = card.dataset.after;
+      if (card.hasAttribute("data-feed")) postIt(card);
     }
   });
+  // ...and the reactions add up: each number climbs, fast then slowing, the icons pop in turn
+  function countUp(card) {
+    const nums = card.querySelectorAll(".t-feed-stats b[data-to]");
+    if (reduce) { for (const n of nums) n.textContent = n.dataset.to; return; }
+    card.querySelectorAll(".t-rx i").forEach((ic, i) => setTimeout(() => ic.classList.add("pop"), 250 + i * 220));
+    const t0 = performance.now() + 300, dur = 2600;
+    const tick = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+      for (const n of nums) n.textContent = String(Math.round(+n.dataset.to * e));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // The homepage's example post: once approved it goes out, and shows as it looks in the feed.
+  function postIt(card) {
+    const note = card.querySelector(".t-feed-note");
+    const show = () => {
+      card.classList.remove("posting"); card.classList.add("posted");
+      for (const n of card.querySelectorAll(".t-feed-head, .t-feed-foot")) n.removeAttribute("aria-hidden");
+      if (note) note.textContent = "Example. How it does is saved to your brain.";
+      countUp(card);
+    };
+    if (reduce) { show(); return; }
+    setTimeout(() => { card.classList.add("posting"); if (note) note.textContent = "Posting to LinkedIn…"; }, 500);
+    setTimeout(show, 1900);
+  }
 
   // ---------------- each section's entrance, once ----------------
   // Nothing waits on this script to be seen: the hidden start (.rv-js) is switched on here, and where
